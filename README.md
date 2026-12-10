@@ -12,15 +12,18 @@ slide-out panels, notifications, OSD and a lock screen. Colours come from wallus
 
 ![Bar](docs/screenshots/bar.png)
 
-<p>
-  <img src="docs/screenshots/dashboard-0.png" width="32%" alt="Overview">
-  <img src="docs/screenshots/dashboard-1.png" width="32%" alt="Media">
-  <img src="docs/screenshots/dashboard-2.png" width="32%" alt="System">
-</p>
-<p>
-  <img src="docs/screenshots/dashboard-3.png" width="32%" alt="Tasks">
-  <img src="docs/screenshots/dashboard-4.png" width="32%" alt="Settings">
-</p>
+<table>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/dashboard-0.png" alt="Overview"></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-1.png" alt="Media"></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-2.png" alt="System"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/dashboard-3.png" alt="Tasks"></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-4.png" alt="Settings"></td>
+    <td></td>
+  </tr>
+</table>
 
 ![Lock screen](docs/screenshots/lockscreen.jpg)
 ![Keybind cheatsheet](docs/screenshots/cheatsheet.png)

@@ -12,15 +12,18 @@
 
 ![Бар](docs/screenshots/bar.png)
 
-<p>
-  <img src="docs/screenshots/dashboard-0.png" width="32%" alt="Обзор">
-  <img src="docs/screenshots/dashboard-1.png" width="32%" alt="Медиа">
-  <img src="docs/screenshots/dashboard-2.png" width="32%" alt="Система">
-</p>
-<p>
-  <img src="docs/screenshots/dashboard-3.png" width="32%" alt="Задачи">
-  <img src="docs/screenshots/dashboard-4.png" width="32%" alt="Настройки">
-</p>
+<table>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/dashboard-0.png" alt="Обзор"></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-1.png" alt="Медиа"></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-2.png" alt="Система"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/dashboard-3.png" alt="Задачи"></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-4.png" alt="Настройки"></td>
+    <td></td>
+  </tr>
+</table>
 
 ![Экран блокировки](docs/screenshots/lockscreen.jpg)
 ![Шпаргалка по биндам](docs/screenshots/cheatsheet.png)
