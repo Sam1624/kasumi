@@ -21,12 +21,17 @@ Rectangle {
     readonly property bool low: notif ? notif.urgency === NotificationUrgency.Low : false
     readonly property color accentColor: critical ? Theme.error : (low ? Theme.subtext : Theme.accent)
     readonly property string appLabel: notif && notif.appName !== "" ? notif.appName : I18n.tr("notifications.system")
-    readonly property bool hasPhoto: notif ? (notif.image !== "") : false
+    // `notify-send -i name` arrives as image://icon/name: treat it as an icon
+    // name, so a name missing from the icon theme falls back to the letter.
+    readonly property string imageIconName: notif && notif.image.indexOf("image://icon/") === 0 ? notif.image.substring(13) : ""
+    readonly property bool hasPhoto: notif ? (notif.image !== "" && imageIconName === "") : false
     readonly property var actionList: notif ? notif.actions : []
 
     readonly property string appIconUrl: {
         if (!notif || hasPhoto)
             return "";
+        if (imageIconName !== "")
+            return Quickshell.iconPath(imageIconName, true);
         var ic = notif.appIcon;
         if (!ic)
             return "";

@@ -10,6 +10,8 @@
 slide-out panels, notifications, OSD and a lock screen. Colours come from wallust
 (`~/.cache/wallust/colors.json`) and blend smoothly when the wallpaper changes.
 
+My Hyprland setup around kasumi (kitty, Neovim, rofi, wallust…) lives in [dotfiles](https://github.com/Sam1624/dotfiles).
+
 ![Bar](docs/screenshots/bar.png)
 
 <table>
@@ -21,7 +23,7 @@ slide-out panels, notifications, OSD and a lock screen. Colours come from wallus
   <tr>
     <td valign="top"><img src="docs/screenshots/dashboard-3.png" alt="Tasks"></td>
     <td valign="top"><img src="docs/screenshots/dashboard-4.png" alt="Settings"></td>
-    <td></td>
+    <td valign="top"><img src="docs/screenshots/notifications.png" alt="Notification centre" width="60%"></td>
   </tr>
 </table>
 

@@ -10,6 +10,8 @@
 выезжающие панели, уведомления, OSD и экран блокировки. Цвета берутся из wallust
 (`~/.cache/wallust/colors.json`) и плавно перетекают при смене обоев.
 
+Остальная моя настройка Hyprland (kitty, Neovim, rofi, wallust…) лежит в [dotfiles](https://github.com/Sam1624/dotfiles).
+
 ![Бар](docs/screenshots/bar.png)
 
 <table>
@@ -21,7 +23,7 @@
   <tr>
     <td valign="top"><img src="docs/screenshots/dashboard-3.png" alt="Задачи"></td>
     <td valign="top"><img src="docs/screenshots/dashboard-4.png" alt="Настройки"></td>
-    <td></td>
+    <td valign="top"><img src="docs/screenshots/notifications.png" alt="Центр уведомлений" width="60%"></td>
   </tr>
 </table>
 
