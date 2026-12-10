@@ -1,0 +1,330 @@
+{
+  "_meta": {
+    "name": "Русский",
+    "locale": "ru_RU",
+    "plural": "east-slavic"
+  },
+  "bar": {
+    "agent": "агент",
+    "clickRefresh": "Клик — обновить",
+    "clickSystemTab": "Клик — вкладка «Система»",
+    "core": "ядро",
+    "cpuHeader": "Процессор  {pct}%  ·  {temp}°C\nЧастоты, ГГц:",
+    "cpuTemp": "Процессор  {temp}°C — {state}",
+    "gpuLoad": "Видеокарта  {n}%",
+    "layoutHint": "Клик — следующая раскладка",
+    "mediaHint": "ЛКМ — пауза · СКМ — дальше · ПКМ — плеер",
+    "ram": "Память  {used} из {total} ГБ ({pct}%)",
+    "sound": "Звук",
+    "status": {
+      "caffeine": "Не засыпать — экран не гаснет",
+      "mic": "Микрофон: {apps}",
+      "nightLight": "Ночной свет — {temp} K"
+    },
+    "swap": "Подкачка  {used} из {total} ГБ",
+    "volumeHint": "Колесо — громкость, клик — без звука"
+  },
+  "battery": {
+    "app": "Батарея",
+    "charging": "Заряжается",
+    "cycles": "Циклов заряда  {n}",
+    "discharging": "От батареи",
+    "full": "Заряжена",
+    "health": "Ёмкость  {n}% от новой",
+    "left": "Осталось {time}",
+    "littleLeft": "немного",
+    "low": "Низкий заряд: {n}%",
+    "none": "Нет батареи",
+    "onBattery": "Работа от батареи",
+    "plugIn": "Подключите зарядку",
+    "pluggedIn": "Зарядка подключена",
+    "power": "Мощность  {n} Вт",
+    "remaining": "Осталось  {time}",
+    "untilFull": "До полного  {time}"
+  },
+  "binds": {
+    "action": {
+      "brightness": "Яркость",
+      "cheatsheet": "Шпаргалка по биндам",
+      "close": "Закрыть окно",
+      "dashboard": "Дашборд",
+      "drag": "Перетащить окно",
+      "exit": "Выйти из Hyprland",
+      "float": "Плавающее окно",
+      "focusDir": "Фокус",
+      "fullscreen": "Во весь экран",
+      "launch": "Запустить {name}",
+      "layout": "Раскладка",
+      "lock": "Заблокировать экран",
+      "logout": "Выйти из сеанса",
+      "micMute": "Микрофон вкл/выкл",
+      "move": "Перенести окно на стол",
+      "moveFollow": "Перенести окно и перейти",
+      "mute": "Звук вкл/выкл",
+      "next": "Следующий трек",
+      "notifications": "Центр уведомлений",
+      "pin": "Закрепить окно",
+      "playPause": "Пауза / воспроизведение",
+      "previous": "Предыдущий трек",
+      "resize": "Изменить размер окна",
+      "scratchpad": "Показать scratchpad",
+      "screenshot": "Скриншот",
+      "swap": "Поменять окна местами",
+      "swapPrev": "Поменять с предыдущим",
+      "toScratchpad": "Окно в scratchpad",
+      "togglesplit": "Сменить разбиение",
+      "volume": "Громкость",
+      "workspace": "Перейти на стол"
+    },
+    "dir": {
+      "down": "вниз",
+      "left": "влево",
+      "right": "вправо",
+      "up": "вверх"
+    },
+    "group": {
+      "media": "Мультимедиа",
+      "mouse": "Мышь",
+      "none": "Без модификатора"
+    },
+    "key": {
+      "back": "Назад",
+      "forward": "Вперёд",
+      "lmb": "ЛКМ",
+      "rmb": "ПКМ",
+      "wheelDown": "колесо ↓",
+      "wheelUp": "колесо ↑"
+    },
+    "readFailed": "Не удалось прочитать бинды — проверьте Config.bindsFile",
+    "search": "Найти действие или клавишу",
+    "subtitle": [
+      "{n} бинд  ·  Esc — закрыть",
+      "{n} бинда  ·  Esc — закрыть",
+      "{n} биндов  ·  Esc — закрыть"
+    ],
+    "title": "Горячие клавиши",
+    "workspace": "стол {n}"
+  },
+  "bt": {
+    "empty": "Устройств нет. Нажмите «+», чтобы найти новые",
+    "new": "Новое устройство",
+    "off": "Bluetooth выключен — включите его плиткой выше",
+    "paired": "Сопряжено"
+  },
+  "colorPicker": {
+    "app": "Пипетка"
+  },
+  "common": {
+    "back": "Назад",
+    "confirm": "Точно?",
+    "connected": "Подключено",
+    "copied": "Скопировано",
+    "noData": "нет данных",
+    "nothingFound": "Ничего не найдено",
+    "now": "сейчас",
+    "off": "Выключено",
+    "on": "Включено",
+    "retry": "Повторить",
+    "searching": "поиск…",
+    "today": "Сегодня",
+    "tomorrow": "Завтра",
+    "wait": "Подождите…"
+  },
+  "dashboard": {
+    "greeting": {
+      "afternoon": "Добрый день",
+      "evening": "Добрый вечер",
+      "morning": "Доброе утро",
+      "night": "Доброй ночи"
+    },
+    "tab": {
+      "media": "Медиа",
+      "overview": "Обзор",
+      "settings": "Настройки",
+      "system": "Система",
+      "tasks": "Задачи"
+    }
+  },
+  "lock": {
+    "checking": "Проверяю…",
+    "enterPassword": "Введите пароль",
+    "lockedAt": "Заблокировано в {time}",
+    "pamError": "Ошибка PAM: {error}",
+    "pamFailed": "Не удалось запустить PAM",
+    "pressAgain": "Нажмите ещё раз",
+    "preview": "Предпросмотр — Esc, чтобы закрыть",
+    "tooMany": "Слишком много попыток — подождите",
+    "wrong": "Неверный пароль"
+  },
+  "lyrics": {
+    "idle": "Включите музыку — здесь появится текст",
+    "notFound": "Текст для этого трека не найден",
+    "offline": "Нет связи с lrclib.net",
+    "plain": "без таймингов",
+    "searching": "Ищу текст…",
+    "synced": "синхронно",
+    "title": "Текст песни"
+  },
+  "media": {
+    "app": "Приложение",
+    "mixer": "Микшер",
+    "noPlayer": "Плеер не запущен",
+    "noStreams": "Приложения сейчас не воспроизводят звук",
+    "nothingPlaying": "Ничего не играет",
+    "startMusic": "Запустите музыку, и она появится здесь",
+    "startPlayer": "Запустите плеер",
+    "unknownArtist": "Неизвестный исполнитель"
+  },
+  "mouse": {
+    "app": "Мышь",
+    "asleep": "Мышь спит · данные {n} мин назад",
+    "charge": "Пора поставить на зарядку",
+    "charging": " · заряжается",
+    "low": "Мышь разряжается: {n}%",
+    "noAccess": "Нет доступа к донглу — установите правило udev:\nscripts/udev/70-atk-mouse.rules",
+    "noReply": "Мышь не отвечает — пошевелите её"
+  },
+  "notifications": {
+    "allRead": "Всё прочитано",
+    "collapse": "свернуть",
+    "count": [
+      "{n} уведомление",
+      "{n} уведомления",
+      "{n} уведомлений"
+    ],
+    "dndOn": "Режим «Не беспокоить» включён",
+    "empty": "Новых уведомлений нет",
+    "expand": "показать полностью",
+    "hint": "Правый клик по карточке — удалить",
+    "open": "Открыть",
+    "system": "Система",
+    "title": "Уведомления"
+  },
+  "overview": {
+    "allDone": "Всё сделано",
+    "allHidden": "Все карточки скрыты — нажмите карандаш в шапке",
+    "dayProgress": "день {n}%",
+    "more": "ещё {n} →",
+    "noTasks": "Задач нет — добавь во вкладке «Задачи»",
+    "row": {
+      "calendarTasks": "Календарь и задачи",
+      "clockWeather": "Часы и погода",
+      "player": "Плеер"
+    }
+  },
+  "pomodoro": {
+    "app": "Помодоро",
+    "backToWork": "Возвращаемся к работе",
+    "breakOver": "Перерыв окончен",
+    "focus": "Фокус",
+    "long": "Длинный перерыв",
+    "restTime": "Время отдохнуть",
+    "short": "Перерыв",
+    "tab": {
+      "long": "Отдых",
+      "short": "Пауза",
+      "work": "Фокус"
+    },
+    "today": "сегодня {n}",
+    "week": "Неделя"
+  },
+  "session": {
+    "lock": "Блок",
+    "logout": "Выход",
+    "poweroff": "Выкл",
+    "poweroffLong": "Выключение",
+    "reboot": "Рестарт",
+    "rebootLong": "Перезагрузка",
+    "screenshot": "Скриншот",
+    "screenshotSaved": "Скриншот сохранён",
+    "sleep": "Сон"
+  },
+  "settings": {
+    "action": {
+      "airplane": "Полёт",
+      "lockShort": "Блокировка"
+    },
+    "caffeine": "Не засыпать",
+    "caffeineOn": "Экран не гаснет",
+    "dnd": "Не беспокоить",
+    "language": "Язык",
+    "mic": "Микрофон",
+    "micMuted": "Отключён",
+    "nightLight": "Ночной свет",
+    "pickerHint": "ЛКМ — HEX · ПКМ — RGB",
+    "power": {
+      "balanced": "Баланс",
+      "performance": "Производительность",
+      "performanceShort": "Мощность",
+      "saver": "Экономия"
+    },
+    "powerMode": "Режим питания"
+  },
+  "system": {
+    "battery": "Батарея",
+    "cpu": "Процессор",
+    "disk": "Диск {path}",
+    "gpu": "Видеокарта",
+    "gpuIntegrated": "встроенная",
+    "load": "Нагрузка за 2 минуты",
+    "memory": "Память",
+    "network": "Сеть",
+    "processes": "Процессы",
+    "searchPlaceholder": "Поиск по имени или PID",
+    "temp": "Температура",
+    "tempState": {
+      "hot": "Горячо",
+      "normal": "Норма",
+      "warm": "Тепло"
+    }
+  },
+  "tasks": {
+    "clearDone": "Убрать выполненные",
+    "empty": "Список пуст",
+    "emptyHint": "Кликни в поле выше и запиши первую задачу",
+    "placeholder": "Задача… !!! — важно, @завтра — срок",
+    "progress": "{done} из {total} готово",
+    "title": "Список дел"
+  },
+  "todo": {
+    "keyword": {
+      "dayAfter": "послезавтра",
+      "today": "сегодня",
+      "tomorrow": "завтра"
+    },
+    "overdue": "просрочено"
+  },
+  "units": {
+    "bps": "{n} Б/с",
+    "days": "{n} д",
+    "daysShort": "{n} дн",
+    "gb": "ГБ",
+    "ghz": "ГГц",
+    "hours": "{n} ч",
+    "hoursShort": "{n} ч",
+    "kbps": "{n} КБ/с",
+    "kmh": "км/ч",
+    "mbps": "{n} МБ/с",
+    "minutes": "{n} мин",
+    "minutesShort": "{n} м"
+  },
+  "weather": {
+    "hourly": "По часам",
+    "loading": "Загрузка",
+    "noData": "Нет данных",
+    "uv": "УФ {n}"
+  },
+  "wifi": {
+    "connectFailed": "Не удалось подключиться",
+    "connecting": "Подключение…",
+    "disconnected": "Не подключено",
+    "nearby": "{n} рядом",
+    "off": "Wi‑Fi выключен",
+    "open": "Открытая",
+    "password": "Пароль",
+    "saved": "Сохранена",
+    "secured": "Защищена",
+    "title": "Сети Wi‑Fi",
+    "wrongPassword": "Неверный пароль"
+  }
+}

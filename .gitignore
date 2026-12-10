@@ -1,0 +1,18 @@
+# AI agents / editors
+.claude/
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local overrides and secrets
+*.local.qml
+.env
+*.log
+
+# Personal settings (see config/user.example.json)
+config/user.json

@@ -1,0 +1,328 @@
+{
+  "_meta": {
+    "name": "English",
+    "locale": "en_US",
+    "plural": "one-other"
+  },
+  "bar": {
+    "agent": "agent",
+    "clickRefresh": "Click: refresh",
+    "clickSystemTab": "Click: open the System tab",
+    "core": "core",
+    "cpuHeader": "CPU  {pct}%  ·  {temp}°C\nFrequencies, GHz:",
+    "cpuTemp": "CPU  {temp}°C — {state}",
+    "gpuLoad": "GPU  {n}%",
+    "layoutHint": "Click: next layout",
+    "mediaHint": "Left: pause · Middle: next · Right: player",
+    "ram": "Memory  {used} of {total} GB ({pct}%)",
+    "sound": "Sound",
+    "status": {
+      "caffeine": "Stay awake — screen stays on",
+      "mic": "Microphone: {apps}",
+      "nightLight": "Night light — {temp} K"
+    },
+    "swap": "Swap  {used} of {total} GB",
+    "volumeHint": "Scroll: volume, click: mute"
+  },
+  "battery": {
+    "app": "Battery",
+    "charging": "Charging",
+    "cycles": "Charge cycles  {n}",
+    "discharging": "On battery",
+    "full": "Fully charged",
+    "health": "Health  {n}% of design",
+    "left": "{time} left",
+    "littleLeft": "not much",
+    "low": "Low battery: {n}%",
+    "none": "No battery",
+    "onBattery": "Running on battery",
+    "plugIn": "Plug in the charger",
+    "pluggedIn": "Charger connected",
+    "power": "Power  {n} W",
+    "remaining": "Remaining  {time}",
+    "untilFull": "Until full  {time}"
+  },
+  "binds": {
+    "action": {
+      "brightness": "Brightness",
+      "cheatsheet": "Keybind cheatsheet",
+      "close": "Close window",
+      "dashboard": "Dashboard",
+      "drag": "Drag window",
+      "exit": "Exit Hyprland",
+      "float": "Toggle floating",
+      "focusDir": "Focus",
+      "fullscreen": "Fullscreen",
+      "launch": "Launch {name}",
+      "layout": "Layout",
+      "lock": "Lock screen",
+      "logout": "Log out",
+      "micMute": "Toggle microphone",
+      "move": "Move window to workspace",
+      "moveFollow": "Move window and follow",
+      "mute": "Toggle sound",
+      "next": "Next track",
+      "notifications": "Notification center",
+      "pin": "Pin window",
+      "playPause": "Play / pause",
+      "previous": "Previous track",
+      "resize": "Resize window",
+      "scratchpad": "Toggle scratchpad",
+      "screenshot": "Screenshot",
+      "swap": "Swap windows",
+      "swapPrev": "Swap with previous",
+      "toScratchpad": "Move to scratchpad",
+      "togglesplit": "Toggle split",
+      "volume": "Volume",
+      "workspace": "Go to workspace"
+    },
+    "dir": {
+      "down": "down",
+      "left": "left",
+      "right": "right",
+      "up": "up"
+    },
+    "group": {
+      "media": "Media keys",
+      "mouse": "Mouse",
+      "none": "No modifier"
+    },
+    "key": {
+      "back": "Back",
+      "forward": "Forward",
+      "lmb": "LMB",
+      "rmb": "RMB",
+      "wheelDown": "wheel ↓",
+      "wheelUp": "wheel ↑"
+    },
+    "readFailed": "Could not read binds — check Config.bindsFile",
+    "search": "Search for an action or key",
+    "subtitle": [
+      "{n} bind  ·  Esc to close",
+      "{n} binds  ·  Esc to close"
+    ],
+    "title": "Keyboard shortcuts",
+    "workspace": "workspace {n}"
+  },
+  "bt": {
+    "empty": "No devices. Press “+” to search for new ones",
+    "new": "New device",
+    "off": "Bluetooth is off — turn it on with the tile above",
+    "paired": "Paired"
+  },
+  "colorPicker": {
+    "app": "Color picker"
+  },
+  "common": {
+    "back": "Back",
+    "confirm": "Sure?",
+    "connected": "Connected",
+    "copied": "Copied",
+    "noData": "no data",
+    "nothingFound": "Nothing found",
+    "now": "now",
+    "off": "Off",
+    "on": "On",
+    "retry": "Retry",
+    "searching": "scanning…",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "wait": "Please wait…"
+  },
+  "dashboard": {
+    "greeting": {
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "morning": "Good morning",
+      "night": "Good night"
+    },
+    "tab": {
+      "media": "Media",
+      "overview": "Overview",
+      "settings": "Settings",
+      "system": "System",
+      "tasks": "Tasks"
+    }
+  },
+  "lock": {
+    "checking": "Checking…",
+    "enterPassword": "Enter password",
+    "lockedAt": "Locked at {time}",
+    "pamError": "PAM error: {error}",
+    "pamFailed": "Could not start PAM",
+    "pressAgain": "Press again",
+    "preview": "Preview — press Esc to close",
+    "tooMany": "Too many attempts — please wait",
+    "wrong": "Wrong password"
+  },
+  "lyrics": {
+    "idle": "Play some music and the lyrics will appear here",
+    "notFound": "No lyrics found for this track",
+    "offline": "Cannot reach lrclib.net",
+    "plain": "unsynced",
+    "searching": "Looking for lyrics…",
+    "synced": "synced",
+    "title": "Lyrics"
+  },
+  "media": {
+    "app": "Application",
+    "mixer": "Mixer",
+    "noPlayer": "No player running",
+    "noStreams": "No apps are playing audio right now",
+    "nothingPlaying": "Nothing playing",
+    "startMusic": "Play some music and it will show up here",
+    "startPlayer": "Start a player",
+    "unknownArtist": "Unknown artist"
+  },
+  "mouse": {
+    "app": "Mouse",
+    "asleep": "Mouse is asleep · data from {n} min ago",
+    "charge": "Time to charge it",
+    "charging": " · charging",
+    "low": "Mouse battery low: {n}%",
+    "noAccess": "No access to the dongle — install the udev rule:\nscripts/udev/70-atk-mouse.rules",
+    "noReply": "Mouse is not responding — move it"
+  },
+  "notifications": {
+    "allRead": "All caught up",
+    "collapse": "show less",
+    "count": [
+      "{n} notification",
+      "{n} notifications"
+    ],
+    "dndOn": "Do not disturb is on",
+    "empty": "No new notifications",
+    "expand": "show more",
+    "hint": "Right-click a card to dismiss it",
+    "open": "Open",
+    "system": "System",
+    "title": "Notifications"
+  },
+  "overview": {
+    "allDone": "All done",
+    "allHidden": "All cards are hidden — press the pencil in the header",
+    "dayProgress": "day {n}%",
+    "more": "{n} more →",
+    "noTasks": "No tasks — add some in the Tasks tab",
+    "row": {
+      "calendarTasks": "Calendar & tasks",
+      "clockWeather": "Clock & weather",
+      "player": "Player"
+    }
+  },
+  "pomodoro": {
+    "app": "Pomodoro",
+    "backToWork": "Back to work",
+    "breakOver": "Break is over",
+    "focus": "Focus",
+    "long": "Long break",
+    "restTime": "Time for a break",
+    "short": "Break",
+    "tab": {
+      "long": "Rest",
+      "short": "Break",
+      "work": "Focus"
+    },
+    "today": "today {n}",
+    "week": "Week"
+  },
+  "session": {
+    "lock": "Lock",
+    "logout": "Log out",
+    "poweroff": "Power off",
+    "poweroffLong": "Shut down",
+    "reboot": "Reboot",
+    "rebootLong": "Restart",
+    "screenshot": "Screenshot",
+    "screenshotSaved": "Screenshot saved",
+    "sleep": "Sleep"
+  },
+  "settings": {
+    "action": {
+      "airplane": "Airplane",
+      "lockShort": "Lock"
+    },
+    "caffeine": "Stay awake",
+    "caffeineOn": "Screen stays on",
+    "dnd": "Do not disturb",
+    "language": "Language",
+    "mic": "Microphone",
+    "micMuted": "Muted",
+    "nightLight": "Night light",
+    "pickerHint": "Left: HEX · Right: RGB",
+    "power": {
+      "balanced": "Balanced",
+      "performance": "Performance",
+      "performanceShort": "Performance",
+      "saver": "Power saver"
+    },
+    "powerMode": "Power mode"
+  },
+  "system": {
+    "battery": "Battery",
+    "cpu": "CPU",
+    "disk": "Disk {path}",
+    "gpu": "GPU",
+    "gpuIntegrated": "integrated",
+    "load": "Load, last 2 minutes",
+    "memory": "Memory",
+    "network": "Network",
+    "processes": "Processes",
+    "searchPlaceholder": "Search by name or PID",
+    "temp": "Temperature",
+    "tempState": {
+      "hot": "Hot",
+      "normal": "Normal",
+      "warm": "Warm"
+    }
+  },
+  "tasks": {
+    "clearDone": "Clear completed",
+    "empty": "Nothing here yet",
+    "emptyHint": "Click the field above and add your first task",
+    "placeholder": "Task… !!! for priority, @tomorrow for a due date",
+    "progress": "{done} of {total} done",
+    "title": "To-do"
+  },
+  "todo": {
+    "keyword": {
+      "dayAfter": "overmorrow",
+      "today": "today",
+      "tomorrow": "tomorrow"
+    },
+    "overdue": "overdue"
+  },
+  "units": {
+    "bps": "{n} B/s",
+    "days": "{n}d",
+    "daysShort": "{n}d",
+    "gb": "GB",
+    "ghz": "GHz",
+    "hours": "{n} h",
+    "hoursShort": "{n}h",
+    "kbps": "{n} KB/s",
+    "kmh": "km/h",
+    "mbps": "{n} MB/s",
+    "minutes": "{n} min",
+    "minutesShort": "{n}m"
+  },
+  "weather": {
+    "hourly": "Hourly",
+    "loading": "Loading",
+    "noData": "No data",
+    "uv": "UV {n}"
+  },
+  "wifi": {
+    "connectFailed": "Could not connect",
+    "connecting": "Connecting…",
+    "disconnected": "Not connected",
+    "nearby": "{n} nearby",
+    "off": "Wi‑Fi is off",
+    "open": "Open",
+    "password": "Password",
+    "saved": "Saved",
+    "secured": "Secured",
+    "title": "Wi‑Fi networks",
+    "wrongPassword": "Wrong password"
+  }
+}

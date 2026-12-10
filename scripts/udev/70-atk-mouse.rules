@@ -1,0 +1,5 @@
+# Gives the logged-in user access to the HID interfaces of ATK / VXE dongles (373B),
+# needed by the mouse battery module (scripts/mouse-battery.py). Install:
+#   sudo cp scripts/udev/70-atk-mouse.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=hidraw
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", TAG+="uaccess"

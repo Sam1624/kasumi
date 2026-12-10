@@ -1,0 +1,7 @@
+{
+    "_comment": "Copy to config/user.json and edit. Any property of config/Config.qml can be set here; ~/ is expanded.",
+    "avatarPath": "~/Pictures/avatar.png",
+    "musicDefaultArts": ["~/Pictures/covers/1.png", "~/Pictures/covers/2.png"],
+    "weatherLocation": "",
+    "screenshotDir": "~/Pictures/Screenshots"
+}
