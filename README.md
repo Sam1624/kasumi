@@ -232,7 +232,6 @@ hl.layer_rule({
   already loaded files — restart after such changes:
   `qs -p ~/.config/quickshell kill`, then `setsid -f qs -p ~/.config/quickshell -d`.
 
-Ideas for further work are in [IDEAS.md](IDEAS.md) (in Russian).
 
 `qs ipc call rightSide toggle` is kept for compatibility with old binds.
 

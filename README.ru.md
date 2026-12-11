@@ -234,7 +234,6 @@ hl.layer_rule({
   нужен перезапуск: `qs -p ~/.config/quickshell kill`, затем
   `setsid -f qs -p ~/.config/quickshell -d`.
 
-Идеи для дальнейшего развития — в [IDEAS.md](IDEAS.md).
 
 `qs ipc call rightSide toggle` оставлен для совместимости со старыми биндами.
 
