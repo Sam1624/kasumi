@@ -14,6 +14,20 @@
 
 **[Сайт и галерея](https://sam1624.github.io/kasumi/)** · [Релизы](https://github.com/Sam1624/kasumi/releases)
 
+<a href="https://sam1624.github.io/kasumi/#tour"><img src="docs/screenshots/tour.jpg" alt="Двухминутный обзор kasumi"></a>
+<p align="center"><sub><b><a href="https://sam1624.github.io/kasumi/#tour">Смотреть двухминутный обзор</a></b> на сайте: один дубль на настоящем ноутбуке, без звука.</sub></p>
+
+<table>
+  <tr>
+    <td valign="top" width="50%"><img src="docs/gifs/dashboard.gif" alt="Дашборд"><br><sub>Дашборд: вкладки, задачи и быстрые настройки</sub></td>
+    <td valign="top" width="50%"><img src="docs/gifs/launcher.gif" alt="Лаунчер"><br><sub>Лаунчер: ссылки, приложения, калькулятор</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/gifs/settings.gif" alt="Окно настроек"><br><sub>Окно настроек</sub></td>
+    <td valign="top"><img src="docs/gifs/colours.gif" alt="Новые обои перекрашивают оболочку"><br><sub>Новые обои — и оболочка берёт их цвета</sub></td>
+  </tr>
+</table>
+
 ![Бар](docs/screenshots/bar.png)
 
 <table>

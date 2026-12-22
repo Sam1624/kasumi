@@ -14,6 +14,20 @@ My Hyprland setup around kasumi (kitty, Neovim, wallust…) lives in [dotfiles](
 
 **[Website and gallery](https://sam1624.github.io/kasumi/)** · [Releases](https://github.com/Sam1624/kasumi/releases)
 
+<a href="https://sam1624.github.io/kasumi/#tour"><img src="docs/screenshots/tour.jpg" alt="Watch the two-minute tour of kasumi"></a>
+<p align="center"><sub><b><a href="https://sam1624.github.io/kasumi/#tour">Watch the two-minute tour</a></b> on the website: one take on a real laptop, no sound.</sub></p>
+
+<table>
+  <tr>
+    <td valign="top" width="50%"><img src="docs/gifs/dashboard.gif" alt="Dashboard"><br><sub>Dashboard: the tabs, tasks and quick settings</sub></td>
+    <td valign="top" width="50%"><img src="docs/gifs/launcher.gif" alt="Launcher"><br><sub>Launcher: links, apps, a calculator</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/gifs/settings.gif" alt="Settings window"><br><sub>Settings window</sub></td>
+    <td valign="top"><img src="docs/gifs/colours.gif" alt="A new wallpaper recolours the shell"><br><sub>A new wallpaper, and the shell takes its colours</sub></td>
+  </tr>
+</table>
+
 ![Bar](docs/screenshots/bar.png)
 
 <table>
