@@ -12,29 +12,29 @@ PanelWindow {
     id: popup
 
     readonly property bool open: PopupState.dashboardOpen
-    readonly property real cardW: 640
+    readonly property real cardW: 700
     readonly property int gap: 10
     readonly property int pad: 16
 
     readonly property var tabs: [
         {
-            icon: "",
+            icon: "\uDB82\uDE1D",
             label: I18n.tr("dashboard.tab.overview")
         },
         {
-            icon: "󰝚",
+            icon: "\uDB81\uDF5A",
             label: I18n.tr("dashboard.tab.media")
         },
         {
-            icon: "",
+            icon: "\uDB83\uDEE0",
             label: I18n.tr("dashboard.tab.system")
         },
         {
-            icon: "",
+            icon: "\uDB81\uDF56",
             label: I18n.tr("dashboard.tab.tasks")
         },
         {
-            icon: "",
+            icon: "\uDB85\uDD42",
             label: I18n.tr("dashboard.tab.settings")
         }
     ]
@@ -46,6 +46,7 @@ PanelWindow {
     function selectTab(i) {
         currentTab = Math.max(0, Math.min(tabs.length - 1, i));
     }
+    onCurrentTabChanged: PopupState.dashboardPulse++
 
     // 0 = hidden, 1 = open. Visibility follows the animated value instead of the
     // animation's running flag, which would unmap the surface for a frame on close.
@@ -72,7 +73,7 @@ PanelWindow {
     // Fixed-height window (tallest tab) so the surface is not resized on every
     // animation frame. Only the panel itself receives input (see mask).
     implicitWidth: cardW + Theme.radius * 2
-    implicitHeight: header.implicitHeight + tabBar.implicitHeight + maxPageH + gap * 2 + pad * 2 + 4
+    implicitHeight: header.implicitHeight + maxPageH + gap + 2 + pad * 2 + 4
     color: "transparent"
 
     mask: Region {
@@ -93,7 +94,9 @@ PanelWindow {
     }
 
     onOpenChanged: {
-        if (!open)
+        if (open)
+            PopupState.dashboardPulse++;
+        else
             PopupState.dashboardPinned = false;
     }
 
@@ -186,6 +189,9 @@ PanelWindow {
                         DashHeader {
                             id: header
                             Layout.fillWidth: true
+                            tabs: popup.tabs
+                            current: popup.currentTab
+                            onSelected: index => popup.selectTab(index)
                             onPowerRequested: popup.selectTab(4)
                             showEdit: popup.currentTab === 0
                             editActive: overviewHost.page ? overviewHost.page.editMode : false
@@ -193,17 +199,9 @@ PanelWindow {
                                 overviewHost.page.editMode = !overviewHost.page.editMode
                         }
 
-                        TabBar {
-                            id: tabBar
-                            Layout.fillWidth: true
-                            Layout.topMargin: 2
-                            tabs: popup.tabs
-                            current: popup.currentTab
-                            onSelected: index => popup.selectTab(index)
-                        }
-
                         Item {
                             id: stack
+                            Layout.topMargin: 2
                             Layout.fillWidth: true
                             Layout.preferredHeight: popup.pageHosts[popup.currentTab].implicitHeight
                             clip: true
@@ -229,6 +227,7 @@ PanelWindow {
                                         width: stack.width
                                         onOpenTasks: popup.selectTab(3)
                                         onOpenMedia: popup.selectTab(1)
+                                        onOpenSystem: popup.selectTab(2)
                                         gap: popup.gap
                                         active: popup.visible && overviewHost.current
                                     }

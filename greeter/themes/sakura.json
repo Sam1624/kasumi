@@ -1,0 +1,16 @@
+{
+    "name": "Sakura",
+    "layout": "center",
+    "clock": "thin",
+    "scene": "petals",
+    "colors": {
+        "background": "#2a1a24",
+        "text": "#fdeef4",
+        "muted": "#cfa9ba",
+        "accent": "#ff9ec4",
+        "accent2": "#ffc9a3",
+        "red": "#ff5c7a",
+        "green": "#a8d8a0",
+        "yellow": "#ffd27f"
+    }
+}

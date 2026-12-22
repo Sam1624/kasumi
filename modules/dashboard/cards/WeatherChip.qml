@@ -8,7 +8,7 @@ Rectangle {
     implicitWidth: chipRow.implicitWidth + 14
     implicitHeight: 22
     radius: 11
-    color: Theme.overlay
+    color: Qt.alpha(Theme.text, 0.07)
 
     Row {
         id: chipRow

@@ -13,14 +13,21 @@ Rectangle {
     signal clicked
     signal expandClicked
 
+    // Pill when off, rounded square when on: the shape morphs with the state
     implicitHeight: 56
-    radius: height / 2
-    color: active ? Theme.accent : (tgArea.containsMouse ? Qt.lighter(Theme.surface, 1.2) : Theme.surface)
+    radius: active ? 18 : height / 2
+    color: active ? Theme.accent : (tgArea.containsMouse ? Qt.alpha(Theme.surface, 0.95) : Theme.card)
     scale: tgArea.pressed ? 0.97 : 1.0
 
     Behavior on color {
         ColorAnimation {
-            duration: 100
+            duration: Theme.animNormal
+        }
+    }
+    Behavior on radius {
+        NumberAnimation {
+            duration: Theme.animSlow
+            easing.type: Easing.OutBack
         }
     }
     Behavior on scale {
@@ -38,8 +45,15 @@ Rectangle {
         Rectangle {
             Layout.preferredWidth: 38
             Layout.preferredHeight: 38
-            radius: 19
-            color: tg.active ? Qt.alpha(Theme.base, 0.22) : Theme.overlay
+            radius: tg.active ? 12 : 19
+            color: tg.active ? Qt.alpha(Theme.base, 0.18) : Qt.alpha(Theme.text, 0.07)
+
+            Behavior on radius {
+                NumberAnimation {
+                    duration: Theme.animSlow
+                    easing.type: Easing.OutBack
+                }
+            }
 
             Text {
                 anchors.centerIn: parent
@@ -47,6 +61,14 @@ Rectangle {
                 color: tg.active ? Theme.base : Theme.text
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSizeNormal + 6
+                scale: tgArea.pressed ? 0.85 : 1
+
+                Behavior on scale {
+                    NumberAnimation {
+                        duration: Theme.animFast
+                        easing.type: Easing.OutBack
+                    }
+                }
             }
         }
 
@@ -97,7 +119,7 @@ Rectangle {
         width: 30
         height: 30
         radius: 15
-        color: chevArea.containsMouse ? (tg.active ? Qt.alpha(Theme.base, 0.22) : Theme.overlay) : (tg.expanded ? (tg.active ? Qt.alpha(Theme.base, 0.16) : Qt.alpha(Theme.overlay, 0.7)) : "transparent")
+        color: chevArea.containsMouse ? (tg.active ? Qt.alpha(Theme.base, 0.22) : Qt.alpha(Theme.text, 0.1)) : (tg.expanded ? (tg.active ? Qt.alpha(Theme.base, 0.16) : Qt.alpha(Theme.text, 0.07)) : "transparent")
 
         Behavior on color {
             ColorAnimation {

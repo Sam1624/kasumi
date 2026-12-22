@@ -3,22 +3,23 @@ import QtQuick.Layouts
 import qs.theme
 import qs.services
 import qs.components
+import ".."
 
-Card {
+DashCard {
     id: card
 
     signal openTasks
 
-    readonly property var topItems: Todo.pending.slice(0, 4)
+    readonly property var topItems: Todo.pending.slice(0, 3)
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 12
-        spacing: 6
+        anchors.margins: Theme.cardPad
+        spacing: 7
 
-        SectionHeader {
+        DashLabel {
             Layout.fillWidth: true
-            icon: ""
+            icon: "\uDB81\uDF56"
             title: I18n.tr("common.today")
             trailing: Todo.total > 0 ? Todo.doneCount + "/" + Todo.total : ""
         }
@@ -85,25 +86,6 @@ Card {
 
         Item {
             Layout.fillHeight: true
-        }
-
-        MiniBar {
-            Layout.fillWidth: true
-            icon: "󰻠"
-            value: SystemStats.cpuUsage
-            barColor: Theme.error
-        }
-        MiniBar {
-            Layout.fillWidth: true
-            icon: "󰍛"
-            value: SystemStats.ramFrac
-            barColor: Theme.warning
-        }
-        MiniBar {
-            Layout.fillWidth: true
-            icon: ""
-            value: SystemStats.diskFrac
-            barColor: Theme.accentAlt
         }
     }
 }

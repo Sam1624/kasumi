@@ -109,7 +109,7 @@ Singleton {
         let m;
         if ((m = a.match(/^hl\.dsp\.exec_cmd\(([\s\S]*)\)$/))) {
             const cmd = root.evalExpr(m[1], vars).trim();
-            const known = [["qs ipc call rightSide toggle", "notifications"], ["qs ipc call dashboard toggle", "dashboard"], ["qs ipc call binds toggle", "cheatsheet"], ["lock.sh", "lock"], ["hyprlock", "lock"], ["wpctl set-volume", "volume"], ["wpctl set-mute @DEFAULT_AUDIO_SOURCE@", "micMute"], ["wpctl set-mute", "mute"], ["brightnessctl", "brightness"], ["playerctl next", "next"], ["playerctl previous", "previous"], ["playerctl play-pause", "playPause"], ["flameshot", "screenshot"], ["uwsm stop", "logout"]];
+            const known = [["qs ipc call launcher links", "links"], ["qs ipc call launcher", "launcher"], ["qs ipc call power", "power"], ["qs ipc call rightSide toggle", "notifications"], ["qs ipc call dashboard toggle", "dashboard"], ["qs ipc call binds toggle", "cheatsheet"], ["qs ipc call settings open tasks", "taskManager"], ["qs ipc call settings", "settings"], ["lock.sh", "lock"], ["hyprlock", "lock"], ["wpctl set-volume", "volume"], ["wpctl set-mute @DEFAULT_AUDIO_SOURCE@", "micMute"], ["wpctl set-mute", "mute"], ["brightnessctl", "brightness"], ["playerctl next", "next"], ["playerctl previous", "previous"], ["playerctl play-pause", "playPause"], ["flameshot", "screenshot"], ["uwsm stop", "logout"]];
             for (const k of known)
                 if (cmd.indexOf(k[0]) >= 0)
                     return {

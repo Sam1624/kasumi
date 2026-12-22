@@ -16,20 +16,20 @@ RowLayout {
     onActiveChanged: if (!active)
         input.focus = false
 
-    Card {
+    DashCard {
         Layout.fillWidth: true
         Layout.fillHeight: true
-        implicitHeight: 380
+        implicitHeight: 392
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 14
+            anchors.margins: 16
             spacing: 10
 
             RowLayout {
                 Layout.fillWidth: true
 
-                SectionHeader {
+                DashLabel {
                     Layout.fillWidth: true
                     icon: ""
                     title: I18n.tr("tasks.title")
@@ -73,11 +73,11 @@ RowLayout {
 
             Rectangle {
                 Layout.fillWidth: true
-                implicitHeight: 40
-                radius: 12
-                color: Theme.base
+                implicitHeight: 42
+                radius: height / 2
+                color: Qt.alpha(Theme.base, 0.5)
                 border.width: 1
-                border.color: input.activeFocus ? Theme.accent : Theme.outline
+                border.color: input.activeFocus ? Qt.alpha(Theme.accent, 0.6) : "transparent"
 
                 Behavior on border.color {
                     ColorAnimation {
@@ -360,24 +360,24 @@ RowLayout {
         }
     }
 
-    Card {
+    DashCard {
         id: pomoCard
         property bool settingsMode: false
         Layout.preferredWidth: 236
         Layout.fillHeight: true
-        implicitHeight: 380
+        implicitHeight: 392
 
         readonly property color modeColor: Pomodoro.mode === "work" ? Theme.accent : (Pomodoro.mode === "short" ? Theme.success : Theme.accentAlt)
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 14
+            anchors.margins: 16
             spacing: 12
 
             RowLayout {
                 Layout.fillWidth: true
 
-                SectionHeader {
+                DashLabel {
                     Layout.fillWidth: true
                     icon: ""
                     title: I18n.tr("pomodoro.app")

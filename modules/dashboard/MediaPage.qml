@@ -48,10 +48,10 @@ ColumnLayout {
         when: page.active
     }
 
-    Card {
+    DashCard {
         id: hero
         Layout.fillWidth: true
-        implicitHeight: 212
+        implicitHeight: 220
         clip: true
 
         HoverHandler {
@@ -128,8 +128,8 @@ ColumnLayout {
 
         RowLayout {
             anchors.fill: parent
-            anchors.margins: 18
-            spacing: 20
+            anchors.margins: 20
+            spacing: 22
 
             CoverArt {
                 id: cover
@@ -137,7 +137,7 @@ ColumnLayout {
                 Layout.preferredHeight: 176
                 url: Media.artUrl
                 fallbackUrl: Media.defaultArtUrl
-                radius: 22
+                radius: Theme.cardRadius - 6
                 shadow: true
                 scale: Media.playing ? 1 : 0.93
 
@@ -211,8 +211,8 @@ ColumnLayout {
                 Marquee {
                     Layout.fillWidth: true
                     text: Media.displayTitle
-                    pixelSize: Theme.fontSizeLarge + 6
-                    weight: Theme.fontWeightBold
+                    pixelSize: Theme.fontSizeLarge + 10
+                    weight: Font.Black
                     run: page.active && heroHover.hovered
                 }
 
@@ -330,21 +330,21 @@ ColumnLayout {
 
         LyricsCard {
             Layout.fillWidth: true
-            implicitHeight: 236
+            implicitHeight: 230
             active: page.active
         }
 
-        Card {
+        DashCard {
             Layout.preferredWidth: 250
-            implicitHeight: 236
+            implicitHeight: 230
 
             ColumnLayout {
                 id: mixCol
                 anchors.fill: parent
-                anchors.margins: 12
+                anchors.margins: Theme.cardPad
                 spacing: 8
 
-                SectionHeader {
+                DashLabel {
                     Layout.fillWidth: true
                     icon: ""
                     title: I18n.tr("media.mixer")

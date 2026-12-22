@@ -1,0 +1,16 @@
+{
+    "name": "Kasumi",
+    "layout": "center",
+    "clock": "bold",
+    "scene": "mist",
+    "colors": {
+        "background": "#1e1e2e",
+        "text": "#d2eceb",
+        "muted": "#93a5a4",
+        "accent": "#ecb3ef",
+        "accent2": "#9cc4ff",
+        "red": "#f8516f",
+        "green": "#8fd6a8",
+        "yellow": "#ecb699"
+    }
+}

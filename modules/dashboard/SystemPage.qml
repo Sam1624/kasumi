@@ -77,20 +77,20 @@ ColumnLayout {
         }
     }
 
-    Card {
+    DashCard {
         Layout.fillWidth: true
         implicitHeight: 128
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 12
+            anchors.margins: Theme.cardPad
             spacing: 6
 
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 14
 
-                SectionHeader {
+                DashLabel {
                     Layout.fillWidth: true
                     icon: ""
                     title: I18n.tr("system.load")
@@ -167,17 +167,17 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: page.gap
 
-        Card {
+        DashCard {
             Layout.fillWidth: true
             Layout.preferredWidth: 3
-            implicitHeight: 112
+            implicitHeight: 120
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 12
+                anchors.margins: Theme.cardPad
                 spacing: 4
 
-                SectionHeader {
+                DashLabel {
                     Layout.fillWidth: true
                     icon: Wifi.icon
                     title: I18n.tr("system.network")
@@ -191,14 +191,14 @@ ColumnLayout {
                     StyledText {
                         text: " " + SystemStats.formatSpeed(SystemStats.netDown)
                         color: Theme.accent
-                        font.pixelSize: Theme.fontSizeSmall - 1
-                        font.weight: Theme.fontWeightBold
+                        font.pixelSize: Theme.fontSizeLarge
+                        font.weight: Font.Black
                     }
                     StyledText {
                         text: " " + SystemStats.formatSpeed(SystemStats.netUp)
                         color: Theme.accentAlt
-                        font.pixelSize: Theme.fontSizeSmall - 1
-                        font.weight: Theme.fontWeightBold
+                        font.pixelSize: Theme.fontSizeLarge
+                        font.weight: Font.Black
                     }
                 }
 
@@ -227,16 +227,16 @@ ColumnLayout {
             }
         }
 
-        Card {
+        DashCard {
             Layout.fillWidth: true
             Layout.preferredWidth: 2
-            implicitHeight: 112
+            implicitHeight: 120
 
             readonly property color batColor: BatteryInfo.charging ? Theme.success : (BatteryInfo.low ? Theme.error : Theme.accent)
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 12
+                anchors.margins: Theme.cardPad
                 spacing: 10
 
                 Meter {
@@ -262,23 +262,23 @@ ColumnLayout {
         }
     }
 
-    Card {
+    DashCard {
         Layout.fillWidth: true
-        implicitHeight: procCol.implicitHeight + 24
+        implicitHeight: procCol.implicitHeight + 28
 
         ColumnLayout {
             id: procCol
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: 12
+            anchors.margins: Theme.cardPad
             spacing: 6
 
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
 
-                SectionHeader {
+                DashLabel {
                     Layout.fillWidth: false
                     Layout.preferredWidth: implicitWidth
                     icon: ""
@@ -289,9 +289,9 @@ ColumnLayout {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 26
                     radius: 13
-                    color: Theme.base
+                    color: Qt.alpha(Theme.base, 0.5)
                     border.width: 1
-                    border.color: procSearch.activeFocus ? Theme.accent : Theme.outline
+                    border.color: procSearch.activeFocus ? Qt.alpha(Theme.accent, 0.6) : "transparent"
 
                     TextInput {
                         id: procSearch
@@ -382,8 +382,8 @@ ColumnLayout {
 
                             width: parent.width
                             height: 26
-                            radius: 8
-                            color: armed ? Qt.alpha(Theme.error, 0.18) : (rowHover.hovered ? Theme.overlay : "transparent")
+                            radius: 9
+                            color: armed ? Qt.alpha(Theme.error, 0.18) : (rowHover.hovered ? Qt.alpha(Theme.text, 0.06) : "transparent")
 
                             HoverHandler {
                                 id: rowHover

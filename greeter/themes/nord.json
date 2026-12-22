@@ -1,0 +1,16 @@
+{
+    "name": "Nord",
+    "layout": "center",
+    "clock": "thin",
+    "scene": "snow",
+    "colors": {
+        "background": "#2e3440",
+        "text": "#eceff4",
+        "muted": "#d8dee9",
+        "accent": "#88c0d0",
+        "accent2": "#81a1c1",
+        "red": "#bf616a",
+        "green": "#a3be8c",
+        "yellow": "#ebcb8b"
+    }
+}

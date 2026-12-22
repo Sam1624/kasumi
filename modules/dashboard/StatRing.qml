@@ -1,101 +1,74 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Shapes
 import qs.theme
 import qs.components
 
-Card {
+// One gauge of the System page: an open ring with the value inside,
+// a quiet label and a detail line below.
+DashCard {
     id: sr
+
     property string icon: ""
     property string title: ""
     property real value: 0
     property string centerText: ""
     property string detail: ""
     property color ringColor: Theme.accent
-    property real shown: value
 
-    Behavior on shown {
-        NumberAnimation {
-            duration: 450
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    implicitHeight: 148
+    implicitHeight: 152
 
     ColumnLayout {
         anchors.centerIn: parent
-        spacing: 6
+        spacing: 4
 
         Item {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 78
-            Layout.preferredHeight: 78
+            Layout.preferredWidth: 84
+            Layout.preferredHeight: 84
 
-            Shape {
+            ArcRing {
                 anchors.fill: parent
-                preferredRendererType: Shape.CurveRenderer
-
-                ShapePath {
-                    strokeColor: Theme.overlay
-                    strokeWidth: 7
-                    fillColor: "transparent"
-                    capStyle: ShapePath.RoundCap
-                    PathAngleArc {
-                        centerX: 39
-                        centerY: 39
-                        radiusX: 34
-                        radiusY: 34
-                        startAngle: 135
-                        sweepAngle: 270
-                    }
-                }
-
-                ShapePath {
-                    strokeColor: sr.shown > 0.004 ? sr.ringColor : "transparent"
-                    strokeWidth: 7
-                    fillColor: "transparent"
-                    capStyle: ShapePath.RoundCap
-                    PathAngleArc {
-                        centerX: 39
-                        centerY: 39
-                        radiusX: 34
-                        radiusY: 34
-                        startAngle: 135
-                        sweepAngle: 270 * Math.max(0, Math.min(1, sr.shown))
-                    }
-                }
+                thickness: 8
+                value: sr.value
+                color: sr.ringColor
+                duration: 450
             }
 
             StyledText {
                 anchors.centerIn: parent
+                anchors.verticalCenterOffset: -2
                 text: sr.centerText
-                font.pixelSize: Theme.fontSizeNormal + 2
-                font.weight: Theme.fontWeightBold
+                font.pixelSize: Theme.fontSizeLarge + 4
+                font.weight: Font.Black
             }
 
             StyledText {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
-                anchors.bottomMargin: 2
+                anchors.bottomMargin: 0
                 text: sr.icon
                 color: sr.ringColor
-                font.pixelSize: Theme.fontSizeNormal
+                font.family: Theme.iconFontFamily
+                font.pixelSize: 15
             }
         }
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 4
             text: sr.title
-            font.pixelSize: Theme.fontSizeSmall - 1
+            color: Theme.subtext
+            font.pixelSize: Theme.labelSize
             font.weight: Theme.fontWeightBold
+            font.capitalization: Font.AllUppercase
+            font.letterSpacing: 1.2
         }
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             text: sr.detail
-            color: Theme.subtext
             font.pixelSize: Theme.fontSizeSmall - 3
+            font.weight: Theme.fontWeightMedium
         }
     }
 }

@@ -1,0 +1,16 @@
+{
+    "name": "Catppuccin Mocha",
+    "layout": "side",
+    "clock": "bold",
+    "scene": "mist",
+    "colors": {
+        "background": "#1e1e2e",
+        "text": "#cdd6f4",
+        "muted": "#a6adc8",
+        "accent": "#cba6f7",
+        "accent2": "#89b4fa",
+        "red": "#f38ba8",
+        "green": "#a6e3a1",
+        "yellow": "#f9e2af"
+    }
+}

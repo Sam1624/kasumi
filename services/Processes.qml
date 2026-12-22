@@ -12,7 +12,9 @@ Singleton {
     property string filter: ""
     property var expanded: ({})
 
-    property var all: []                   // [{ pid, ppid, name, cpu, mem }]
+    property int interval: 3000
+    // [{ pid, ppid, name, cpu, mem, state, rss (KiB), threads, user, cmd }]
+    property var all: []
 
     readonly property var rows: {
         const key = sortBy === "mem" ? "mem" : "cpu";
@@ -61,8 +63,8 @@ Singleton {
         expanded = e;
     }
 
-    function kill(pid) {
-        Quickshell.execDetached(["kill", "" + pid]);
+    function kill(pid, sig) {
+        Quickshell.execDetached(["kill", "-" + (sig || "TERM"), "" + pid]);
         refreshSoon.restart();
     }
 
@@ -75,27 +77,39 @@ Singleton {
     // than the lifetime average ps reports. Parent PIDs come from ps.
     Process {
         id: proc
-        command: ["sh", "-c", "LC_ALL=C top -b -n 2 -d 0.5 -w 256 | awk '/^ *PID/{n++; next} n==2 && $1 ~ /^[0-9]+$/ {printf \"%s\\t%s\\t%s\\t\", $1, $9, $10; for (i = 12; i <= NF; i++) printf \"%s \", $i; print \"\"}'; echo '---'; ps -eo pid=,ppid="]
+        command: ["sh", "-c", "LC_ALL=C top -b -n 2 -d 0.5 -w 256 | awk '/^ *PID/{n++; next} n==2 && $1 ~ /^[0-9]+$/ {printf \"%s\\t%s\\t%s\\t%s\\t\", $1, $9, $10, $8; for (i = 12; i <= NF; i++) printf \"%s \", $i; print \"\"}'; echo '@@ps@@'; LC_ALL=C ps -eo pid=,ppid=,rss=,nlwp=,user:32=,args="]
         stdout: StdioCollector {
             onStreamFinished: {
-                const parts = text.split("---");
-                const parent = {};
+                const parts = text.split("@@ps@@");
+                const info = {};
                 for (const l of (parts[1] || "").trim().split("\n")) {
-                    const f = l.trim().split(/\s+/);
-                    if (f.length >= 2)
-                        parent[f[0]] = parseInt(f[1]);
+                    const m = l.match(/^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s?(.*)$/);
+                    if (m)
+                        info[m[1]] = {
+                            ppid: parseInt(m[2]),
+                            rss: parseInt(m[3]),
+                            threads: parseInt(m[4]),
+                            user: m[5],
+                            cmd: m[6]
+                        };
                 }
                 const res = [];
                 for (const line of parts[0].trim().split("\n")) {
                     const p = line.split("\t");
-                    if (p.length < 4 || p[3].trim() === "top")
+                    if (p.length < 5 || p[4].trim() === "top")
                         continue;
+                    const i = info[p[0]] || {};
                     res.push({
                         pid: parseInt(p[0]),
-                        ppid: parent[p[0]] || 0,
-                        name: p[3].trim(),
+                        ppid: i.ppid || 0,
+                        name: p[4].trim(),
                         cpu: parseFloat(p[1].replace(",", ".")) || 0,
-                        mem: parseFloat(p[2].replace(",", ".")) || 0
+                        mem: parseFloat(p[2].replace(",", ".")) || 0,
+                        state: p[3],
+                        rss: i.rss || 0,
+                        threads: i.threads || 1,
+                        user: i.user || "",
+                        cmd: i.cmd || p[4].trim()
                     });
                 }
                 root.all = res;
@@ -104,7 +118,7 @@ Singleton {
     }
 
     Timer {
-        interval: 3000
+        interval: root.interval
         running: root.watchers > 0
         repeat: true
         triggeredOnStart: true

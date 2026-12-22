@@ -17,3 +17,4 @@ __pycache__/
 # Personal settings (see config/user.example.json)
 config/user.json
 IDEAS.md
+RELEASING.md

@@ -43,7 +43,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         anchors.margins: -3
-        radius: Theme.tileRadius + 3
+        radius: Theme.cardRadius + 3
         color: "transparent"
         border.width: 2
         border.color: Qt.alpha(Theme.accent, row.isHidden ? 0.25 : 0.6)

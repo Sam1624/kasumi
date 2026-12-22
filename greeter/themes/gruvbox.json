@@ -1,0 +1,16 @@
+{
+    "name": "Gruvbox",
+    "layout": "side",
+    "clock": "stack",
+    "scene": "fireflies",
+    "colors": {
+        "background": "#282828",
+        "text": "#ebdbb2",
+        "muted": "#a89984",
+        "accent": "#fabd2f",
+        "accent2": "#fe8019",
+        "red": "#fb4934",
+        "green": "#b8bb26",
+        "yellow": "#d79921"
+    }
+}

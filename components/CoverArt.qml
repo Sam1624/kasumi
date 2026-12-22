@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Effects
+import Quickshell.Widgets
 import qs.theme
 
 // Track cover: the player's image, falling back to a default cover and then
@@ -43,14 +44,6 @@ Item {
     }
 
     Rectangle {
-        id: mask
-        anchors.fill: parent
-        radius: root.radius
-        visible: false
-        layer.enabled: true
-    }
-
-    Rectangle {
         anchors.fill: parent
         radius: root.radius
         opacity: root.ready ? 0 : 1
@@ -81,18 +74,34 @@ Item {
         }
     }
 
-    MultiEffect {
+    // Clipped with ClippingRectangle: a MultiEffect mask leaves the corners square
+    RectangularShadow {
+        anchors.fill: art
+        visible: root.shadow
+        radius: root.radius
+        blur: 18
+        offset.y: 6
+        color: Qt.alpha("black", 0.5)
+        opacity: art.opacity
+        scale: art.scale
+    }
+
+    ClippingRectangle {
         id: art
         anchors.fill: parent
-        source: root.image
+        radius: root.radius
+        color: "transparent"
         opacity: root.ready ? 1 : 0
-        maskEnabled: true
-        maskSource: mask
-        shadowEnabled: root.shadow
-        shadowBlur: 0.9
-        shadowOpacity: 0.55
-        shadowVerticalOffset: 6
-        shadowColor: "black"
+
+        Image {
+            anchors.fill: parent
+            source: root.useFallback ? root.fallbackUrl : root.url
+            fillMode: Image.PreserveAspectCrop
+            sourceSize.width: root.textureSize
+            sourceSize.height: root.textureSize
+            asynchronous: true
+            cache: true
+        }
 
         Behavior on opacity {
             NumberAnimation {

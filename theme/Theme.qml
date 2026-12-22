@@ -11,6 +11,9 @@ Singleton {
     readonly property color overlay: Qt.lighter(WallustColors.background, 1.30)
     readonly property color surfaceHover: Qt.lighter(surface, 1.25)
     readonly property color outline: Qt.alpha(text, 0.07)
+    // Card fill and tonal accent wash for highlighted cards
+    readonly property color card: Qt.alpha(surface, 0.72)
+    readonly property color tonal: Qt.alpha(accent, 0.16)
 
     readonly property color text: WallustColors.foreground
     readonly property color subtext: WallustColors.color8
@@ -28,6 +31,11 @@ Singleton {
     readonly property int tileRadius: 14
     readonly property int frameRadius: 18
     readonly property int spacing: 10
+    // Dashboard cards: radii are concentric with the panel (radius - padding)
+    readonly property int cardRadius: 24
+    readonly property int innerRadius: 14
+    readonly property int cardPad: 14
+    readonly property int labelSize: 11
     readonly property int padding: 12
 
     readonly property string fontFamily: "JetBrainsMono Nerd Font Mono"

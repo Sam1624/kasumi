@@ -30,13 +30,13 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        implicitHeight: 6
-        radius: 3
+        implicitHeight: 8
+        radius: 4
         color: Theme.overlay
 
         Rectangle {
             height: parent.height
-            radius: 3
+            radius: 4
             width: Math.max(height, parent.width * Math.max(0, Math.min(1, parent.parent.value)))
             color: parent.parent.barColor
 

@@ -15,25 +15,15 @@ PanelWindow {
     property bool shown: false
     property bool armed: false
 
-    readonly property bool isLevel: kind === "volume" || kind === "brightness"
-    readonly property bool toggleOn: kind === "caps" ? LockKeys.capsLock : (kind === "num" ? LockKeys.numLock : true)
-    readonly property string label: kind === "caps" ? "Caps Lock" : (kind === "num" ? "Num Lock" : (KeyboardLayout.fullName || KeyboardLayout.layout))
-    readonly property real value: kind === "volume" ? (Audio.muted ? 0 : Audio.volume) : Backlight.brightness
-    readonly property string icon: {
-        if (kind === "volume")
-            return Audio.icon;
-        if (kind === "caps")
-            return LockKeys.capsLock ? "󰪛" : "󰬶";
-        if (kind === "num")
-            return LockKeys.numLock ? "󰎠" : "󰎡";
-        if (kind === "layout")
-            return "󰌌";
-        if (Backlight.brightness < 0.34)
-            return "󰃞";
-        if (Backlight.brightness < 0.67)
-            return "󰃟";
-        return "󰃠";
+    OsdInfo {
+        id: info
+        kind: osd.kind
     }
+    readonly property bool isLevel: info.isLevel
+    readonly property bool toggleOn: info.toggleOn
+    readonly property string label: info.label
+    readonly property real value: info.value
+    readonly property string icon: info.icon
 
     readonly property real cardW: 300
     readonly property real cardH: 52
@@ -41,6 +31,11 @@ PanelWindow {
     function show(k) {
         if (!armed || !Config.osdEnabled || PopupState.dashboardOpen)
             return;
+        // The launcher takes the same place, so it shows the change itself
+        if (LauncherState.open) {
+            LauncherState.osd(k);
+            return;
+        }
         kind = k;
         shown = true;
         hideTimer.restart();
@@ -79,6 +74,14 @@ PanelWindow {
         interval: 2500
         running: true
         onTriggered: osd.armed = true
+    }
+
+    Connections {
+        target: LauncherState
+        function onOpenChanged() {
+            if (LauncherState.open)
+                osd.shown = false;
+        }
     }
 
     Connections {

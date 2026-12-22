@@ -12,6 +12,7 @@ Item {
     property bool editMode: false
     signal openTasks
     signal openMedia
+    signal openSystem
 
     readonly property var defaultOrder: ["top", "music", "bottom"]
     readonly property var order: {
@@ -86,7 +87,8 @@ Item {
             }
 
             WeatherCard {
-                Layout.preferredWidth: 270
+                Layout.preferredWidth: 268
+                Layout.fillHeight: true
             }
         }
     }
@@ -96,7 +98,7 @@ Item {
         key: "music"
         title: I18n.tr("overview.row.player")
         page: overview
-        implicitHeight: 140
+        implicitHeight: 128
 
         MusicCard {
             anchors.fill: parent
@@ -121,10 +123,22 @@ Item {
                 Layout.fillWidth: true
             }
 
-            TodayCard {
-                Layout.preferredWidth: 230
+            ColumnLayout {
+                Layout.fillWidth: false
+                Layout.preferredWidth: 244
                 Layout.fillHeight: true
-                onOpenTasks: overview.openTasks()
+                spacing: overview.gap
+
+                TodayCard {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    onOpenTasks: overview.openTasks()
+                }
+
+                ResourceCard {
+                    Layout.fillWidth: true
+                    onOpenSystem: overview.openSystem()
+                }
             }
         }
     }

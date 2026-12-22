@@ -10,13 +10,19 @@ Rectangle {
     signal clicked
 
     implicitHeight: 54
-    radius: Theme.radius / 2
-    color: active ? Theme.accent : (pbArea.containsMouse ? Theme.overlay : Theme.base)
+    radius: active ? Theme.innerRadius : height / 2.6
+    color: active ? Theme.accent : (pbArea.containsMouse ? Qt.alpha(Theme.text, 0.09) : Qt.alpha(Theme.text, 0.04))
     scale: pbArea.pressed ? 0.96 : 1.0
 
     Behavior on color {
         ColorAnimation {
-            duration: 100
+            duration: Theme.animNormal
+        }
+    }
+    Behavior on radius {
+        NumberAnimation {
+            duration: Theme.animSlow
+            easing.type: Easing.OutBack
         }
     }
     Behavior on scale {

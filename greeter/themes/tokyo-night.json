@@ -1,0 +1,16 @@
+{
+    "name": "Tokyo Night",
+    "layout": "split",
+    "clock": "stack",
+    "scene": "stars",
+    "colors": {
+        "background": "#1a1b26",
+        "text": "#c0caf5",
+        "muted": "#a9b1d6",
+        "accent": "#7aa2f7",
+        "accent2": "#bb9af7",
+        "red": "#f7768e",
+        "green": "#9ece6a",
+        "yellow": "#e0af68"
+    }
+}

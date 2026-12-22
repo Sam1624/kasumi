@@ -16,11 +16,28 @@ Singleton {
     // the cursor reaches it, then releases it like a hover open.
     property bool dashboardSoft: false
     property int dashboardRequestedTab: -1
+    // Bumped when the dashboard opens or changes tab; cards replay their entrance
+    property int dashboardPulse: 0
 
     function openDashboard(tab) {
         dashboardRequestedTab = tab;
         dashboardSoft = true;
         softTimer.restart();
+    }
+
+    // Settings window (a normal toplevel, not a popup): page id to show,
+    // a setting to point at after a search, and a pulse for card entrances
+    property bool settingsOpen: false
+    property string settingsPage: "appearance"
+    property string settingsHighlight: ""
+    property int settingsPulse: 0
+
+    function openSettings(page) {
+        if (page)
+            settingsPage = page;
+        settingsOpen = true;
+        dashboardPinned = false;
+        dashboardSoft = false;
     }
 
     property bool notificationsTrigger: false
@@ -30,6 +47,8 @@ Singleton {
 
     property bool powerTrigger: false
     property bool powerHover: false
+    // Opened with a key (qs ipc call power toggle): takes the keyboard, stays until used
+    property bool powerKeyboard: false
     readonly property bool powerOpen: powerReveal.open
 
     function closeAll() {
@@ -39,6 +58,7 @@ Singleton {
         dashboardTrigger = dashboardHover = false;
         notificationsTrigger = notificationsHover = false;
         powerTrigger = powerHover = false;
+        powerKeyboard = false;
     }
 
     HoverReveal {
@@ -67,6 +87,6 @@ Singleton {
     HoverReveal {
         id: powerReveal
         interval: 250
-        wanted: root.powerTrigger || root.powerHover
+        wanted: root.powerTrigger || root.powerHover || root.powerKeyboard
     }
 }

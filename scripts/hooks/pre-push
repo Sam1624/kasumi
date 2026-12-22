@@ -1,0 +1,15 @@
+#!/bin/sh
+# pre-push: the public repository only receives releases made by scripts/release.sh.
+# Day-to-day commits live on dev and go to the private remote.
+# Other repositories (forks included) are not affected.
+case "$2" in
+    *[:/]Sam1624/kasumi | *[:/]Sam1624/kasumi.git | *[:/]Sam1624/kasumi/) ;;
+    *) exit 0 ;;
+esac
+
+[ "$KASUMI_RELEASE" = 1 ] && exit 0
+
+echo "pre-push: $2 is public and only receives releases — push stopped" >&2
+echo "  everyday work:  git push private dev" >&2
+echo "  new release:    scripts/release.sh X.Y.Z" >&2
+exit 1

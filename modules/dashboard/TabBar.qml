@@ -2,59 +2,85 @@ import QtQuick
 import qs.theme
 import qs.components
 
-Rectangle {
+// Tabs as glyphs; the current one opens up to show its label on a tonal pill
+// that glides after it. The wheel steps through the tabs.
+Item {
     id: bar
 
     property var tabs: []          // [{ icon, label }]
     property int current: 0
     signal selected(int index)
 
-    readonly property real segW: tabs.length > 0 ? (width - 8) / tabs.length : 0
+    readonly property Item currentItem: rep.count > current ? rep.itemAt(current) : null
 
-    implicitHeight: 42
-    radius: height / 2
-    color: Theme.surface
-    border.width: 1
-    border.color: Theme.outline
+    implicitWidth: row.implicitWidth
+    implicitHeight: 36
+
+    WheelHandler {
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: event => {
+            const next = bar.current + (event.angleDelta.y < 0 ? 1 : -1);
+            if (next >= 0 && next < bar.tabs.length)
+                bar.selected(next);
+        }
+    }
 
     Rectangle {
-        x: 4 + bar.current * bar.segW
-        y: 4
-        width: bar.segW
-        height: bar.height - 8
+        id: pill
+        x: bar.currentItem ? bar.currentItem.x : 0
+        width: bar.currentItem ? bar.currentItem.width : 0
+        height: bar.height
         radius: height / 2
-        color: Theme.accent
+        color: Theme.tonal
 
         Behavior on x {
             NumberAnimation {
-                duration: Theme.animSlow
-                easing.type: Easing.OutBack
-                easing.overshoot: 0.8
+                duration: Theme.animPanel
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: Theme.curveEmphasized
+            }
+        }
+        Behavior on width {
+            NumberAnimation {
+                duration: Theme.animPanel
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: Theme.curveEmphasized
             }
         }
     }
 
     Row {
-        x: 4
-        y: 4
+        id: row
+        height: parent.height
+        spacing: 2
 
         Repeater {
+            id: rep
             model: bar.tabs
 
             delegate: Item {
-                id: seg
+                id: tab
                 required property var modelData
                 required property int index
                 readonly property bool active: bar.current === index
+                property real labelW: active ? label.implicitWidth + 8 : 0
 
-                width: bar.segW
-                height: bar.height - 8
+                height: row.height
+                width: 40 + labelW
+
+                Behavior on labelW {
+                    NumberAnimation {
+                        duration: Theme.animPanel
+                        easing.type: Easing.BezierSpline
+                        easing.bezierCurve: Theme.curveEmphasized
+                    }
+                }
 
                 Rectangle {
                     anchors.fill: parent
                     radius: height / 2
                     color: Theme.text
-                    opacity: segArea.containsMouse && !seg.active ? 0.06 : 0
+                    opacity: tabArea.containsMouse && !tab.active ? 0.06 : 0
 
                     Behavior on opacity {
                         NumberAnimation {
@@ -63,32 +89,54 @@ Rectangle {
                     }
                 }
 
-                Row {
-                    anchors.centerIn: parent
-                    spacing: 7
+                StyledText {
+                    id: glyph
+                    x: tab.active ? 13 : (40 - width) / 2
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: tab.modelData.icon
+                    color: tab.active ? Theme.accent : (tabArea.containsMouse ? Theme.text : Theme.subtext)
+                    font.family: Theme.iconFontFamily
+                    font.pixelSize: 17
+                    scale: tabArea.pressed ? 0.85 : 1
 
-                    StyledText {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: seg.modelData.icon
-                        color: seg.active ? Theme.base : (segArea.containsMouse ? Theme.text : Theme.subtext)
-                        font.pixelSize: Theme.fontSizeNormal + 1
-
-                        Behavior on color {
-                            ColorAnimation {
-                                duration: Theme.animNormal
-                            }
+                    Behavior on x {
+                        NumberAnimation {
+                            duration: Theme.animPanel
+                            easing.type: Easing.BezierSpline
+                            easing.bezierCurve: Theme.curveEmphasized
                         }
                     }
+                    Behavior on color {
+                        ColorAnimation {
+                            duration: Theme.animNormal
+                        }
+                    }
+                    Behavior on scale {
+                        NumberAnimation {
+                            duration: Theme.animFast
+                            easing.type: Easing.OutBack
+                        }
+                    }
+                }
+
+                Item {
+                    anchors.left: glyph.right
+                    anchors.leftMargin: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: tab.labelW
+                    height: label.implicitHeight
+                    clip: true
 
                     StyledText {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: seg.modelData.label
-                        color: seg.active ? Theme.base : (segArea.containsMouse ? Theme.text : Theme.subtext)
+                        id: label
+                        text: tab.modelData.label
+                        color: Theme.accent
                         font.pixelSize: Theme.fontSizeSmall - 1
-                        font.weight: seg.active ? Theme.fontWeightBold : Theme.fontWeightMedium
+                        font.weight: Theme.fontWeightBold
+                        opacity: tab.active ? 1 : 0
 
-                        Behavior on color {
-                            ColorAnimation {
+                        Behavior on opacity {
+                            NumberAnimation {
                                 duration: Theme.animNormal
                             }
                         }
@@ -96,11 +144,11 @@ Rectangle {
                 }
 
                 MouseArea {
-                    id: segArea
+                    id: tabArea
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: bar.selected(seg.index)
+                    onClicked: bar.selected(tab.index)
                 }
             }
         }

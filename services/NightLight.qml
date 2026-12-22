@@ -18,6 +18,13 @@ Singleton {
         check.restart();
     }
 
+    // Change the temperature; a running hyprsunset follows over its IPC
+    function setTemperature(t) {
+        Config.set("nightTemp", Math.round(t));
+        if (enabled)
+            Quickshell.execDetached(["hyprctl", "hyprsunset", "temperature", "" + Math.round(t)]);
+    }
+
     Process {
         id: probe
         command: ["pgrep", "-x", "hyprsunset"]

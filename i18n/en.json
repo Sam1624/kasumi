@@ -46,6 +46,8 @@
     "action": {
       "brightness": "Brightness",
       "cheatsheet": "Keybind cheatsheet",
+      "settings": "Settings",
+      "taskManager": "Task manager",
       "close": "Close window",
       "dashboard": "Dashboard",
       "drag": "Drag window",
@@ -54,7 +56,9 @@
       "focusDir": "Focus",
       "fullscreen": "Fullscreen",
       "launch": "Launch {name}",
+      "launcher": "App launcher",
       "layout": "Layout",
+      "links": "Quick links",
       "lock": "Lock screen",
       "logout": "Log out",
       "micMute": "Toggle microphone",
@@ -65,6 +69,7 @@
       "notifications": "Notification center",
       "pin": "Pin window",
       "playPause": "Play / pause",
+      "power": "Power menu",
       "previous": "Previous track",
       "resize": "Resize window",
       "scratchpad": "Toggle scratchpad",
@@ -144,6 +149,45 @@
       "tasks": "Tasks"
     }
   },
+  "greeter": {
+    "background": "Background",
+    "backgroundHint": "To add more, drop videos, GIFs or images into {dir}",
+    "error": "greetd error: {error}",
+    "noSessions": "No Wayland sessions found",
+    "noUsers": "No users found",
+    "preview": "Preview — password: demo, Esc to close",
+    "scene": "Theme scene",
+    "test": "Test — the password is checked, the session is not started",
+    "theme": "Theme",
+    "themeAuto": "From wallpaper",
+    "unavailable": "greetd is not running"
+  },
+  "launcher": {
+    "mode": {
+      "apps": "Apps",
+      "windows": "Windows",
+      "links": "Links"
+    },
+    "placeholder": {
+      "apps": "Apps · = calculate · > run",
+      "windows": "Open windows",
+      "links": "Links"
+    },
+    "kind": {
+      "window": "window",
+      "link": "link",
+      "web": "web"
+    },
+    "hint": {
+      "window": "workspace {n}",
+      "copy": "Enter: copy",
+      "cmd": "Shift+Enter: in a terminal"
+    },
+    "web": "Search on {site}",
+    "cmd": "Run the command",
+    "noWindows": "No open windows",
+    "keys": "↑↓ select   Enter open   Tab next tab   Esc close"
+  },
   "lock": {
     "checking": "Checking…",
     "enterPassword": "Enter password",
@@ -208,7 +252,8 @@
       "calendarTasks": "Calendar & tasks",
       "clockWeather": "Clock & weather",
       "player": "Player"
-    }
+    },
+    "uptime": "up {t}"
   },
   "pomodoro": {
     "app": "Pomodoro",
@@ -324,5 +369,470 @@
     "secured": "Secured",
     "title": "Wi‑Fi networks",
     "wrongPassword": "Wrong password"
+  },
+  "prefs": {
+    "title": "Settings",
+    "search": "Search settings",
+    "filter": "Filter",
+    "noResults": "Nothing found",
+    "none": "Not set",
+    "images": "Images",
+    "group": {
+      "kasumi": "kasumi",
+      "system": "System",
+      "tools": "Tools"
+    },
+    "page": {
+      "appearance": "Wallpaper & colours",
+      "interface": "Interface",
+      "launcher": "Launcher",
+      "lock": "Lock & files",
+      "windows": "Windows",
+      "wifi": "Wi‑Fi",
+      "bluetooth": "Bluetooth",
+      "sound": "Sound",
+      "display": "Display",
+      "power": "Power & battery",
+      "keyboard": "Keyboard",
+      "mouse": "Mouse & touchpad",
+      "notifications": "Notifications",
+      "datetime": "Date, time & language",
+      "tasks": "Task manager",
+      "about": "About"
+    },
+    "unit": {
+      "sec": "s",
+      "ms": "ms",
+      "hz": "Hz",
+      "w": "W",
+      "wh": "Wh",
+      "kb": "KB",
+      "mb": "MB"
+    },
+    "appearance": {
+      "subtitle": "The wallpaper sets the colours of the whole shell: wallust builds a palette from it.",
+      "card": {
+        "current": "Current wallpaper",
+        "wallust": "wallust",
+        "gallery": "Gallery"
+      },
+      "count": [
+        "{n} wallpaper",
+        "{n} wallpapers"
+      ],
+      "paletteHint": "Click a colour to copy its HEX code.",
+      "random": "Random",
+      "regenerate": "Rebuild colours",
+      "regenerating": "Rebuilding…",
+      "auto": "auto",
+      "noWallpapers": "No images in {dir}",
+      "row": {
+        "backend": "Backend",
+        "colorSpace": "Colour space",
+        "palette": "Palette",
+        "contrast": "Check contrast",
+        "saturation": "Extra saturation",
+        "threshold": "Threshold",
+        "fallback": "Missing colours",
+        "folder": "Wallpaper folder"
+      },
+      "hint": {
+        "backend": "How colours are read from the image",
+        "colorSpace": "Where colours are compared and mixed",
+        "palette": "Dark or light scheme and its variant",
+        "contrast": "Keep text readable against the background",
+        "saturation": "Make the colours more vivid",
+        "threshold": "How different two colours must be; auto picks it per image",
+        "fallback": "How to fill the palette when the image has few colours"
+      }
+    },
+    "interface": {
+      "subtitle": "How kasumi looks and what it shows.",
+      "card": {
+        "profile": "Profile",
+        "bar": "Panel",
+        "dashboard": "Dashboard",
+        "osd": "On-screen indicators"
+      },
+      "row": {
+        "displayName": "Name",
+        "avatar": "Avatar",
+        "barSpectrum": "Spectrum in the media pill",
+        "weatherLocation": "Weather city",
+        "showMonthTitle": "Month above the calendar",
+        "agentWindow": "Agent indicator",
+        "osdEnabled": "Volume and brightness indicator",
+        "osdTimeout": "Indicator duration",
+        "osdLockKeys": "Caps Lock and Num Lock",
+        "osdLayout": "Keyboard layout changes"
+      },
+      "hint": {
+        "displayName": "Used in the dashboard greeting",
+        "avatar": "Dashboard and lock screen picture",
+        "barSpectrum": "Runs cava while music plays",
+        "weatherLocation": "Empty: found from your IP address",
+        "agentWindow": "How long it stays after the agent's last action",
+        "osdEnabled": "Shown when they change"
+      },
+      "autoLocation": "Automatic"
+    },
+    "launcher": {
+      "subtitle": "Super+D opens apps, Super+I opens links.",
+      "card": {
+        "general": "General",
+        "links": "Links"
+      },
+      "row": {
+        "terminal": "Terminal",
+        "searchUrl": "Web search",
+        "shortcuts": "Tricks",
+        "links": "Quick links"
+      },
+      "hint": {
+        "terminal": "For Shift+Enter commands and terminal apps",
+        "searchUrl": "%s is replaced by the query",
+        "shortcuts": "=2+2 counts, >command runs a command, Tab switches tabs, text typed in the wrong layout still finds apps",
+        "links": "The icon is a Nerd Font glyph: paste one into the small field"
+      },
+      "addLink": "Add",
+      "newLink": "New link",
+      "linkName": "Name"
+    },
+    "lock": {
+      "subtitle": "Lock screen and where kasumi keeps files.",
+      "card": {
+        "lock": "Lock screen",
+        "files": "Files"
+      },
+      "row": {
+        "builtin": "Built-in lock screen",
+        "command": "Lock command",
+        "pam": "PAM service",
+        "wallpaper": "Background",
+        "lockNow": "Try it",
+        "screenshots": "Screenshots",
+        "todoTxt": "todo.txt mirror",
+        "binds": "Keybinds file"
+      },
+      "hint": {
+        "builtin": "Off: the command below is used instead",
+        "command": "For example hyprlock",
+        "pam": "File in /etc/pam.d that checks the password",
+        "wallpaper": "Empty: the current wallpaper",
+        "screenshots": "Folder for screenshots",
+        "todoTxt": "Tasks are also written to this file; empty: off",
+        "binds": "Read by the keybind cheatsheet (Super+/)"
+      },
+      "lockNow": "Lock now"
+    },
+    "windows": {
+      "subtitle": "Hyprland settings. Changes apply at once and are kept in {file}.",
+      "card": {
+        "layout": "Layout",
+        "effects": "Effects"
+      },
+      "row": {
+        "layout": "Tiling layout",
+        "gapsIn": "Gaps between windows",
+        "gapsOut": "Gaps at screen edges",
+        "border": "Border width",
+        "rounding": "Corner rounding",
+        "resizeOnBorder": "Resize by dragging borders",
+        "blur": "Blur",
+        "blurSize": "Blur size",
+        "blurPasses": "Blur passes",
+        "shadow": "Shadows",
+        "activeOpacity": "Active window opacity",
+        "inactiveOpacity": "Inactive window opacity",
+        "dimInactive": "Dim inactive windows",
+        "animations": "Animations"
+      },
+      "hint": {
+        "layout": "How new windows share the screen",
+        "resizeOnBorder": "Drag a window's edge with the mouse",
+        "animations": "Window and workspace animations of Hyprland"
+      }
+    },
+    "wifi": {
+      "row": {
+        "enabled": "Wi‑Fi",
+        "airplane": "Airplane mode"
+      },
+      "hint": {
+        "airplane": "Turns Wi‑Fi and Bluetooth off"
+      },
+      "card": {
+        "networks": "Networks"
+      },
+      "advanced": "Connections",
+      "disconnect": "Disconnect",
+      "connect": "Connect"
+    },
+    "bluetooth": {
+      "row": {
+        "enabled": "Bluetooth"
+      },
+      "card": {
+        "paired": "My devices",
+        "nearby": "Nearby"
+      },
+      "scan": "Search",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "offHint": "Turn Bluetooth on to see your devices and find new ones nearby",
+      "noPaired": "No paired devices yet",
+      "scanHint": "Put the device in pairing mode and press Search"
+    },
+    "sound": {
+      "card": {
+        "output": "Output",
+        "input": "Input",
+        "apps": "Applications"
+      },
+      "row": {
+        "output": "Output device",
+        "input": "Microphone",
+        "apps": "App volume"
+      },
+      "hint": {
+        "output": "Pick the circle to make a device the default",
+        "input": "Default recording device and its level",
+        "apps": "Apps playing or recording right now"
+      },
+      "noInputs": "No microphones",
+      "mixer": "Mixer"
+    },
+    "display": {
+      "card": {
+        "screen": "Screen"
+      },
+      "row": {
+        "brightness": "Brightness",
+        "nightLight": "Night light",
+        "nightTemp": "Night light temperature",
+        "vrr": "Adaptive sync (VRR)",
+        "resolution": "Resolution",
+        "refresh": "Refresh rate",
+        "scale": "Scale",
+        "rotation": "Rotation"
+      },
+      "noBacklight": "No backlight control found",
+      "hint": {
+        "nightLight": "Warmer colours in the evening (hyprsunset)",
+        "nightTemp": "Lower is warmer",
+        "vrr": "Matches the refresh rate to games and video",
+        "scale": "Size of everything on this screen"
+      },
+      "vrrAlways": "On",
+      "vrrFullscreen": "Fullscreen",
+      "apply": "Apply",
+      "cancel": "Cancel",
+      "keep": "Keep",
+      "revert": "Revert",
+      "keepPrompt": [
+        "Keep this display mode? It goes back in {n} second",
+        "Keep this display mode? It goes back in {n} seconds"
+      ]
+    },
+    "power": {
+      "card": {
+        "battery": "Battery",
+        "mode": "Power mode",
+        "session": "Session"
+      },
+      "timeLeft": "Time left",
+      "untilFull": "Until full",
+      "drain": "Drain",
+      "chargeRate": "Charging at",
+      "health": "Health",
+      "energy": "Energy",
+      "design": "Design capacity",
+      "cycles": "Cycles",
+      "row": {
+        "profile": "Power profile",
+        "caffeine": "Stay awake",
+        "session": "Session actions"
+      },
+      "hint": {
+        "profile": "Battery life against speed",
+        "caffeine": "Keep the screen on and stop the idle lock",
+        "session": "Logout, reboot and power off ask for a second click"
+      }
+    },
+    "keyboard": {
+      "subtitle": "Layouts and typing. Applies at once to every keyboard.",
+      "card": {
+        "layouts": "Layouts",
+        "keys": "Keys",
+        "repeat": "Typing"
+      },
+      "current": "now: {name}",
+      "default": "default",
+      "row": {
+        "add": "Add a layout",
+        "switch": "Switch layouts with",
+        "caps": "Caps Lock",
+        "compose": "Compose on Right Alt",
+        "numlock": "Num Lock on at start",
+        "repeatRate": "Repeat rate",
+        "repeatDelay": "Repeat delay",
+        "test": "Try it"
+      },
+      "choose": "Choose…",
+      "hint": {
+        "switch": "Key combination that cycles the layouts",
+        "compose": "Type special characters: Right Alt, then e.g. o and \"",
+        "repeatRate": "Characters per second while a key is held"
+      },
+      "none": "None",
+      "capsNormal": "Caps Lock",
+      "capsEscape": "Escape",
+      "capsSwap": "Swap with Escape",
+      "capsCtrl": "Ctrl",
+      "capsBackspace": "Backspace",
+      "testHere": "Type here…"
+    },
+    "mouse": {
+      "subtitle": "Pointer, scrolling and touchpad gestures.",
+      "card": {
+        "pointer": "Mouse",
+        "touchpad": "Touchpad"
+      },
+      "row": {
+        "sensitivity": "Pointer speed",
+        "accel": "Acceleration",
+        "natural": "Natural scrolling",
+        "scrollFactor": "Scroll speed",
+        "leftHanded": "Left-handed",
+        "follow": "Focus follows mouse",
+        "hideOnType": "Hide the pointer while typing",
+        "hideIdle": "Hide an idle pointer",
+        "tap": "Tap to click",
+        "tpNatural": "Natural scrolling",
+        "dwt": "Off while typing",
+        "clickMethod": "Right click",
+        "dragLock": "Drag lock",
+        "tpScroll": "Scroll speed"
+      },
+      "hint": {
+        "sensitivity": "0 leaves the device speed as it is",
+        "accel": "Flat: the pointer moves exactly as the hand",
+        "follow": "Whether pointing at a window focuses it",
+        "tpNatural": "Content follows the fingers",
+        "clickMethod": "Bottom-right corner, or a click with two fingers",
+        "dragLock": "Lifting a finger does not drop what is dragged"
+      },
+      "accelDefault": "Default",
+      "accelAdaptive": "Adaptive",
+      "accelFlat": "Flat",
+      "followAlways": "Always",
+      "followLoose": "Loose",
+      "clickAreas": "Corner",
+      "clickFingers": "Two fingers"
+    },
+    "notifications": {
+      "card": {
+        "behaviour": "Pop-ups",
+        "history": "History"
+      },
+      "row": {
+        "dnd": "Do not disturb",
+        "timeout": "Pop-up duration",
+        "test": "Test"
+      },
+      "hint": {
+        "dnd": "Only urgent notifications pop up",
+        "timeout": "Urgent ones stay until closed"
+      },
+      "send": "Send a test",
+      "testTitle": "Hello from kasumi",
+      "testBody": "This is how notifications look.",
+      "clear": "Clear",
+      "empty": "No notifications"
+    },
+    "datetime": {
+      "card": {
+        "time": "Time",
+        "language": "Language"
+      },
+      "synced": "synchronised",
+      "row": {
+        "timezone": "Time zone",
+        "ntp": "Set time automatically",
+        "clock24h": "24-hour time",
+        "clockSeconds": "Seconds in the panel",
+        "language": "Interface language",
+        "locale": "System locale"
+      },
+      "hint": {
+        "timezone": "Changing it asks for your password",
+        "ntp": "Synchronise over the internet (NTP)",
+        "clockSeconds": "The clock at the top of the screen",
+        "language": "Language of kasumi",
+        "locale": "Language of other apps; change it with localectl"
+      },
+      "system": "System"
+    },
+    "tasks": {
+      "processes": "Processes",
+      "performance": "Performance",
+      "network": "Network",
+      "disk": "Disk",
+      "search": "Search by name, command, PID or user",
+      "mine": "Mine",
+      "count": [
+        "{n} process",
+        "{n} processes"
+      ],
+      "col": {
+        "name": "Name",
+        "user": "User",
+        "threads": "Threads"
+      },
+      "selectHint": "Select a process: Delete ends it",
+      "end": "End",
+      "kill": "Kill",
+      "loadAvg": "Load average {a} · {b} · {c}",
+      "swap": "Swap {used} / {total} GB",
+      "diskUsage": "/ {used} of {total} GB",
+      "read": "Read",
+      "write": "Write"
+    },
+    "about": {
+      "uptime": "Up {time}",
+      "card": {
+        "hardware": "Hardware",
+        "software": "Software",
+        "files": "kasumi"
+      },
+      "cpu": "Processor",
+      "threads": [
+        "{n} thread",
+        "{n} threads"
+      ],
+      "gpu": "Graphics",
+      "memory": "Memory",
+      "disk": "Disk",
+      "kernel": "Kernel",
+      "row": {
+        "config": "Settings file",
+        "folder": "Config folder",
+        "restart": "Restart the shell",
+        "github": "Source code"
+      },
+      "hint": {
+        "restart": "Reloads everything, like logging in again"
+      },
+      "restart": "Restart",
+      "open": "Open"
+    },
+    "entry": {
+      "settings": "kasumi settings",
+      "settingsKeywords": "settings preferences options control panel",
+      "tasks": "Task manager",
+      "tasksKeywords": "processes system monitor kill cpu memory",
+      "subtitle": "kasumi"
+    },
+    "open": "All settings"
   }
 }

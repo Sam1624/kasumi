@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.theme
+import qs.config
 import qs.services
 
 PanelWindow {
@@ -49,7 +50,7 @@ PanelWindow {
                         return 0;
                     if (n.expireTimeout > 0)
                         return Math.min(n.expireTimeout * 1000, 15000);
-                    return n.urgency === 0 ? 3500 : 6000;
+                    return n.urgency === 0 ? Math.min(3500, Config.toastTimeout) : Config.toastTimeout;
                 }
 
                 width: col.width

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.theme
+import qs.config
 import qs.state
 import qs.services
 import qs.components
@@ -15,13 +16,22 @@ BarPill {
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
-        text: Time.format("HH:mm")
+        text: Time.format(Config.clock24h ? "HH:mm" : "h:mm")
         font.weight: Theme.fontWeightBold
     }
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
+        visible: Config.clockSeconds
         text: Time.format(":ss")
+        color: Theme.subtext
+        font.weight: Theme.fontWeightBold
+    }
+
+    StyledText {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: !Config.clock24h
+        text: Time.format(" AP")
         color: Theme.subtext
         font.weight: Theme.fontWeightBold
     }

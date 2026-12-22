@@ -4,8 +4,9 @@ import qs.theme
 import qs.config
 import qs.services
 import qs.components
+import ".."
 
-Card {
+DashCard {
     id: card
 
     readonly property var weekHeader: [1, 2, 3, 4, 5, 6, 0].map(d => I18n.dayName(d, true))
@@ -15,7 +16,7 @@ Card {
     property int viewMonth: new Date().getMonth()
     readonly property var cells: buildCells(viewYear, viewMonth)
 
-    implicitHeight: calCol.implicitHeight + 24
+    implicitHeight: calCol.implicitHeight + 28
 
     function buildCells(y, m) {
         const first = new Date(y, m, 1);
@@ -54,7 +55,7 @@ Card {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: 12
+        anchors.margins: Theme.cardPad
         spacing: 4
 
         RowLayout {
@@ -63,9 +64,11 @@ Card {
             spacing: 0
 
             StyledText {
-                text: I18n.monthName(card.viewMonth) + " " + card.viewYear
-                color: Theme.accent
-                font.pixelSize: Theme.fontSizeSmall
+                Layout.leftMargin: 4
+                text: I18n.monthName(card.viewMonth) + "  <font color=\"" + Theme.subtext + "\">" + card.viewYear + "</font>"
+                textFormat: Text.StyledText
+                color: Theme.text
+                font.pixelSize: Theme.fontSizeLarge
                 font.weight: Theme.fontWeightBold
 
                 MouseArea {
@@ -107,9 +110,10 @@ Card {
                     Layout.bottomMargin: 4
                     horizontalAlignment: Text.AlignHCenter
                     text: modelData
-                    color: index >= 5 ? Theme.accentAlt : Theme.text
-                    font.pixelSize: Theme.fontSizeSmall - 2
+                    color: index >= 5 ? Theme.accentAlt : Theme.subtext
+                    font.pixelSize: Theme.labelSize
                     font.weight: Theme.fontWeightBold
+                    font.capitalization: Font.AllUppercase
                 }
             }
 
@@ -127,10 +131,10 @@ Card {
 
                     Rectangle {
                         anchors.centerIn: parent
-                        width: 26
+                        width: 28
                         height: 26
-                        radius: 13
-                        color: cell.isToday ? Theme.accent : (cellArea.containsMouse ? Theme.overlay : "transparent")
+                        radius: 9
+                        color: cell.isToday ? Theme.accent : (cellArea.containsMouse ? Qt.alpha(Theme.text, 0.08) : "transparent")
 
                         Behavior on color {
                             ColorAnimation {

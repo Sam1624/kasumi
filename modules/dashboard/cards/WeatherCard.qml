@@ -3,13 +3,14 @@ import QtQuick.Layouts
 import qs.theme
 import qs.services
 import qs.components
+import ".."
 
-Card {
+DashCard {
     id: card
 
     property int pageIdx: 0
 
-    implicitHeight: col.implicitHeight + 24
+    implicitHeight: col.implicitHeight + 32
     clip: true
 
     MouseArea {
@@ -21,7 +22,7 @@ Card {
     Row {
         anchors.top: parent.top
         anchors.right: parent.right
-        anchors.margins: 12
+        anchors.margins: 16
         spacing: 4
         z: 2
 
@@ -32,7 +33,7 @@ Card {
                 width: index === card.pageIdx ? 14 : 6
                 height: 6
                 radius: 3
-                color: index === card.pageIdx ? Theme.accent : Theme.overlay
+                color: index === card.pageIdx ? Theme.accent : Qt.alpha(Theme.text, 0.15)
 
                 Behavior on width {
                     NumberAnimation {
@@ -46,11 +47,11 @@ Card {
 
     ColumnLayout {
         id: col
-        width: card.width - 24
+        width: card.width - 32
         anchors.top: parent.top
-        anchors.topMargin: 12
+        anchors.topMargin: 16
         spacing: 8
-        x: card.pageIdx === 0 ? 12 : -card.width
+        x: card.pageIdx === 0 ? 16 : -card.width
         opacity: card.pageIdx === 0 ? 1 : 0
 
         Behavior on x {
@@ -73,7 +74,7 @@ Card {
             StyledText {
                 text: Weather.glyph
                 opacity: Weather.current ? 1 : 0.4
-                font.pixelSize: 42
+                font.pixelSize: 46
             }
 
             ColumnLayout {
@@ -83,8 +84,8 @@ Card {
                 StyledText {
                     text: Weather.current ? Weather.current.temp + "°" : (Weather.error ? "—" : "…")
                     color: Theme.accent
-                    font.pixelSize: 30
-                    font.weight: Theme.fontWeightBold
+                    font.pixelSize: 40
+                    font.weight: Font.Black
                 }
 
                 StyledText {
@@ -136,7 +137,7 @@ Card {
                     required property var modelData
                     Layout.fillWidth: true
                     implicitHeight: fc.implicitHeight + 12
-                    radius: 10
+                    radius: Theme.innerRadius
                     color: Qt.alpha(Theme.base, 0.45)
 
                     ColumnLayout {
@@ -169,10 +170,10 @@ Card {
 
     Item {
         id: page2
-        width: card.width - 24
-        height: card.height - 24
-        y: 12
-        x: card.pageIdx === 1 ? 12 : card.width
+        width: card.width - 32
+        height: card.height - 32
+        y: 16
+        x: card.pageIdx === 1 ? 16 : card.width
         opacity: card.pageIdx === 1 ? 1 : 0
 
         Behavior on x {

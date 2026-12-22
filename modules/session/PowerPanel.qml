@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import qs.theme
 import qs.state
@@ -23,6 +24,7 @@ PanelWindow {
     WlrLayershell.namespace: "qs-leftmenu"
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.exclusiveZone: -1
+    WlrLayershell.keyboardFocus: PopupState.powerKeyboard ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     readonly property int btnW: 60
     readonly property int btnH: 56
@@ -33,6 +35,8 @@ PanelWindow {
     property int armTimeout: 3000
 
     property string armed: ""
+    // Button picked with the keyboard
+    property int cursor: 0
 
     readonly property var actionColors: ({
             lock: Theme.accent,
@@ -96,6 +100,23 @@ PanelWindow {
         }
     }
 
+    Connections {
+        target: PopupState
+        function onPowerKeyboardChanged() {
+            if (PopupState.powerKeyboard) {
+                popup.cursor = 0;
+                popup.armed = "";
+                keys.forceActiveFocus();
+            }
+        }
+    }
+
+    function moveCursor(step) {
+        cursor = (cursor + step + actions.length) % actions.length;
+        if (armed !== "" && armed !== actions[cursor].id)
+            armed = "";
+    }
+
     Timer {
         id: armTimer
         interval: popup.armTimeout
@@ -118,6 +139,27 @@ PanelWindow {
 
             HoverHandler {
                 onHoveredChanged: PopupState.powerHover = hovered
+            }
+
+            FocusScope {
+                id: keys
+                focus: true
+                Keys.onPressed: event => {
+                    if (event.key === Qt.Key_Down || event.key === Qt.Key_J || event.key === Qt.Key_Tab)
+                        popup.moveCursor(1);
+                    else if (event.key === Qt.Key_Up || event.key === Qt.Key_K || event.key === Qt.Key_Backtab)
+                        popup.moveCursor(-1);
+                    else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space)
+                        popup.trigger(popup.actions[popup.cursor].id);
+                    else if (event.key >= Qt.Key_1 && event.key < Qt.Key_1 + popup.actions.length) {
+                        popup.cursor = event.key - Qt.Key_1;
+                        popup.trigger(popup.actions[popup.cursor].id);
+                    } else if (event.key === Qt.Key_Escape)
+                        PopupState.powerKeyboard = false;
+                    else
+                        return;
+                    event.accepted = true;
+                }
             }
 
             DebugFrame {
@@ -163,6 +205,7 @@ PanelWindow {
                             id: btn
                             required property var modelData
                             readonly property bool isArmed: popup.armed === modelData.id
+                            readonly property bool picked: PopupState.powerKeyboard && popup.cursor === index
 
                             required property int index
                             Layout.preferredWidth: popup.btnW
@@ -205,7 +248,9 @@ PanelWindow {
                                 }
                             ]
                             radius: 16
-                            color: isArmed ? popup.actionColors[modelData.id] : (area.containsMouse ? Theme.surface : "transparent")
+                            color: isArmed ? popup.actionColors[modelData.id] : (area.containsMouse || picked ? Theme.surface : "transparent")
+                            border.width: picked && !isArmed ? 1 : 0
+                            border.color: Qt.alpha(popup.actionColors[modelData.id], 0.6)
                             scale: area.pressed ? 0.94 : 1.0
 
                             Behavior on color {
@@ -252,12 +297,25 @@ PanelWindow {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
+                                onEntered: if (PopupState.powerKeyboard)
+                                    popup.cursor = btn.index
                                 onClicked: popup.trigger(btn.modelData.id)
                             }
                         }
                     }
                 }
             }
+        }
+    }
+
+    IpcHandler {
+        target: "power"
+
+        function toggle(): void {
+            PopupState.powerKeyboard = !PopupState.powerKeyboard;
+        }
+        function close(): void {
+            PopupState.powerKeyboard = false;
         }
     }
 }

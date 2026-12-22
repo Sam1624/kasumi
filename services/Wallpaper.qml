@@ -13,6 +13,26 @@ Singleton {
     readonly property string path: Config.lockWallpaper !== "" ? Config.lockWallpaper : detected
     readonly property string url: path !== "" ? "file://" + path : ""
 
+    function apply(file) {
+        Quickshell.execDetached(Config.wallpaperCommand.map(a => a.replace("%s", file)));
+        detected = file;
+        if (Config.wallustAfterWallpaper)
+            wallustLater.restart();
+        refreshLater.restart();
+    }
+
+    Timer {
+        id: wallustLater
+        interval: 800
+        onTriggered: Wallust.regenerate()
+    }
+
+    Timer {
+        id: refreshLater
+        interval: 1500
+        onTriggered: root.refresh()
+    }
+
     function refresh() {
         if (!proc.running)
             proc.running = true;

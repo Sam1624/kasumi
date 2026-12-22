@@ -4,7 +4,7 @@ import qs.theme
 import qs.services
 import qs.components
 
-Card {
+DashCard {
     id: card
 
     property bool active: false
@@ -26,10 +26,10 @@ Card {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 12
+        anchors.margins: Theme.cardPad
         spacing: 6
 
-        SectionHeader {
+        DashLabel {
             Layout.fillWidth: true
             icon: "󰍡"
             title: I18n.tr("lyrics.title")

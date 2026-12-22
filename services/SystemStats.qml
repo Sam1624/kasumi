@@ -13,6 +13,10 @@ Singleton {
     property real cpuUsage: 0      // 0..1
     property real cpuFreq: 0       // GHz
     property var cpuCores: []      // per-core frequency, GHz
+    property var coreUsage: []     // per-core load, 0..1
+    property var loadAvg: [0, 0, 0]
+    property real diskRead: 0      // bytes/s, all physical disks
+    property real diskWrite: 0     // bytes/s
     property real swapUsed: 0      // GB
     property real swapTotal: 0     // GB
     property real ramUsed: 0       // GB
@@ -31,6 +35,8 @@ Singleton {
     property var ramHistory: []
     property var downHistory: []
     property var upHistory: []
+    property var readHistory: []
+    property var writeHistory: []
 
     readonly property real ramFrac: ramTotal > 0 ? ramUsed / ramTotal : 0
     readonly property real diskFrac: diskTotal > 0 ? diskUsed / diskTotal : 0
@@ -46,6 +52,10 @@ Singleton {
     property real _prevRx: -1
     property real _prevTx: -1
     property real _prevNetTs: 0
+    property var _prevCores: []
+    property real _prevRd: -1
+    property real _prevWr: -1
+    property real _prevDiskTs: 0
 
     function push(arr, v) {
         const a = arr.slice(arr.length >= historySize ? 1 : 0);
@@ -86,7 +96,49 @@ Singleton {
         _prevNetTs = now;
     }
 
+    function parseCores(text) {
+        const prev = _prevCores;
+        const next = [];
+        const usage = [];
+        for (const l of text.split("\n")) {
+            if (!/^cpu\d/.test(l))
+                continue;
+            const p = l.trim().split(/\s+/);
+            let total = 0;
+            for (let i = 1; i <= 8 && i < p.length; i++)
+                total += parseInt(p[i]) || 0;
+            const idle = (parseInt(p[4]) || 0) + (parseInt(p[5]) || 0);
+            const k = next.length;
+            next.push([total, idle]);
+            const o = prev[k];
+            usage.push(o && total > o[0] ? Math.max(0, Math.min(1, 1 - (idle - o[1]) / (total - o[0]))) : 0);
+        }
+        _prevCores = next;
+        coreUsage = usage;
+    }
+
+    function parseDisk(text) {
+        let rd = 0, wr = 0;
+        for (const l of text.split("\n")) {
+            const p = l.trim().split(/\s+/);
+            if (p.length < 10 || !/^(nvme\d+n\d+|sd[a-z]+|vd[a-z]+|xvd[a-z]+|mmcblk\d+)$/.test(p[2]))
+                continue;
+            rd += parseFloat(p[5]) * 512;
+            wr += parseFloat(p[9]) * 512;
+        }
+        const now = Date.now();
+        if (_prevRd >= 0 && now > _prevDiskTs) {
+            const dt = (now - _prevDiskTs) / 1000;
+            diskRead = Math.max(0, (rd - _prevRd) / dt);
+            diskWrite = Math.max(0, (wr - _prevWr) / dt);
+        }
+        _prevRd = rd;
+        _prevWr = wr;
+        _prevDiskTs = now;
+    }
+
     function parseStat(text) {
+        parseCores(text);
         const line = text.substring(0, text.indexOf("\n"));
         const p = line.trim().split(/\s+/);
         if (p[0] !== "cpu")
@@ -151,6 +203,18 @@ Singleton {
     }
 
     FileView {
+        id: diskFile
+        path: "/proc/diskstats"
+        onLoaded: root.parseDisk(text())
+    }
+
+    FileView {
+        id: loadFile
+        path: "/proc/loadavg"
+        onLoaded: root.loadAvg = text().trim().split(/\s+/).slice(0, 3).map(Number)
+    }
+
+    FileView {
         id: netFile
         path: "/proc/net/dev"
         onLoaded: root.parseNetDev(text())
@@ -192,10 +256,14 @@ Singleton {
             if (root._gpuPath !== "")
                 gpuFile.reload();
             netFile.reload();
+            diskFile.reload();
+            loadFile.reload();
             root.cpuHistory = root.push(root.cpuHistory, root.cpuUsage);
             root.ramHistory = root.push(root.ramHistory, root.ramFrac);
             root.downHistory = root.push(root.downHistory, root.netDown);
             root.upHistory = root.push(root.upHistory, root.netUp);
+            root.readHistory = root.push(root.readHistory, root.diskRead);
+            root.writeHistory = root.push(root.writeHistory, root.diskWrite);
         }
     }
 

@@ -150,16 +150,16 @@ ColumnLayout {
                     duration: Theme.animNormal
                 }
             }
-            Card {
+            DashCard {
                 Layout.fillWidth: true
-                implicitHeight: slidersCol.implicitHeight + 24
+                implicitHeight: slidersCol.implicitHeight + 28
 
                 ColumnLayout {
                     id: slidersCol
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    anchors.margins: 12
+                    anchors.margins: Theme.cardPad
                     spacing: 8
 
                     QuickSlider {
@@ -188,37 +188,23 @@ ColumnLayout {
                 }
             }
 
-            Card {
+            DashCard {
                 Layout.fillWidth: true
-                implicitHeight: profileCol.implicitHeight + 24
+                implicitHeight: profileCol.implicitHeight + 28
 
                 ColumnLayout {
                     id: profileCol
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    anchors.margins: 12
+                    anchors.margins: Theme.cardPad
                     spacing: 8
 
-                    RowLayout {
+                    DashLabel {
                         Layout.fillWidth: true
-
-                        StyledText {
-                            text: I18n.tr("settings.powerMode")
-                            color: Theme.accent
-                            font.pixelSize: Theme.fontSizeSmall
-                            font.weight: Theme.fontWeightBold
-                        }
-
-                        Item {
-                            Layout.fillWidth: true
-                        }
-
-                        StyledText {
-                            text: I18n.tr(PowerProfiles.profile === PowerProfile.PowerSaver ? "settings.power.saver" : (PowerProfiles.profile === PowerProfile.Performance ? "settings.power.performance" : "settings.power.balanced"))
-                            color: Theme.subtext
-                            font.pixelSize: Theme.fontSizeSmall - 2
-                        }
+                        icon: "\uDB81\uDCC5"
+                        title: I18n.tr("settings.powerMode")
+                        trailing: I18n.tr(PowerProfiles.profile === PowerProfile.PowerSaver ? "settings.power.saver" : (PowerProfiles.profile === PowerProfile.Performance ? "settings.power.performance" : "settings.power.balanced"))
                     }
 
                     RowLayout {
@@ -256,17 +242,17 @@ ColumnLayout {
                 }
             }
 
-            Card {
+            DashCard {
                 Layout.fillWidth: true
-                implicitHeight: langRow.implicitHeight + 20
+                implicitHeight: langRow.implicitHeight + 24
 
                 RowLayout {
                     id: langRow
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    anchors.leftMargin: 12
-                    anchors.rightMargin: 10
+                    anchors.leftMargin: Theme.cardPad
+                    anchors.rightMargin: 12
                     spacing: 6
 
                     StyledText {
@@ -278,10 +264,13 @@ ColumnLayout {
 
                     StyledText {
                         Layout.fillWidth: true
+                        Layout.leftMargin: 1
                         text: I18n.tr("settings.language")
-                        color: Theme.accent
-                        font.pixelSize: Theme.fontSizeSmall
+                        color: Theme.subtext
+                        font.pixelSize: Theme.labelSize
                         font.weight: Theme.fontWeightBold
+                        font.capitalization: Font.AllUppercase
+                        font.letterSpacing: 1.2
                     }
 
                     Repeater {
@@ -295,7 +284,7 @@ ColumnLayout {
                             implicitWidth: langLabel.implicitWidth + 22
                             implicitHeight: 26
                             radius: 13
-                            color: active ? Theme.accent : (langArea.containsMouse ? Theme.overlay : Theme.base)
+                            color: active ? Theme.accent : (langArea.containsMouse ? Qt.alpha(Theme.text, 0.09) : Qt.alpha(Theme.text, 0.04))
 
                             Behavior on color {
                                 ColorAnimation {
@@ -321,19 +310,63 @@ ColumnLayout {
                             }
                         }
                     }
+
+                    Rectangle {
+                        Layout.leftMargin: 6
+                        implicitWidth: allRow.implicitWidth + 22
+                        implicitHeight: 26
+                        radius: 13
+                        color: allArea.containsMouse ? Theme.accent : Theme.tonal
+
+                        Behavior on color {
+                            ColorAnimation {
+                                duration: Theme.animFast
+                            }
+                        }
+
+                        Row {
+                            id: allRow
+                            anchors.centerIn: parent
+                            spacing: 6
+
+                            StyledText {
+                                text: "\uDB81\uDC93"
+                                color: allArea.containsMouse ? Theme.base : Theme.accent
+                                font.family: Theme.iconFontFamily
+                                font.pixelSize: 13
+                            }
+                            StyledText {
+                                text: I18n.tr("prefs.open")
+                                color: allArea.containsMouse ? Theme.base : Theme.accent
+                                font.pixelSize: Theme.fontSizeSmall - 2
+                                font.weight: Theme.fontWeightMedium
+                            }
+                        }
+
+                        MouseArea {
+                            id: allArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                PopupState.closeAll();
+                                PopupState.openSettings("");
+                            }
+                        }
+                    }
                 }
             }
 
-            Card {
+            DashCard {
                 Layout.fillWidth: true
-                implicitHeight: actionsCol.implicitHeight + 24
+                implicitHeight: actionsCol.implicitHeight + 28
 
                 ColumnLayout {
                     id: actionsCol
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    anchors.margins: 12
+                    anchors.margins: Theme.cardPad
                     spacing: 6
 
                     RowLayout {

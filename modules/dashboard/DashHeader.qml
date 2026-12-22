@@ -1,138 +1,89 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Effects
 import qs.theme
-import qs.config
 import qs.state
 import qs.services
 import qs.components
 
+// One row: the tabs on the left, the panel actions in a pill on the right.
 RowLayout {
     id: header
 
+    property var tabs: []
+    property int current: 0
+    signal selected(int index)
     signal powerRequested
     signal editRequested
     property bool showEdit: false
     property bool editActive: false
 
-    readonly property int hour: Time.hours
-    readonly property string greeting: I18n.tr("dashboard.greeting." + (hour < 5 ? "night" : (hour < 12 ? "morning" : (hour < 18 ? "afternoon" : "evening"))))
-    readonly property string userName: {
-        const u = HostInfo.userName;
-        return u ? u.charAt(0).toUpperCase() + u.slice(1) : "";
+    spacing: 10
+
+    TabBar {
+        Layout.alignment: Qt.AlignVCenter
+        tabs: header.tabs
+        current: header.current
+        onSelected: index => header.selected(index)
     }
 
-    spacing: 12
-
     Item {
-        Layout.preferredWidth: 46
-        Layout.preferredHeight: 46
+        Layout.fillWidth: true
+    }
 
-        Rectangle {
-            id: avMask
-            anchors.fill: parent
-            radius: width / 2
-            visible: false
-            layer.enabled: true
-        }
+    Rectangle {
+        Layout.alignment: Qt.AlignVCenter
+        implicitWidth: actions.implicitWidth + 8
+        implicitHeight: 36
+        radius: height / 2
+        color: Theme.card
 
-        Rectangle {
-            anchors.fill: parent
-            radius: width / 2
-            color: Theme.overlay
-            visible: avImg.status !== Image.Ready
-
-            StyledText {
-                anchors.centerIn: parent
-                text: ""
-                color: Theme.accent
-                font.pixelSize: 20
+        Behavior on implicitWidth {
+            NumberAnimation {
+                duration: Theme.animSlow
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: Theme.curveEmphasized
             }
         }
 
-        Image {
-            id: avImg
-            anchors.fill: parent
-            visible: false
-            source: Config.avatarPath !== "" ? "file://" + Config.avatarPath : ""
-            fillMode: Image.PreserveAspectCrop
-            sourceSize.width: 120
-            sourceSize.height: 120
-            asynchronous: true
+        Row {
+            id: actions
+            anchors.centerIn: parent
+            spacing: 2
+
+            HeaderButton {
+                visible: header.showEdit
+                icon: "\uDB80\uDFEB"
+                active: header.editActive
+                onClicked: header.editRequested()
+            }
+
+            HeaderButton {
+                icon: PopupState.dashboardPinned ? "\uDB81\uDC03" : "\uDB82\uDD31"
+                active: PopupState.dashboardPinned
+                onClicked: PopupState.dashboardPinned = !PopupState.dashboardPinned
+            }
+
+            HeaderButton {
+                icon: "\uDB81\uDC93"
+                onClicked: {
+                    PopupState.closeAll();
+                    PopupState.openSettings("");
+                }
+            }
+
+            HeaderButton {
+                icon: "\uDB80\uDF3E"
+                onClicked: {
+                    PopupState.closeAll();
+                    Session.run("lock");
+                }
+            }
+
+            HeaderButton {
+                icon: "\uDB81\uDC25"
+                hoverTint: Theme.error
+                onClicked: header.powerRequested()
+            }
         }
-
-        MultiEffect {
-            anchors.fill: parent
-            source: avImg
-            visible: avImg.status === Image.Ready
-            maskEnabled: true
-            maskSource: avMask
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            anchors.margins: -3
-            radius: width / 2
-            color: "transparent"
-            border.width: 2
-            border.color: Theme.accent
-            opacity: 0.6
-        }
-    }
-
-    ColumnLayout {
-        Layout.fillWidth: true
-        spacing: 1
-
-        StyledText {
-            Layout.fillWidth: true
-            text: header.greeting + (header.userName !== "" ? ", " + header.userName : "")
-            font.pixelSize: Theme.fontSizeLarge + 4
-            font.weight: Theme.fontWeightBold
-            elide: Text.ElideRight
-        }
-
-        StyledText {
-            Layout.fillWidth: true
-            text: I18n.date(Time.now, "dddd, d MMMM") + "  ·   " + HostInfo.uptimeText
-            color: Theme.subtext
-            font.pixelSize: Theme.fontSizeSmall - 2
-            elide: Text.ElideRight
-        }
-    }
-
-    IconButton {
-        visible: header.showEdit
-        size: 34
-        iconSize: 15
-        icon: "󰏫"
-        active: header.editActive
-        onClicked: header.editRequested()
-    }
-
-    IconButton {
-        size: 34
-        iconSize: 16
-        icon: ""
-        active: PopupState.dashboardPinned
-        onClicked: PopupState.dashboardPinned = !PopupState.dashboardPinned
-    }
-
-    IconButton {
-        size: 34
-        iconSize: 16
-        icon: ""
-        onClicked: {
-            PopupState.closeAll();
-            Session.run("lock");
-        }
-    }
-
-    IconButton {
-        size: 34
-        iconSize: 16
-        icon: ""
-        activeColor: Theme.error
-        onClicked: header.powerRequested()
     }
 }

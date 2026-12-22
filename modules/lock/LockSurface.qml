@@ -159,7 +159,7 @@ Item {
                 spacing: 0
 
                 StyledText {
-                    text: Time.format("HH")
+                    text: Time.format(Config.clock24h ? "HH" : "hh")
                     font.pixelSize: 150
                     font.weight: Font.Black
                 }
@@ -498,7 +498,7 @@ Item {
             LockChip {
                 icon: "󰌾"
                 text: I18n.tr("lock.lockedAt", {
-                    time: Qt.formatTime(LockState.lockedAt, "HH:mm")
+                    time: Qt.formatTime(LockState.lockedAt, Config.clock24h ? "HH:mm" : "h:mm AP")
                 })
                 tint: Theme.subtext
                 big: true

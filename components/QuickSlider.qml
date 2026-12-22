@@ -18,13 +18,33 @@ Item {
         id: track
         anchors.fill: parent
         radius: height / 2
-        color: Theme.overlay
+        color: Qt.alpha(Theme.text, 0.07)
 
         Rectangle {
+            id: fill
             width: Math.max(track.height, track.width * sr.shown)
             height: track.height
             radius: height / 2
             color: Theme.accent
+
+            // Grip
+            Rectangle {
+                anchors.right: parent.right
+                anchors.rightMargin: 9
+                anchors.verticalCenter: parent.verticalCenter
+                width: 4
+                height: sr.dragging ? parent.height * 0.6 : parent.height * 0.4
+                radius: 2
+                color: Qt.alpha(Theme.base, 0.45)
+                visible: fill.width > track.height * 1.6
+
+                Behavior on height {
+                    NumberAnimation {
+                        duration: Theme.animFast
+                        easing.type: Easing.OutBack
+                    }
+                }
+            }
 
             Behavior on width {
                 enabled: !sr.dragging

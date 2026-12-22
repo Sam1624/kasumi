@@ -1,0 +1,12 @@
+# Installed by kasumi (scripts/greeter.sh). The previous file, if there was one,
+# is next to this one as config.toml.before-kasumi.
+[terminal]
+vt = 1
+
+[general]
+# The login screen runs the session through the user's login shell instead
+source_profile = false
+
+[default_session]
+command = "sh /usr/share/kasumi-greeter/greeter/launch.sh"
+user = "greeter"

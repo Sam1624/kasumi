@@ -1,0 +1,16 @@
+{
+    "name": "Kanagawa",
+    "layout": "split",
+    "clock": "stack",
+    "scene": "rain",
+    "colors": {
+        "background": "#1f1f28",
+        "text": "#dcd7ba",
+        "muted": "#c8c093",
+        "accent": "#7e9cd8",
+        "accent2": "#957fb8",
+        "red": "#e46876",
+        "green": "#98bb6c",
+        "yellow": "#e6c384"
+    }
+}
