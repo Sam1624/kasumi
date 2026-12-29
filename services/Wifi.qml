@@ -196,9 +196,10 @@ Singleton {
         }
     }
 
+    // pdeathsig: dies with quickshell instead of outliving a killed instance
     Process {
         running: true
-        command: ["nmcli", "monitor"]
+        command: ["setpriv", "--pdeathsig", "KILL", "--", "nmcli", "monitor"]
         stdout: SplitParser {
             onRead: debounce.restart()
         }

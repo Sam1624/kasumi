@@ -50,7 +50,8 @@ Singleton {
     Process {
         id: udevMon
         running: root.available
-        command: ["udevadm", "monitor", "--udev", "--subsystem-match=backlight"]
+        // pdeathsig: dies with quickshell instead of outliving a killed instance
+        command: ["setpriv", "--pdeathsig", "KILL", "--", "udevadm", "monitor", "--udev", "--subsystem-match=backlight"]
         stdout: SplitParser {
             onRead: data => {
                 if (data.indexOf("change") >= 0)

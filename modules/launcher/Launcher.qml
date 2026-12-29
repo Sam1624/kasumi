@@ -117,7 +117,8 @@ PanelWindow {
     Item {
         id: viewport
         anchors.fill: parent
-        anchors.bottomMargin: Theme.bottomHeight
+        // One pixel over the frame: at fractional scales its edge falls inside a pixel and shows a seam
+        anchors.bottomMargin: Theme.bottomHeight - 1
         clip: true
 
         Item {

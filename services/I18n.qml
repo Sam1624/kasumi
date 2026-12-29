@@ -62,12 +62,12 @@ Singleton {
         return s ? s.charAt(0).toLocaleUpperCase(locale.name) + s.slice(1) : s;
     }
 
-    function monthName(m, short) {
-        return capitalize(locale.standaloneMonthName(m, short ? Locale.ShortFormat : Locale.LongFormat).replace(/\.$/, ""));
+    function monthName(m, abbreviated) {
+        return capitalize(locale.standaloneMonthName(m, abbreviated ? Locale.ShortFormat : Locale.LongFormat).replace(/\.$/, ""));
     }
 
-    function dayName(d, short) {
-        return capitalize(locale.standaloneDayName(d, short ? Locale.ShortFormat : Locale.LongFormat).replace(/\.$/, ""));
+    function dayName(d, abbreviated) {
+        return capitalize(locale.standaloneDayName(d, abbreviated ? Locale.ShortFormat : Locale.LongFormat).replace(/\.$/, ""));
     }
 
     function pluralIndex(n) {

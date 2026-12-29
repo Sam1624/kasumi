@@ -7,7 +7,8 @@ data=/var/lib/kasumi-greeter
 cache=/var/cache/kasumi-greeter
 
 # greetd starts the greeter with an almost empty environment
-export PATH=/usr/local/bin:/usr/bin:/bin
+# agreety is in /usr/sbin on Debian and Ubuntu
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin
 if [ -r /etc/locale.conf ]; then
     set -a
     # shellcheck disable=SC1091

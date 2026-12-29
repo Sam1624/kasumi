@@ -18,7 +18,8 @@ Singleton {
     Process {
         id: proc
         running: root.watchers > 0 && root._available
-        command: ["sh", "-c", "printf '[general]\\nbars = %s\\nframerate = 45\\nautosens = 1\\n[input]\\nmethod = pipewire\\nsource = auto\\n[output]\\nmethod = raw\\nraw_target = /dev/stdout\\ndata_format = ascii\\nascii_max_range = 100\\nbar_delimiter = 59\\nframe_delimiter = 10\\n[smoothing]\\nnoise_reduction = 60\\n' " + root.bars + " > \"$1\" && exec cava -p \"$1\"", "sh", root._conf]
+        // pdeathsig survives sh's exec, so cava dies with quickshell
+        command: ["setpriv", "--pdeathsig", "KILL", "--", "sh", "-c", "printf '[general]\\nbars = %s\\nframerate = 45\\nautosens = 1\\n[input]\\nmethod = pipewire\\nsource = auto\\n[output]\\nmethod = raw\\nraw_target = /dev/stdout\\ndata_format = ascii\\nascii_max_range = 100\\nbar_delimiter = 59\\nframe_delimiter = 10\\n[smoothing]\\nnoise_reduction = 60\\n' " + root.bars + " > \"$1\" && exec cava -p \"$1\"", "sh", root._conf]
         stdout: SplitParser {
             onRead: data => {
                 const parts = data.split(";");
