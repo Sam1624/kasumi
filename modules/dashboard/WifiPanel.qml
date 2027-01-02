@@ -71,12 +71,13 @@ DashCard {
             }
         }
 
-        StyledText {
+        IconLabel {
             Layout.fillWidth: true
             visible: Wifi.lastError !== ""
-            text: "󰀦  " + Wifi.lastError
+            icon: "󰀦"
+            text: Wifi.lastError
             color: Theme.error
-            font.pixelSize: Theme.fontSizeSmall - 3
+            pixelSize: Theme.fontSizeSmall - 3
             elide: Text.ElideRight
         }
 

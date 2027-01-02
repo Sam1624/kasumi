@@ -1,6 +1,8 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
+import qs.config
 import qs.components
 
 // Popup panel state. Triggers (bar, screen edges) and the panels set hover
@@ -18,6 +20,35 @@ Singleton {
     property int dashboardRequestedTab: -1
     // Bumped when the dashboard opens or changes tab; cards replay their entrance
     property int dashboardPulse: 0
+    // The bar element the dashboard opens from (Config.dashboardElement),
+    // set by the bar while that element is shown
+    property Item dashboardAnchor: null
+
+    // ── Monitors ──
+    // The bar and the frame are on every monitor, or only on Config.barScreen
+    readonly property var frameScreens: {
+        const all = Quickshell.screens;
+        const only = all.filter(s => s.name === Config.barScreen);
+        return only.length > 0 ? only : all;
+    }
+    // The monitor the pointer was last seen on by a bar or an edge; dropped
+    // when Hyprland moves the focus, e.g. with the keyboard
+    property var pointerScreen: null
+    readonly property var focusedScreen: {
+        const m = Hyprland.focusedMonitor;
+        return m ? Quickshell.screens.find(s => s.name === m.name) || null : null;
+    }
+    // Panels open there if it has the frame, otherwise on the first that does
+    readonly property var panelScreen: {
+        const s = pointerScreen || focusedScreen;
+        return s && frameScreens.indexOf(s) >= 0 ? s : (frameScreens[0] || null);
+    }
+    Connections {
+        target: Hyprland
+        function onFocusedMonitorChanged() {
+            root.pointerScreen = null;
+        }
+    }
 
     function openDashboard(tab) {
         dashboardRequestedTab = tab;
@@ -63,7 +94,9 @@ Singleton {
 
     HoverReveal {
         id: dashboardReveal
-        interval: 200
+        // Longer when the panel does not open right under its element, so
+        // the pointer has time to travel to it
+        interval: Config.dashboardPosition === "element" ? 200 : 650
         wanted: root.dashboardTrigger || root.dashboardHover || root.dashboardPinned || root.dashboardSoft
     }
 

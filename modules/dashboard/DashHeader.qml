@@ -35,7 +35,9 @@ RowLayout {
         implicitWidth: actions.implicitWidth + 8
         implicitHeight: 36
         radius: height / 2
-        color: Theme.card
+        color: Theme.glassFill
+        border.width: 1
+        border.color: Theme.glassRim
 
         Behavior on implicitWidth {
             NumberAnimation {

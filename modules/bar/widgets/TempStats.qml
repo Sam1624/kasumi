@@ -14,18 +14,18 @@ BarPill {
             n: SystemStats.gpuUsage
         }) : "") + "\n\n" + I18n.tr("bar.clickSystemTab")
     level: SystemStats.tempFrac
-    levelColor: SystemStats.cpuTemp >= 80 ? Theme.error : (SystemStats.cpuTemp >= 65 ? Theme.warning : Theme.accent)
+    levelColor: SystemStats.cpuTemp >= 80 ? Theme.error : (SystemStats.cpuTemp >= 65 ? Theme.warning : Theme.barAccent)
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
         text: "󰔏"
-        color: SystemStats.cpuTemp >= 80 ? Theme.error : Theme.accent
+        color: SystemStats.cpuTemp >= 80 ? Theme.error : Theme.barAccent
         font.pixelSize: Theme.fontSizeNormal + 3
-        font.bold: true
+        font.weight: Theme.fontWeightBold
     }
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
-        text: SystemStats.cpuTemp + "°C"
-        font.bold: true
+        text: SystemStats.cpuTemp + (Theme.barCompact ? "°" : "°C")
+        font.weight: Theme.fontWeightBold
     }
 }

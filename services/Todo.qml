@@ -20,6 +20,9 @@ Singleton {
     readonly property var pending: items.filter(i => !i.done)
 
     function save() {
+        // Demo mode: the made-up list is never written over the real one
+        if (Demo.active)
+            return;
         file.setText(JSON.stringify(items, null, 2));
         exportTxt();
     }
@@ -164,7 +167,7 @@ Singleton {
     }
 
     function importTxt(text) {
-        if (text === _lastTxt)
+        if (text === _lastTxt || Demo.active)
             return;
         const prio = {
             A: 3,
@@ -217,16 +220,51 @@ Singleton {
             root.importTxt(text())
     }
 
+    // doneAt (ms) marks when a task was ticked off, for "done today"
     function toggle(id) {
         items = items.map(i => i.id === id ? Object.assign({}, i, {
-                done: !i.done
+                done: !i.done,
+                doneAt: i.done ? 0 : Date.now()
             }) : i);
         save();
+        if (Pomodoro.focusId === id)
+            Pomodoro.clearFocus();
+    }
+
+    function setDue(id, due) {
+        update(id, {
+            due: due
+        });
+    }
+
+    // Days from today to a due date (negative: overdue), or null without one
+    function dueDays(due) {
+        if (!due)
+            return null;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return Math.round((new Date(due + "T00:00:00") - today) / 86400000);
+    }
+
+    // A due date n days from today
+    function dueIn(n) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + n);
+        return isoDate(d);
+    }
+
+    readonly property int doneToday: {
+        const start = new Date();
+        start.setHours(0, 0, 0, 0);
+        return items.filter(i => i.done && (i.doneAt || 0) >= start.getTime()).length;
     }
 
     function remove(id) {
         items = items.filter(i => i.id !== id);
         save();
+        if (Pomodoro.focusId === id)
+            Pomodoro.clearFocus();
     }
 
     function clearDone() {
@@ -245,6 +283,18 @@ Singleton {
         }
     }
 
+    Connections {
+        target: Demo
+        function onActiveChanged() {
+            if (Demo.active)
+                root.items = Demo.todos();
+            else
+                file.reload();
+        }
+    }
+    Component.onCompleted: if (Demo.active)
+        items = Demo.todos()
+
     Process {
         running: true
         command: ["mkdir", "-p", root.dir]
@@ -257,6 +307,8 @@ Singleton {
         printErrors: false
         atomicWrites: true
         onLoaded: {
+            if (Demo.active)
+                return;
             try {
                 const data = JSON.parse(text());
                 root.items = Array.isArray(data) ? data : [];

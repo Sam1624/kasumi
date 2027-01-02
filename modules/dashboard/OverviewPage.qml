@@ -87,6 +87,7 @@ Item {
             }
 
             WeatherCard {
+                visible: Weather.enabled
                 Layout.preferredWidth: 268
                 Layout.fillHeight: true
             }

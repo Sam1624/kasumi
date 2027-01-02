@@ -38,8 +38,16 @@ Singleton {
                 return;
             // format: "<keyboard-name>,<layout-name>"
             const idx = event.data.indexOf(",");
-            if (idx !== -1)
-                root.setLayout(event.data.substring(idx + 1));
+            if (idx === -1)
+                return;
+            // A virtual keyboard (text typed by a program: wtype, an
+            // on-screen keyboard, remote input) comes with a keymap
+            // Hyprland cannot name and reports as "error": the real
+            // layout has not changed then.
+            const kb = event.data.substring(0, idx), name = event.data.substring(idx + 1);
+            if (name === "error" || /virtual/i.test(kb))
+                return;
+            root.setLayout(name);
         }
     }
 

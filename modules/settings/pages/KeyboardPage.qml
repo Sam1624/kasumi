@@ -308,6 +308,16 @@ SettingsPage {
             icon: G.numeric
             option: "input:numlock_by_default"
         }
+        // The keybind cheat sheet reads the binds from this file
+        ConfigField {
+            skey: "prefs.keyboard.row.binds"
+            title: I18n.tr(skey)
+            description: I18n.tr("prefs.keyboard.hint.binds")
+            icon: G.keyboard
+            key: "bindsFile"
+            isPath: true
+            placeholder: I18n.tr("prefs.keyboard.bindsAuto")
+        }
     }
 
     SettingsCard {

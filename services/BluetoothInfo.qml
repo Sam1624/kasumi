@@ -23,6 +23,10 @@ Singleton {
         enabled = on;
         if (!on)
             device = "";
+        if (Demo.active) {
+            device = on ? Demo.bluetoothDevice : "";
+            return;
+        }
         if (on)
             Quickshell.execDetached(["sh", "-c", "rfkill unblock bluetooth 2>/dev/null; sleep 0.3; bluetoothctl power on"]);
         else
@@ -60,7 +64,31 @@ Singleton {
             devProc.running = true;
     }
 
+    // Demo mode: made-up devices, and bluetoothctl is left alone
+    function applyDemo() {
+        enabled = true;
+        device = Demo.bluetoothDevice;
+        devices = Demo.bluetoothDevices.map(d => Object.assign({}, d, {
+                icon: iconFor(d.icon)
+            }));
+        discovering = false;
+        busyMac = "";
+    }
+
+    Connections {
+        target: Demo
+        function onActiveChanged() {
+            if (Demo.active) {
+                root.applyDemo();
+            } else {
+                root.refresh();
+                root.refreshDevices();
+            }
+        }
+    }
     function run(action, mac) {
+        if (Demo.active)
+            return;
         busyMac = mac;
         actionProc.command = ["sh", "-c", action === "connect" ? "bluetoothctl --timeout 15 pair \"$1\" >/dev/null 2>&1; bluetoothctl trust \"$1\" >/dev/null; bluetoothctl --timeout 15 connect \"$1\"" : "bluetoothctl " + action + " \"$1\"", "sh", mac];
         actionProc.running = true;
@@ -77,7 +105,7 @@ Singleton {
     }
 
     function discover() {
-        if (!enabled || discoverProc.running)
+        if (Demo.active || !enabled || discoverProc.running)
             return;
         discovering = true;
         discoverProc.running = true;
@@ -88,6 +116,8 @@ Singleton {
         command: ["sh", "-c", "bluetoothctl devices | while read -r _ mac _; do " + "info=$(bluetoothctl info \"$mac\"); " + "name=$(printf '%s' \"$info\" | sed -n 's/^\\s*Alias: //p' | head -n1); " + "icon=$(printf '%s' \"$info\" | sed -n 's/^\\s*Icon: //p' | head -n1); " + "paired=$(printf '%s' \"$info\" | sed -n 's/^\\s*Paired: //p' | head -n1); " + "conn=$(printf '%s' \"$info\" | sed -n 's/^\\s*Connected: //p' | head -n1); " + "bat=$(printf '%s' \"$info\" | sed -n 's/.*Battery Percentage: 0x[0-9a-fA-F]* (\\([0-9]*\\)).*/\\1/p' | head -n1); " + "printf '%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n' \"$mac\" \"$name\" \"$icon\" \"$paired\" \"$conn\" \"$bat\"; done"]
         stdout: StdioCollector {
             onStreamFinished: {
+                if (Demo.active)
+                    return;
                 const list = [];
                 for (const l of text.split("\n")) {
                     const f = l.split("\t");
@@ -139,6 +169,8 @@ Singleton {
         command: ["sh", "-c", "bluetoothctl show 2>/dev/null | grep -m1 Powered; bluetoothctl devices Connected 2>/dev/null | head -n1"]
         stdout: StdioCollector {
             onStreamFinished: {
+                if (Demo.active)
+                    return;
                 const lines = text.trim().split("\n");
                 root.enabled = lines[0].indexOf("yes") >= 0;
                 if (root.enabled && lines.length > 1 && lines[1].indexOf("Device") === 0)
@@ -163,5 +195,9 @@ Singleton {
         onTriggered: root.refresh()
     }
 
-    Component.onCompleted: refresh()
+    Component.onCompleted: {
+        refresh();
+        if (Demo.active)
+            applyDemo();
+    }
 }

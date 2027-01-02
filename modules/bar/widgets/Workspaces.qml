@@ -1,35 +1,41 @@
 import QtQuick
 import Quickshell.Hyprland
 import qs.theme
+import qs.config
 import qs.components
+import "../wsicons.js" as WsIcons
 
 // Workspaces with a liquid indicator: on switch the pill stretches towards
 // the target and its trailing edge catches up.
 Rectangle {
     id: root
 
-    readonly property var spaces: Hyprland.workspaces.values.filter(w => w.id > 0)
+    // Existing workspaces, plus 1..workspaceMinCount kept even while empty
+    // (placeholders: Hyprland lists only workspaces that exist)
+    readonly property var spaces: {
+        const out = Hyprland.workspaces.values.filter(w => w.id > 0);
+        for (let id = 1; id <= Config.workspaceMinCount; id++)
+            if (!out.some(w => w.id === id))
+                out.push({
+                    id: id,
+                    placeholder: true
+                });
+        return out.sort((a, b) => a.id - b.id);
+    }
     readonly property var specials: Hyprland.workspaces.values.filter(w => w.id < 0 && w.name.startsWith("special:") && w.toplevels && w.toplevels.values.length > 0)
     readonly property int activeId: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : -1
     readonly property int activeIndex: Math.max(0, spaces.findIndex(w => w.id === activeId))
 
-    readonly property int cellW: 32
+    // Roman numerals run up to four letters (VIII)
+    readonly property int cellW: (Theme.barCompact ? 26 : 32) + (pack === "roman" ? 8 : 0)
     readonly property int cellH: Theme.barHeight
     readonly property int gap: 3
     readonly property real step: cellW + gap
 
-    // Material Design Icons codepoints (nf-md-*), one animal per workspace
-    readonly property var animals: [0xF0EC0 // 1  penguin
-        , 0xF011B // 2  cat
-        , 0xF0A43 // 3  dog
-        , 0xF023A // 4  fish
-        , 0xF0907 // 5  rabbit
-        , 0xF03D2 // 6  owl
-        , 0xF15C6 // 7  bird
-        , 0xF0CD7 // 8  turtle
-        , 0xF01E5 // 9  duck
-        , 0xF03E9  // 10 paw
-    ]
+    // Icon pack from the settings (wsicons.js), in the order saved for it
+    readonly property string pack: WsIcons.packs.indexOf(Config.workspaceIcons) >= 0 ? Config.workspaceIcons : "animals"
+    readonly property bool glyphPack: WsIcons.isGlyph(pack)
+    readonly property var order: Config.workspaceIconOrder[pack] || null
 
     // With the Lua config, Hyprland dispatchers are hl.dsp.* calls
     function dispatchWorkspace(target: string) {
@@ -40,13 +46,15 @@ Rectangle {
     }
 
     function iconFor(id: int): string {
-        return String.fromCodePoint(animals[(id - 1) % animals.length]);
+        return WsIcons.label(pack, id, order);
     }
 
     implicitWidth: row.implicitWidth + gap * 2 + (specials.length > 0 ? scratch.width + gap : 0)
     implicitHeight: Theme.barHeight
     radius: height / 2
-    color: Theme.surface
+    color: Theme.pillFill
+    border.width: 1
+    border.color: Theme.pillBorder
 
     Behavior on implicitWidth {
         NumberAnimation {
@@ -152,8 +160,10 @@ Rectangle {
                     anchors.centerIn: parent
                     text: root.iconFor(wsItem.modelData.id)
                     color: wsItem.active ? Theme.base : (wsItem.hovered ? Theme.text : Theme.subtext)
-                    font.family: Theme.iconFontFamily
-                    font.pixelSize: wsItem.active ? 21 : 18
+                    opacity: wsItem.modelData.placeholder && !wsItem.active && !wsItem.hovered ? 0.45 : 1
+                    font.family: root.glyphPack ? Theme.iconFontFamily : root.pack === "japanese" ? WsIcons.cjkFamily : Theme.fontFamily
+                    font.weight: root.glyphPack ? Font.Normal : root.pack === "japanese" ? Font.Black : Theme.fontWeightBold
+                    font.pixelSize: root.glyphPack ? (root.pack === "dots" ? (wsItem.active ? 14 : 10) : (wsItem.active ? 21 : 18)) : root.pack === "roman" ? (wsItem.active ? 14 : 12) : root.pack === "japanese" ? (wsItem.active ? 17 : 15) : (wsItem.active ? 16 : 14)
                     scale: mouseArea.pressed ? 0.85 : 1.0
 
                     Behavior on font.pixelSize {
@@ -179,7 +189,7 @@ Rectangle {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: wsItem.modelData.activate()
+                    onClicked: wsItem.modelData.placeholder ? root.dispatchWorkspace(String(wsItem.modelData.id)) : wsItem.modelData.activate()
                 }
             }
         }
@@ -229,7 +239,7 @@ Rectangle {
                 color: Theme.base
                 font.family: Theme.fontFamily
                 font.pixelSize: 8
-                font.bold: true
+                font.weight: Theme.fontWeightBold
             }
         }
 
@@ -243,7 +253,26 @@ Rectangle {
     }
 
     WheelHandler {
+        enabled: Config.workspaceScroll
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-        onWheel: event => root.dispatchWorkspace(event.angleDelta.y > 0 ? "e-1" : "e+1")
+        // A touchpad sends many small deltas per swipe: step once per notch
+        property real acc: 0
+        onWheel: event => {
+            acc += event.angleDelta.y || -event.angleDelta.x;
+            if (Math.abs(acc) < 120)
+                return;
+            const back = acc > 0;
+            acc = 0;
+            // Through the workspaces the bar shows, empty kept ones included,
+            // wrapping at the ends
+            const ids = root.spaces.map(w => w.id);
+            const i = ids.indexOf(root.activeId);
+            if (i < 0) {
+                root.dispatchWorkspace(back ? "e-1" : "e+1");
+                return;
+            }
+            const j = (i + (back ? -1 : 1) + ids.length) % ids.length;
+            root.dispatchWorkspace(String(ids[j]));
+        }
     }
 }

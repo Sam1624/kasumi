@@ -64,6 +64,9 @@ Singleton {
     }
 
     function kill(pid, sig) {
+        // The made-up pids of demo mode belong to real processes
+        if (Demo.active)
+            return;
         Quickshell.execDetached(["kill", "-" + (sig || "TERM"), "" + pid]);
         refreshSoon.restart();
     }
@@ -112,7 +115,8 @@ Singleton {
                         cmd: i.cmd || p[4].trim()
                     });
                 }
-                root.all = res;
+                // Demo mode: made-up processes instead of what really runs
+                root.all = Demo.active ? Demo.processes : res;
             }
         }
     }

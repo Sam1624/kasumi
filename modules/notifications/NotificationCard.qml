@@ -40,7 +40,7 @@ Rectangle {
         return Quickshell.iconPath(ic, true);
     }
 
-    color: toast ? Theme.base : Theme.surface
+    color: toast ? Theme.panel : Theme.surface
     radius: Theme.radius / 2
     border.width: (toast || critical) ? 1 : 0
     border.color: critical ? Theme.error : Theme.overlay
@@ -296,8 +296,13 @@ Rectangle {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
+                                // invoke() closes a non-resident notification,
+                                // which destroys this card mid-handler: take
+                                // what is needed first
+                                const n = card.notif;
+                                const svc = Notifications;
                                 actionBtn.modelData.invoke();
-                                Notifications.dismiss(card.notif);
+                                svc.dismiss(n);
                             }
                         }
                     }

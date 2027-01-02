@@ -24,27 +24,26 @@ DashCard {
         anchors.margins: Theme.cardPad
         spacing: 6
 
+        // A fixed model, values read in the delegate: a new reading moves
+        // the rings instead of rebuilding them
         Repeater {
-            model: [
-                {
+            model: ["cpu", "ram", "disk"]
+
+            delegate: ColumnLayout {
+                required property string modelData
+                readonly property var info: modelData === "cpu" ? {
                     icon: "\uDB83\uDEE0",
                     value: SystemStats.cpuUsage,
                     color: Theme.error
-                },
-                {
+                } : modelData === "ram" ? {
                     icon: "\uDB80\uDF5B",
                     value: SystemStats.ramFrac,
                     color: Theme.warning
-                },
-                {
+                } : {
                     icon: "\uDB80\uDECA",
                     value: SystemStats.diskFrac,
                     color: Theme.accentAlt
                 }
-            ]
-
-            delegate: ColumnLayout {
-                required property var modelData
                 Layout.fillWidth: true
                 spacing: 4
 
@@ -53,17 +52,26 @@ DashCard {
                     Layout.preferredWidth: 52
                     Layout.preferredHeight: 52
 
+                    // Brighter the fuller the ring
+                    Glow {
+                        anchors.centerIn: parent
+                        width: 96
+                        height: 96
+                        color: info.color
+                        strength: 0.08 + 0.3 * Math.max(0, Math.min(1, info.value))
+                    }
+
                     ArcRing {
                         anchors.fill: parent
                         thickness: 5
-                        value: modelData.value
-                        color: modelData.color
+                        value: info.value
+                        color: info.color
                     }
 
                     StyledText {
                         anchors.centerIn: parent
-                        text: modelData.icon
-                        color: modelData.color
+                        text: info.icon
+                        color: info.color
                         font.family: Theme.iconFontFamily
                         font.pixelSize: 17
                     }
@@ -71,7 +79,7 @@ DashCard {
 
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
-                    text: Math.round(modelData.value * 100) + "%"
+                    text: Math.round(info.value * 100) + "%"
                     font.pixelSize: Theme.labelSize
                     font.weight: Theme.fontWeightBold
                 }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Made-up avatar of the demo mode: a moon over misty hills -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a67"/>
+      <stop offset="1" stop-color="#7fa6c9"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#sky)"/>
+  <circle cx="168" cy="84" r="34" fill="#f6e7b4"/>
+  <circle cx="184" cy="74" r="30" fill="#3a4c7c"/>
+  <path d="M0 176 Q48 128 96 160 T192 150 T256 158 V256 H0 Z" fill="#4a6491"/>
+  <path d="M0 206 Q64 168 128 196 T256 190 V256 H0 Z" fill="#2c3f66"/>
+  <rect y="186" width="256" height="14" fill="#dfe8f2" opacity="0.25"/>
+  <rect y="214" width="256" height="10" fill="#dfe8f2" opacity="0.18"/>
+</svg>

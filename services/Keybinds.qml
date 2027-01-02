@@ -5,7 +5,8 @@ import Quickshell.Io
 import qs.config
 
 // Hyprland binds for the cheatsheet. With the Lua config `hyprctl binds -j`
-// does not show commands, so Config.bindsFile is parsed: hl.bind(keys, action, opts).
+// does not show commands, so a config file is parsed: hl.bind(keys, action, opts).
+// Config.bindsFile, or the first of `candidates` that exists.
 Singleton {
     id: root
 
@@ -26,7 +27,13 @@ Singleton {
                 }));
     }
 
+    readonly property string hypr: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/hypr"
+    readonly property var candidates: Config.bindsFile !== "" ? [Config.bindsFile] : [hypr + "/modules/binds.lua", hypr + "/hyprland.lua"]
+    property int tried: 0
+    onCandidatesChanged: tried = 0
+
     function reload() {
+        tried = 0;
         file.reload();
     }
 
@@ -216,10 +223,18 @@ Singleton {
 
     FileView {
         id: file
-        path: Config.bindsFile
+        path: root.candidates[Math.min(root.tried, root.candidates.length - 1)]
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
+        onLoadFailed: {
+            if (root.tried < root.candidates.length - 1) {
+                root.tried++;
+                // The new path is not read by itself after a failed load
+                Qt.callLater(file.reload);
+            } else
+                root.binds = [];
+        }
         onLoaded: root.parse(text())
     }
 

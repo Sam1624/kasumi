@@ -188,17 +188,21 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 14
 
-                    StyledText {
-                        text: " " + SystemStats.formatSpeed(SystemStats.netDown)
+                    IconLabel {
+                        icon: ""
+                        spaces: 1
+                        text: SystemStats.formatSpeed(SystemStats.netDown)
                         color: Theme.accent
-                        font.pixelSize: Theme.fontSizeLarge
-                        font.weight: Font.Black
+                        pixelSize: Theme.fontSizeLarge
+                        weight: Font.Black
                     }
-                    StyledText {
-                        text: " " + SystemStats.formatSpeed(SystemStats.netUp)
+                    IconLabel {
+                        icon: ""
+                        spaces: 1
+                        text: SystemStats.formatSpeed(SystemStats.netUp)
                         color: Theme.accentAlt
-                        font.pixelSize: Theme.fontSizeLarge
-                        font.weight: Font.Black
+                        pixelSize: Theme.fontSizeLarge
+                        weight: Font.Black
                     }
                 }
 
@@ -371,12 +375,22 @@ ColumnLayout {
                     anchors.fill: parent
                     spacing: 2
 
+                    // By row number: the rows stay (with their hover) and show
+                    // whatever process is at that place after a refresh
                     Repeater {
-                        model: Processes.rows
+                        model: Processes.rows.length
 
                         delegate: Rectangle {
                             id: procRow
-                            required property var modelData
+                            required property int index
+                            readonly property var modelData: Processes.rows[index] || ({
+                                    pid: -1,
+                                    name: "",
+                                    children: 0,
+                                    depth: 0,
+                                    cpu: 0,
+                                    mem: 0
+                                })
                             readonly property bool armed: page.armedPid === modelData.pid
                             readonly property bool open: !!Processes.expanded[modelData.pid]
 

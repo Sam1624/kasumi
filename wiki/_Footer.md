@@ -1,0 +1,1 @@
+[Website](https://sam1624.github.io/kasumi/) · [Installer](https://github.com/Sam1624/kasumi-installer) · [Releases](https://github.com/Sam1624/kasumi/releases) · [Issues](https://github.com/Sam1624/kasumi/issues)

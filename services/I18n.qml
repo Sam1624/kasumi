@@ -21,9 +21,14 @@ Singleton {
     readonly property string dir: Quickshell.shellDir + "/i18n"
     readonly property string fallbackCode: "en"
 
-    readonly property string systemCode: Qt.locale().name.split("_")[0]
+    // The C and POSIX locales (LANG=C.UTF-8 on minimal Ubuntu) name no language
+    readonly property string systemCode: {
+        const code = Qt.locale().name.split("_")[0];
+        return /^[a-z]{2,3}$/.test(code) ? code : fallbackCode;
+    }
     readonly property string preferred: Persist.get("language", Config.language || "")
-    readonly property string language: preferred || systemCode
+    // A "C" saved by an older version counts as nothing chosen
+    readonly property string language: /^[a-z]{2,3}$/.test(preferred) ? preferred : systemCode
 
     property var strings: ({})
     property var fallback: ({})
@@ -38,6 +43,8 @@ Singleton {
     readonly property var locale: Qt.locale(meta.locale || "en_US")
 
     function setLanguage(code) {
+        if (!/^[a-z]{2,3}$/.test(code))
+            code = fallbackCode;
         Persist.set("language", code);
     }
 
@@ -119,8 +126,10 @@ Singleton {
         onFileChanged: reload()
         onLoaded: {
             const data = root.parse(current);
-            if (!data)
+            if (!data) {
+                retryCurrent.restart();
                 return;
+            }
             root.meta = data._meta || {};
             root.strings = root.flatten(data, "", {});
         }
@@ -140,7 +149,22 @@ Singleton {
             const data = root.parse(fallbackFile);
             if (data)
                 root.fallback = root.flatten(data, "", {});
+            else
+                retryFallback.restart();
         }
+    }
+
+    // A file caught half-written (an editor or git saving it) parses on a
+    // second read; until then the strings already loaded stay
+    Timer {
+        id: retryCurrent
+        interval: 300
+        onTriggered: current.reload()
+    }
+    Timer {
+        id: retryFallback
+        interval: 300
+        onTriggered: fallbackFile.reload()
     }
 
     IpcHandler {

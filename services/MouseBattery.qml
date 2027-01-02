@@ -40,11 +40,34 @@ Singleton {
             proc.running = true;
     }
 
+    // Demo mode: a made-up mouse
+    function applyDemo() {
+        status = "ok";
+        name = Demo.mouseName;
+        percent = Demo.mousePercent;
+        charging = false;
+        lastSeen = new Date();
+    }
+
+    Connections {
+        target: Demo
+        function onActiveChanged() {
+            if (Demo.active)
+                root.applyDemo();
+            else
+                root.refresh();
+        }
+    }
+    Component.onCompleted: if (Demo.active)
+        applyDemo()
+
     Process {
         id: proc
         command: ["python3", Quickshell.shellDir + "/scripts/mouse-battery.py"]
         stdout: StdioCollector {
             onStreamFinished: {
+                if (Demo.active)
+                    return;
                 let d;
                 try {
                     d = JSON.parse(text.trim());

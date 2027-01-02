@@ -14,11 +14,15 @@ Singleton {
     property bool centerOpen: false
     property int unread: 0
     property var toasts: []
+    readonly property int maxToasts: 5
     property var collapsed: ({})
     property var times: ({})
     property real nowMs: Date.now()
 
-    readonly property var list: server.trackedNotifications.values
+    // Demo mode shows only notifications marked as made up (Demo.notify);
+    // real ones still arrive and wait until it is off
+    readonly property var list: Demo.active ? server.trackedNotifications.values.filter(n => Demo.isDemoNotification(n)) : server.trackedNotifications.values
+    property int _realUnread: 0
     readonly property int count: list.length
     readonly property var groups: buildGroups(list)
 
@@ -49,22 +53,60 @@ Singleton {
 
     function register(n) {
         var t = times;
-        t[n.id] = Date.now();
+        // A made-up notification may say how long ago it came
+        var ago = Demo.isDemoNotification(n) ? (parseInt(n.hints[Demo.hint + "-ago"]) || 0) : 0;
+        t[n.id] = Date.now() - ago * 60000;
         times = t;
         nowMs = Date.now();
-
-        if (!centerOpen)
-            unread++;
-
-        var critical = n.urgency === NotificationUrgency.Critical;
-        if (!centerOpen && (!dnd || critical))
-            toasts = toasts.concat([n]);
 
         var id = n.id;
         n.closed.connect(function () {
             root.removeToast(n);
             root.forget(id);
         });
+
+        if (Demo.active && !Demo.isDemoNotification(n)) {
+            if (!centerOpen)
+                _realUnread++;
+            return;
+        }
+
+        if (!centerOpen)
+            unread++;
+
+        var critical = n.urgency === NotificationUrgency.Critical;
+        if (!centerOpen && (!dnd || critical)) {
+            // Past the limit the oldest calm toast steps aside (it stays in the centre)
+            var next = toasts.concat([n]);
+            while (next.length > root.maxToasts) {
+                var drop = next.findIndex(function (x) {
+                    return x.urgency !== NotificationUrgency.Critical;
+                });
+                if (drop < 0)
+                    break;
+                next.splice(drop, 1);
+            }
+            toasts = next;
+        }
+    }
+
+    Connections {
+        target: Demo
+        function onActiveChanged() {
+            if (Demo.active) {
+                root._realUnread = root.unread;
+                root.unread = 0;
+                root.toasts = root.toasts.filter(x => Demo.isDemoNotification(x));
+                return;
+            }
+            // The made-up ones go, the real ones come back
+            const made = server.trackedNotifications.values.filter(x => Demo.isDemoNotification(x));
+            for (const x of made)
+                x.dismiss();
+            root.toasts = [];
+            root.unread = root._realUnread;
+            root._realUnread = 0;
+        }
     }
 
     function forget(id) {
@@ -81,13 +123,13 @@ Singleton {
 
     function toastDone(n) {
         removeToast(n);
-        if (n && n["transient"])
+        if (n && n.tracked && n["transient"])
             n.dismiss();
     }
 
     function dismiss(n) {
         removeToast(n);
-        if (n)
+        if (n && n.tracked)
             n.dismiss();
     }
 

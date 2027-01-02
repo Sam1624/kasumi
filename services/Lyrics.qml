@@ -2,16 +2,18 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.config
 
 // Lyrics from lrclib.net for the current track. Synced lines follow the
 // playback position. Responses are cached in ~/.cache/quickshell/lyrics,
 // so each track is fetched once. Active while watchers > 0.
+// Config.lyricsEnabled off: nothing is fetched, status is "off".
 Singleton {
     id: root
 
     property int watchers: 0
 
-    // idle | loading | synced | plain | none | error
+    // idle | loading | synced | plain | none | error | off
     property string status: "idle"
     property var lines: []          // [{ time: seconds | -1, text }]
     readonly property bool synced: status === "synced"
@@ -64,6 +66,8 @@ Singleton {
     }
 
     function apply(json) {
+        if (Demo.active)
+            return;
         let obj = null;
         try {
             obj = JSON.parse(json);
@@ -98,6 +102,15 @@ Singleton {
     }
 
     function fetchNow() {
+        if (!Config.lyricsEnabled) {
+            proc.running = false;
+            lines = [];
+            status = "off";
+            _loadedKey = "";
+            return;
+        }
+        if (status === "off")
+            status = "idle";
         if (watchers <= 0 || !Media.hasPlayer || Media.title === "") {
             if (!Media.hasPlayer || Media.title === "") {
                 lines = [];
@@ -110,6 +123,13 @@ Singleton {
         if (key === _loadedKey)
             return;
         _loadedKey = key;
+        // Demo mode: the made-up track's lyrics, nothing fetched
+        if (Demo.active) {
+            proc.running = false;
+            lines = Demo.lyrics;
+            status = lines.length > 0 ? "synced" : "none";
+            return;
+        }
         const q = query();
         lines = [];
         status = "loading";
@@ -173,6 +193,17 @@ printf '%s' "$r"
             fetchTimer.restart();
         }
     }
+
+    Connections {
+        target: Config
+        function onLyricsEnabledChanged() {
+            root._loadedKey = "";
+            root.fetchNow();
+        }
+    }
+
+    Component.onCompleted: if (!Config.lyricsEnabled)
+        status = "off"
 
     onWatchersChanged: if (watchers > 0)
         fetchTimer.restart()

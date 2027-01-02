@@ -4,6 +4,7 @@ import QtQuick.Effects
 import qs.theme
 import qs.components
 import qs.config
+import qs.services
 
 Item {
     id: root
@@ -123,8 +124,9 @@ Item {
 
         StyledText {
             anchors.centerIn: parent
-            text: ""
+            text: "\uDB80\uDC04"
             color: Theme.accent
+            font.family: Theme.iconFontFamily
             font.pixelSize: 44
         }
     }
@@ -135,7 +137,8 @@ Item {
         width: root.size
         height: root.size
         visible: false
-        source: Config.avatarPath !== "" ? "file://" + Config.avatarPath : ""
+        // Demo mode: a made-up picture instead of the user's
+        source: Demo.active ? Demo.avatarUrl : (Config.avatarPath !== "" ? "file://" + Config.avatarPath.split("/").map(encodeURIComponent).join("/") : "")
         fillMode: Image.PreserveAspectCrop
         sourceSize.width: 256
         sourceSize.height: 256

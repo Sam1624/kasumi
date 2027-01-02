@@ -1,7 +1,9 @@
 import QtQuick
 import qs.theme
 
-// Elided text that scrolls when run=true and it does not fit.
+// Elided text that scrolls when run=true and it does not fit. With runFor
+// set it scrolls only that long (ms) after the text changes, then on hover:
+// a scrolling title redraws its window at the display's full rate.
 Item {
     id: mq
 
@@ -10,12 +12,27 @@ Item {
     property int pixelSize: Theme.fontSizeNormal
     property int weight: Font.Normal
     property bool run: false
+    property int runFor: 0
     readonly property bool overflow: label.implicitWidth > width
-    readonly property bool scrolling: run && overflow
+    readonly property bool scrolling: run && overflow && (runFor <= 0 || fresh.running || hover.hovered)
 
     clip: true
     implicitHeight: label.implicitHeight
-    onTextChanged: label.x = 0
+    onTextChanged: {
+        label.x = 0;
+        if (runFor > 0)
+            fresh.restart();
+    }
+
+    Timer {
+        id: fresh
+        interval: mq.runFor
+        running: mq.runFor > 0
+    }
+    HoverHandler {
+        id: hover
+        enabled: mq.runFor > 0
+    }
 
     Text {
         id: label

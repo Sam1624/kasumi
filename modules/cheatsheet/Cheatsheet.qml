@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import qs.state
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.theme
@@ -11,6 +12,11 @@ import qs.components
 //   qs ipc call binds toggle
 PanelWindow {
     id: win
+
+    // Opens on the monitor in use (see PopupState.panelScreen)
+    ScreenLatch {
+        window: win
+    }
 
     property bool open: false
     property string query: ""
@@ -107,7 +113,7 @@ PanelWindow {
         width: Math.min(parent.width - 80, 1180)
         height: Math.min(parent.height - 80, 720)
         radius: Theme.radius / 2
-        color: Theme.base
+        color: Theme.panel
         border.width: 1
         border.color: Theme.outline
         opacity: win.reveal

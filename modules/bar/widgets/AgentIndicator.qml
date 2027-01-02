@@ -18,29 +18,21 @@ BarPill {
         text: "󰚩"
         color: Theme.warning
         font.pixelSize: Theme.fontSizeNormal + 3
-        font.bold: true
+        font.weight: Theme.fontWeightBold
+        opacity: agentPulse.value
 
-        SequentialAnimation on opacity {
+        PulseTimer {
+            id: agentPulse
             running: AgentActivity.active
-            loops: Animation.Infinite
-            NumberAnimation {
-                to: 0.35
-                duration: 600
-                easing.type: Easing.InOutQuad
-            }
-            NumberAnimation {
-                to: 1.0
-                duration: 600
-                easing.type: Easing.InOutQuad
-            }
-            onRunningChanged: if (!running)
-                icon.opacity = 1.0
+            period: 1200
+            low: 0.35
         }
     }
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
+        visible: !Theme.barCompact
         text: AgentActivity.lastAction !== "" ? AgentActivity.lastAction : I18n.tr("bar.agent")
-        font.bold: true
+        font.weight: Theme.fontWeightBold
     }
 }

@@ -6,7 +6,7 @@ import qs.components
 BarPill {
     id: root
 
-    readonly property color tint: MouseBattery.low ? Theme.error : (MouseBattery.charging ? Theme.success : Theme.accent)
+    readonly property color tint: MouseBattery.low ? Theme.error : (MouseBattery.charging ? Theme.success : Theme.barAccent)
 
     visible: MouseBattery.present
     interactive: true
@@ -44,6 +44,8 @@ BarPill {
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
+        // Compact: the level fill shows the charge
+        visible: !Theme.barCompact || !MouseBattery.hasValue
         text: MouseBattery.status === "noaccess" ? "?" : (MouseBattery.hasValue ? MouseBattery.percent + "%" : "…")
         color: MouseBattery.hasValue ? Theme.text : Theme.subtext
         font.weight: Theme.fontWeightBold

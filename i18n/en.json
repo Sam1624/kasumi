@@ -22,7 +22,23 @@
       "nightLight": "Night light — {temp} K"
     },
     "swap": "Swap  {used} of {total} GB",
-    "volumeHint": "Scroll: volume, click: mute"
+    "volumeHint": "Scroll: volume, click: mute",
+    "element": {
+      "workspaces": "Workspaces",
+      "temp": "Temperature",
+      "ram": "Memory",
+      "cpu": "Processor",
+      "clock": "Clock",
+      "media": "Now playing",
+      "agent": "Agent activity",
+      "tray": "Tray",
+      "status": "Status (mic, caffeine, night light)",
+      "notifications": "Notifications",
+      "volume": "Volume",
+      "layout": "Keyboard layout",
+      "mouse": "Mouse battery",
+      "battery": "Battery"
+    }
   },
   "battery": {
     "app": "Battery",
@@ -149,6 +165,60 @@
       "tasks": "Tasks"
     }
   },
+  "desktop": {
+    "progress": {
+      "title": "{year} is {pct}% done",
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    },
+    "pomodoro": {
+      "today": "Done today: {n}"
+    },
+    "fetch": {
+      "os": "OS",
+      "kernel": "Kernel",
+      "wm": "WM",
+      "shell": "Shell",
+      "uptime": "Uptime",
+      "memory": "Memory"
+    },
+    "countdown": {
+      "days": "days",
+      "done": "It's here!",
+      "hours": "hours",
+      "minutes": "minutes",
+      "newYear": "New Year {year}",
+      "seconds": "seconds"
+    },
+    "network": {
+      "down": "Download",
+      "up": "Upload"
+    },
+    "note": {
+      "placeholder": "Click here and write anything",
+      "title": "Note"
+    },
+    "photo": {
+      "empty": "No pictures in {folder}"
+    },
+    "sky": {
+      "dayLength": "day {h} h {m} min",
+      "lit": "{n}% lit",
+      "moon": {
+        "firstQuarter": "First quarter",
+        "full": "Full moon",
+        "lastQuarter": "Last quarter",
+        "new": "New moon",
+        "waningCrescent": "Waning crescent",
+        "waningGibbous": "Waning gibbous",
+        "waxingCrescent": "Waxing crescent",
+        "waxingGibbous": "Waxing gibbous"
+      },
+      "noData": "No sunrise data yet"
+    }
+  },
   "greeter": {
     "background": "Background",
     "backgroundHint": "To add more, drop videos, GIFs or images into {dir}",
@@ -206,7 +276,8 @@
     "plain": "unsynced",
     "searching": "Looking for lyrics…",
     "synced": "synced",
-    "title": "Lyrics"
+    "title": "Lyrics",
+    "off": "Lyrics are turned off in settings"
   },
   "media": {
     "app": "Application",
@@ -216,7 +287,10 @@
     "nothingPlaying": "Nothing playing",
     "startMusic": "Play some music and it will show up here",
     "startPlayer": "Start a player",
-    "unknownArtist": "Unknown artist"
+    "unknownArtist": "Unknown artist",
+    "noShuffle": "{player} cannot shuffle",
+    "noLoop": "{player} cannot repeat",
+    "thisPlayer": "This player"
   },
   "mouse": {
     "app": "Mouse",
@@ -324,10 +398,48 @@
   "tasks": {
     "clearDone": "Clear completed",
     "empty": "Nothing here yet",
-    "emptyHint": "Click the field above and add your first task",
-    "placeholder": "Task… !!! for priority, @tomorrow for a due date",
-    "progress": "{done} of {total} done",
-    "title": "To-do"
+    "emptyHint": "Write your first task in the field above",
+    "placeholder": "New task…",
+    "title": "Tasks",
+    "syntax": "Right in the text: !, !! or !!! set the priority, @tomorrow, @fri, @25.12 the due date. Enter adds it",
+    "heroToday": [
+      "{n} task for today",
+      "{n} tasks for today"
+    ],
+    "heroFree": "Nothing due today",
+    "heroOverdue": [
+      "{n} overdue",
+      "{n} overdue"
+    ],
+    "heroDone": [
+      "{n} done today",
+      "{n} done today"
+    ],
+    "heroLeft": [
+      "{n} on the list",
+      "{n} on the list"
+    ],
+    "allDone": "All done",
+    "allDoneHint": "Take a breath or write down the next one",
+    "yesterday": "yesterday",
+    "daysAgo": [
+      "{n} day ago",
+      "{n} days ago"
+    ],
+    "inWeek": "In a week",
+    "noDate": "No date",
+    "noFocus": "No task: press ▶ on a task to work on it",
+    "minutes": "minutes",
+    "group": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "week": "This week",
+      "later": "Later",
+      "none": "No date",
+      "done": "Done"
+    },
+    "heroEmpty": "What's on today?"
   },
   "todo": {
     "keyword": {
@@ -355,7 +467,8 @@
     "hourly": "Hourly",
     "loading": "Loading",
     "noData": "No data",
-    "uv": "UV {n}"
+    "uv": "UV {n}",
+    "off": "Weather is turned off in settings"
   },
   "wifi": {
     "connectFailed": "Could not connect",
@@ -385,6 +498,7 @@
     "page": {
       "appearance": "Wallpaper & colours",
       "interface": "Interface",
+      "widgets": "Widgets",
       "launcher": "Launcher",
       "lock": "Lock & files",
       "windows": "Windows",
@@ -398,7 +512,9 @@
       "notifications": "Notifications",
       "datetime": "Date, time & language",
       "tasks": "Task manager",
-      "about": "About"
+      "about": "About",
+      "glass": "Glass",
+      "bar": "Bar"
     },
     "unit": {
       "sec": "s",
@@ -450,31 +566,169 @@
       "subtitle": "How kasumi looks and what it shows.",
       "card": {
         "profile": "Profile",
-        "bar": "Panel",
         "dashboard": "Dashboard",
-        "osd": "On-screen indicators"
+        "osd": "On-screen indicators",
+        "font": "Font",
+        "online": "Internet"
       },
       "row": {
         "displayName": "Name",
         "avatar": "Avatar",
-        "barSpectrum": "Spectrum in the media pill",
         "weatherLocation": "Weather city",
         "showMonthTitle": "Month above the calendar",
         "agentWindow": "Agent indicator",
         "osdEnabled": "Volume and brightness indicator",
         "osdTimeout": "Indicator duration",
         "osdLockKeys": "Caps Lock and Num Lock",
-        "osdLayout": "Keyboard layout changes"
+        "osdLayout": "Keyboard layout changes",
+        "todoTxt": "todo.txt mirror",
+        "dashElement": "Opens from",
+        "dashPosition": "Position",
+        "fontFamily": "Font",
+        "fontSize": "Size",
+        "fontWeight": "Weight",
+        "weatherEnabled": "Weather",
+        "lyricsEnabled": "Song lyrics"
       },
       "hint": {
         "displayName": "Used in the dashboard greeting",
         "avatar": "Dashboard and lock screen picture",
-        "barSpectrum": "Runs cava while music plays",
         "weatherLocation": "Empty: found from your IP address",
         "agentWindow": "How long it stays after the agent's last action",
-        "osdEnabled": "Shown when they change"
+        "osdEnabled": "Shown when they change",
+        "todoTxt": "Tasks are also written to this file; empty: off",
+        "dashElement": "The dashboard drops down when the pointer rests on this bar element",
+        "dashPosition": "Under that element, or always at one place under the bar",
+        "fontFamily": "Font of the bar, panels and settings. Icons keep the Nerd Font",
+        "fontSize": "Base size of text; headings and icons follow it",
+        "fontWeight": "Thickness of ordinary text",
+        "dashPositionNone": "No element opens it on hover, so it drops down in the centre",
+        "weatherEnabled": "From wttr.in every 15 minutes. Off: the shell never asks for the weather",
+        "lyricsEnabled": "From LRCLIB for the playing track. Off: track names are never sent anywhere"
       },
-      "autoLocation": "Automatic"
+      "autoLocation": "Automatic",
+      "fontDefault": "Built-in (JetBrainsMono Nerd Font)",
+      "fontWeight": {
+        "normal": "Normal",
+        "medium": "Medium",
+        "bold": "Bold"
+      },
+      "fontSample": "Съешь же ещё этих мягких французских булок — The quick brown fox jumps over the lazy dog 0123456789",
+      "dashNone": "Nothing (click only)",
+      "dashPos": {
+        "element": "Under it",
+        "left": "Left",
+        "center": "Centre",
+        "right": "Right"
+      }
+    },
+    "widgets": {
+      "subtitle": "Cards on the wallpaper, seen on an empty workspace. Drag a widget to move it, drag its corner to resize it, right-click it for its settings.",
+      "card": {
+        "desktop": "Desktop",
+        "clock": "Clock and time",
+        "system": "System",
+        "music": "Music",
+        "tools": "Handy"
+      },
+      "row": {
+        "enabled": "Desktop widgets",
+        "resetLayout": "Positions and sizes",
+        "bigClock": "Large clock",
+        "clock": "Clock and weather",
+        "analogClock": "Analog clock",
+        "stats": "System rings",
+        "bars": "System bars",
+        "music": "Player",
+        "lyrics": "Lyrics",
+        "visualizer": "Music spectrum",
+        "todo": "To-do list",
+        "weather": "Weather",
+        "calendar": "Calendar",
+        "progress": "Day and year progress",
+        "pomodoro": "Pomodoro",
+        "fetch": "System summary",
+        "battery": "Battery",
+        "countdown": "Countdown",
+        "greeting": "Greeting",
+        "network": "Network",
+        "note": "Note",
+        "photo": "Photo frame",
+        "sky": "Sun and moon"
+      },
+      "hint": {
+        "enabled": "They sit under windows and stay out of the way",
+        "resetLayout": "Puts every widget back in its default spot and size",
+        "bigClock": "Two-tone digits right on the wallpaper",
+        "clock": "Time, date and the current weather",
+        "analogClock": "Round face with a second hand",
+        "stats": "Processor, memory and temperature as arcs",
+        "bars": "Processor, memory, disk and temperature",
+        "music": "Cover, track and playback buttons",
+        "lyrics": "The line being sung is highlighted",
+        "visualizer": "Bars that move with the music",
+        "todo": "Open tasks from the dashboard",
+        "weather": "Click for the hourly forecast",
+        "calendar": "The current month",
+        "progress": "How much of the day, week, month and year is behind",
+        "pomodoro": "Focus timer from the dashboard",
+        "fetch": "System details and the colour palette, like a fetch tool",
+        "battery": "Charge, state and time left",
+        "countdown": "Days left until a date, New Year by default",
+        "greeting": "Good evening with your name, the date and the weather",
+        "network": "Download and upload speed with a graph",
+        "note": "A sticky note you can type into",
+        "photo": "Pictures from a folder, one after another",
+        "sky": "Sunrise, sunset, the sun's path and the moon phase"
+      },
+      "reset": "Reset",
+      "choice": {
+        "card": "Card",
+        "center": "Centre",
+        "large": "Large",
+        "left": "Left",
+        "none": "None",
+        "normal": "Normal",
+        "small": "Small"
+      },
+      "opt": {
+        "align": "Alignment",
+        "art": "Blurred cover behind",
+        "background": "Background",
+        "blink": "Blinking colon",
+        "controls": "Buttons",
+        "count": "Tasks shown",
+        "date": "Date",
+        "disk": "Disk",
+        "folder": "Folder",
+        "gradient": "Two-tone",
+        "graph": "Graph",
+        "header": "Header",
+        "history": "Load graph",
+        "hours": "Hour dots",
+        "icon": "System logo",
+        "interval": "Change every",
+        "mirror": "Grow both ways",
+        "moon": "Moon phase",
+        "name": "Your name",
+        "palette": "Colour palette",
+        "seconds": "Seconds",
+        "size": "Size",
+        "target": "Date",
+        "textSize": "Text size",
+        "title": "Title",
+        "wave": "Animated wave",
+        "weather": "Weather"
+      },
+      "options": "Options",
+      "placeholder": {
+        "folder": "~/Pictures",
+        "target": "YYYY-MM-DD or YYYY-MM-DD HH:MM",
+        "title": "Empty: New Year or the date"
+      },
+      "unit": {
+        "min": "min"
+      }
     },
     "launcher": {
       "subtitle": "Super+D opens apps, Super+I opens links.",
@@ -499,31 +753,35 @@
       "linkName": "Name"
     },
     "lock": {
-      "subtitle": "Lock screen and where kasumi keeps files.",
+      "subtitle": "How the lock screen looks and what starts it.",
       "card": {
         "lock": "Lock screen",
-        "files": "Files"
+        "greeter": "Login screen"
       },
       "row": {
         "builtin": "Built-in lock screen",
         "command": "Lock command",
         "pam": "PAM service",
         "wallpaper": "Background",
-        "lockNow": "Try it",
-        "screenshots": "Screenshots",
-        "todoTxt": "todo.txt mirror",
-        "binds": "Keybinds file"
+        "lockNow": "Try it"
       },
       "hint": {
         "builtin": "Off: the command below is used instead",
         "command": "For example hyprlock",
         "pam": "File in /etc/pam.d that checks the password",
-        "wallpaper": "Empty: the current wallpaper",
-        "screenshots": "Folder for screenshots",
-        "todoTxt": "Tasks are also written to this file; empty: off",
-        "binds": "Read by the keybind cheatsheet (Super+/)"
+        "wallpaper": "Empty: the current wallpaper"
       },
-      "lockNow": "Lock now"
+      "lockNow": "Lock now",
+      "greeter": {
+        "count": "{n} backgrounds",
+        "hint": "The background of the login screen. Videos and GIFs work too; the others stay on the login screen to switch to.",
+        "notInstalled": "The login screen is not installed. Set it up with kasumi install, component “Login screen”.",
+        "scene": "Theme scene",
+        "add": "Add files",
+        "current": "Current wallpaper",
+        "preview": "Preview",
+        "files": "Images and videos"
+      }
     },
     "windows": {
       "subtitle": "Hyprland settings. Changes apply at once and are kept in {file}.",
@@ -604,7 +862,8 @@
     },
     "display": {
       "card": {
-        "screen": "Screen"
+        "screen": "Screen",
+        "screenshots": "Screenshots"
       },
       "row": {
         "brightness": "Brightness",
@@ -614,14 +873,16 @@
         "resolution": "Resolution",
         "refresh": "Refresh rate",
         "scale": "Scale",
-        "rotation": "Rotation"
+        "rotation": "Rotation",
+        "screenshots": "Screenshot folder"
       },
       "noBacklight": "No backlight control found",
       "hint": {
         "nightLight": "Warmer colours in the evening (hyprsunset)",
         "nightTemp": "Lower is warmer",
         "vrr": "Matches the refresh rate to games and video",
-        "scale": "Size of everything on this screen"
+        "scale": "Size of everything on this screen",
+        "screenshots": "Area screenshots are saved here and copied to the clipboard"
       },
       "vrrAlways": "On",
       "vrrFullscreen": "Fullscreen",
@@ -676,13 +937,15 @@
         "numlock": "Num Lock on at start",
         "repeatRate": "Repeat rate",
         "repeatDelay": "Repeat delay",
-        "test": "Try it"
+        "test": "Try it",
+        "binds": "Keybinds file"
       },
       "choose": "Choose…",
       "hint": {
         "switch": "Key combination that cycles the layouts",
         "compose": "Type special characters: Right Alt, then e.g. o and \"",
-        "repeatRate": "Characters per second while a key is held"
+        "repeatRate": "Characters per second while a key is held",
+        "binds": "Read by the keybind cheatsheet (Super+/)"
       },
       "none": "None",
       "capsNormal": "Caps Lock",
@@ -690,7 +953,8 @@
       "capsSwap": "Swap with Escape",
       "capsCtrl": "Ctrl",
       "capsBackspace": "Backspace",
-      "testHere": "Type here…"
+      "testHere": "Type here…",
+      "bindsAuto": "Found by itself: modules/binds.lua or hyprland.lua"
     },
     "mouse": {
       "subtitle": "Pointer, scrolling and touchpad gestures.",
@@ -760,14 +1024,12 @@
         "timezone": "Time zone",
         "ntp": "Set time automatically",
         "clock24h": "24-hour time",
-        "clockSeconds": "Seconds in the panel",
         "language": "Interface language",
         "locale": "System locale"
       },
       "hint": {
         "timezone": "Changing it asks for your password",
         "ntp": "Synchronise over the internet (NTP)",
-        "clockSeconds": "The clock at the top of the screen",
         "language": "Language of kasumi",
         "locale": "Language of other apps; change it with localectl"
       },
@@ -833,6 +1095,121 @@
       "tasksKeywords": "processes system monitor kill cpu memory",
       "subtitle": "kasumi"
     },
-    "open": "All settings"
+    "open": "All settings",
+    "glass": {
+      "subtitle": "Frosted see-through bar, frame, panels and widgets in the wallust colours.",
+      "card": {
+        "main": "General",
+        "look": "Look",
+        "redraw": "Redraw"
+      },
+      "row": {
+        "enabled": "Glass",
+        "liveBlur": "Blur windows behind panels",
+        "tint": "Tint of the frame and panels",
+        "widgetTint": "Tint of desktop widgets",
+        "blur": "Blur",
+        "saturation": "Saturation",
+        "brightness": "Brightness",
+        "highlight": "Sheen on widgets",
+        "redrawDelay": "Redraw after a wallpaper change",
+        "redrawNow": "Redraw the glass"
+      },
+      "hint": {
+        "enabled": "The bar, frame, panels and widgets show the blurred wallpaper through the wallust background",
+        "liveBlur": "Panels show the windows behind them blurred (by Hyprland) and fade into the frame's glass where they leave it. Off: they frost the wallpaper throughout, which costs less",
+        "tint": "How much of the wallust background covers the glass: lower is clearer",
+        "widgetTint": "The same for the cards of desktop widgets",
+        "blur": "How strongly the wallpaper under the glass is blurred",
+        "saturation": "Richer or paler colours of the wallpaper under the glass",
+        "brightness": "Lighter or darker wallpaper under the glass",
+        "highlight": "A light sheen across the top of widget cards",
+        "redrawDelay": "The glass waits this long after the wallpaper changes, until its transition is over",
+        "redrawNow": "Rebuild the glass from the current wallpaper"
+      },
+      "redraw": "Redraw",
+      "now": "At once"
+    },
+    "bar": {
+      "subtitle": "What the top bar shows, where, and how it looks.",
+      "card": {
+        "look": "Look",
+        "elements": "Elements",
+        "workspaces": "Workspaces",
+        "extras": "Tray",
+        "clock": "Clock and media"
+      },
+      "row": {
+        "style": "Style",
+        "size": "Size",
+        "elements": "Elements of the bar",
+        "wsIcons": "Workspace icons",
+        "barSpectrum": "Spectrum in the media pill",
+        "trayShown": "Tray",
+        "trayStyle": "Tray icons",
+        "iconColor": "Icon colour",
+        "tooltips": "Tooltips",
+        "clockDate": "Date on hover",
+        "wsMin": "Always show workspaces",
+        "wsScroll": "Scroll to switch",
+        "clockSeconds": "Seconds in the panel",
+        "screen": "Monitors"
+      },
+      "hint": {
+        "style": "Pills: each element on its own background. Islands: one background per side. Outline: thin borders. Flat: no backgrounds",
+        "size": "Compact leaves out secondary text (CPU frequency, RAM in GB, volume and mouse charge as text, seconds) and tightens the spacing",
+        "wsIcons": "Numbers, roman or Japanese numerals, animals, apps or dots",
+        "barSpectrum": "Runs cava while music plays",
+        "trayShown": "Icons of background apps in the bar. The switches below choose which apps it shows",
+        "trayStyle": "One colour like the rest of the bar, the accent colour, or the apps' own colours. Under the pointer an icon shows its own colours",
+        "iconColor": "Icons and level fills of bar elements in the accent or the text colour",
+        "tooltips": "Details when the pointer rests on an element",
+        "clockDate": "The date slides out of the clock under the pointer",
+        "wsMin": "Workspaces 1 to N stay in the bar even while empty",
+        "wsScroll": "The wheel over the workspaces moves to the next or previous one",
+        "clockSeconds": "The clock at the top of the screen",
+        "screen": "Where the bar and the frame go. Panels open on the monitor you are using"
+      },
+      "style": {
+        "pills": "Pills",
+        "islands": "Islands",
+        "outline": "Outline",
+        "flat": "Flat"
+      },
+      "size": {
+        "full": "Full",
+        "compact": "Compact"
+      },
+      "left": "Left",
+      "center": "Centre",
+      "right": "Right",
+      "off": "Off",
+      "resetElements": "Reset",
+      "ws": {
+        "animals": "Animals",
+        "apps": "Apps",
+        "arabic": "Numbers",
+        "roman": "Roman numerals",
+        "japanese": "Japanese numerals",
+        "dots": "Dots",
+        "orderHint": "Click two icons to swap them",
+        "resetOrder": "Reset order"
+      },
+      "trayMono": "One colour",
+      "trayAccent": "Accent",
+      "trayColor": "Own colours",
+      "trayNotRunning": "Not running now",
+      "iconColor": {
+        "accent": "Accent",
+        "text": "Text"
+      },
+      "wsMinOff": "Only used",
+      "emptyZone": "Empty",
+      "hidden": "Hidden:",
+      "show": "Show",
+      "hide": "Hide",
+      "editorHint": "Drag an icon to another place, or click it and use the arrows",
+      "screenAll": "All"
+    }
   }
 }

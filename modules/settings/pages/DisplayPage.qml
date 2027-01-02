@@ -189,4 +189,18 @@ SettingsPage {
             onTryRule: (name, rule, previous) => page.tryRule(name, rule, previous)
         }
     }
+
+    SettingsCard {
+        icon: G.image
+        title: I18n.tr("prefs.display.card.screenshots")
+
+        ConfigField {
+            skey: "prefs.display.row.screenshots"
+            title: I18n.tr(skey)
+            description: I18n.tr("prefs.display.hint.screenshots")
+            icon: G.folder
+            key: "screenshotDir"
+            isPath: true
+        }
+    }
 }

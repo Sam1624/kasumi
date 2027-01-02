@@ -15,12 +15,12 @@ BarPill {
         }) : "")
     visible: BatteryInfo.available
     level: BatteryInfo.percent / 100
-    levelColor: BatteryInfo.low ? Theme.error : (BatteryInfo.charging ? Theme.success : Theme.accent)
+    levelColor: BatteryInfo.low ? Theme.error : (BatteryInfo.charging ? Theme.success : Theme.barAccent)
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
         text: BatteryInfo.icon
-        color: BatteryInfo.low ? Theme.error : (BatteryInfo.charging ? Theme.success : Theme.accent)
+        color: BatteryInfo.low ? Theme.error : (BatteryInfo.charging ? Theme.success : Theme.barAccent)
         font.weight: Theme.fontWeightBold
     }
 

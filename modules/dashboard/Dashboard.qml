@@ -4,12 +4,18 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.theme
+import qs.config
 import qs.state
 import qs.components
 import qs.services
 
 PanelWindow {
     id: popup
+
+    // Opens on the monitor in use (see PopupState.panelScreen)
+    ScreenLatch {
+        window: popup
+    }
 
     readonly property bool open: PopupState.dashboardOpen
     readonly property real cardW: 700
@@ -68,7 +74,32 @@ PanelWindow {
     WlrLayershell.keyboardFocus: open ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     anchors.top: true
+    anchors.left: true
     margins.top: Theme.barHeight
+    margins.left: placeX
+
+    // Left edge of the window. Chosen when the panel opens and kept while it
+    // is shown, so it does not follow the clock widening under it. Both
+    // corners (the window's side margins) stay inside the screen frame.
+    property real placeX: centreX(screenW / 2)
+    readonly property real screenW: screen ? screen.width : 1920
+    function centreX(cx) {
+        const lo = Theme.shellWidth;
+        const hi = screenW - Theme.shellWidth - implicitWidth;
+        return Math.round(Math.max(lo, Math.min(hi, cx - implicitWidth / 2)));
+    }
+    function place() {
+        const pos = Config.dashboardPosition;
+        const a = PopupState.dashboardAnchor;
+        if (pos === "left")
+            placeX = centreX(0);
+        else if (pos === "right")
+            placeX = centreX(screenW);
+        else if (pos === "element" && a && a.visible)
+            placeX = centreX(a.mapToItem(null, a.width / 2, 0).x);
+        else
+            placeX = centreX(screenW / 2);
+    }
 
     // Fixed-height window (tallest tab) so the surface is not resized on every
     // animation frame. Only the panel itself receives input (see mask).
@@ -94,6 +125,8 @@ PanelWindow {
     }
 
     onOpenChanged: {
+        if (open && reveal === 0)
+            place();
         if (open)
             PopupState.dashboardPulse++;
         else
@@ -127,20 +160,30 @@ PanelWindow {
                 anchors.top: parent.top
                 anchors.right: parent.left
                 holeCorner: "bottomLeft"
+                frost: cardGlass.visible ? cardGlass.frost : null
             }
 
             Ear {
                 anchors.top: parent.top
                 anchors.left: parent.right
                 holeCorner: "bottomRight"
+                frost: cardGlass.visible ? cardGlass.frost : null
             }
 
             Rectangle {
                 id: mainCard
                 anchors.fill: parent
-                color: Theme.base
+                color: cardGlass.visible ? "transparent" : Theme.panel
                 bottomLeftRadius: Theme.radius
                 bottomRightRadius: Theme.radius
+
+                PanelGlass {
+                    id: cardGlass
+                    bottomLeftRadius: Theme.radius
+                    bottomRightRadius: Theme.radius
+                    screenSize: popup.screen ? Qt.size(popup.screen.width, popup.screen.height) : Qt.size(0, 0)
+                    area: Qt.rect(popup.placeX + container.x, Theme.barHeight + container.y, container.width, container.height)
+                }
 
                 FocusScope {
                     id: scope

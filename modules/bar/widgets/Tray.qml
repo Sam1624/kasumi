@@ -1,8 +1,10 @@
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.SystemTray
 import qs.theme
+import qs.config
 import qs.services
 
 Rectangle {
@@ -12,9 +14,15 @@ Rectangle {
     property var menuStack: []
     property var activeItem: null
 
-    width: system_tray.implicitWidth + (Theme.padding * 2)
+    // Apps the tray shows: all but those hidden in the settings
+    readonly property int shownCount: SystemTray.items.values.filter(i => Config.trayHidden.indexOf(i.id) < 0 && !(Demo.active && Demo.hidesTrayItem(i))).length
+
+    visible: Config.trayShown && shownCount > 0
+    width: system_tray.implicitWidth + (Theme.barPad * 2)
     height: Theme.barHeight
-    color: Theme.surface
+    color: Theme.pillFill
+    border.width: 1
+    border.color: Theme.pillBorder
     radius: Theme.radius
 
     function closeMenu() {
@@ -25,7 +33,7 @@ Rectangle {
     Row {
         id: system_tray
         anchors.centerIn: parent
-        spacing: Theme.spacing
+        spacing: Theme.barGap
 
         Repeater {
             model: SystemTray.items
@@ -34,13 +42,19 @@ Rectangle {
                 id: itemMouseArea
                 required property var modelData
 
-                width: 24
-                height: 24
+                readonly property bool hidden: Config.trayHidden.indexOf(modelData.id) >= 0 || (Demo.active && Demo.hidesTrayItem(modelData))
+                // In one colour like the rest of the bar; the app's own
+                // colours come back under the pointer
+                readonly property bool tinted: Config.trayStyle !== "color" && !containsMouse
+
+                visible: !hidden
+                width: 16
+                height: 16
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
 
-                Image {
+                Item {
                     anchors.fill: parent
                     scale: itemMouseArea.pressed ? 0.85 : (itemMouseArea.containsMouse ? 1.15 : 1.0)
 
@@ -50,11 +64,37 @@ Rectangle {
                             easing.type: Easing.OutBack
                         }
                     }
-                    source: itemMouseArea.modelData.icon
-                    sourceSize.width: 48
-                    sourceSize.height: 48
-                    smooth: true
-                    mipmap: true
+
+                    Image {
+                        id: trayIcon
+                        anchors.fill: parent
+                        visible: false
+                        source: itemMouseArea.modelData.icon
+                        sourceSize.width: 48
+                        sourceSize.height: 48
+                        smooth: true
+                        mipmap: true
+                    }
+                    MultiEffect {
+                        anchors.fill: parent
+                        source: trayIcon
+                        colorization: itemMouseArea.tinted ? 1 : 0
+                        colorizationColor: Config.trayStyle === "accent" ? Theme.accent : Theme.text
+                        // Lifts the dark parts of colour icons, so the tinted
+                        // shape reads as a whole
+                        brightness: itemMouseArea.tinted ? 0.25 : 0
+
+                        Behavior on colorization {
+                            NumberAnimation {
+                                duration: Theme.animFast
+                            }
+                        }
+                        Behavior on brightness {
+                            NumberAnimation {
+                                duration: Theme.animFast
+                            }
+                        }
+                    }
                 }
 
                 onWheel: wheel => itemMouseArea.modelData.scroll(wheel.angleDelta.y, false)

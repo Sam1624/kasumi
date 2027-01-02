@@ -1,0 +1,22 @@
+name: Idea · Идея
+description: Suggest a feature or an improvement · Предложить функцию или улучшение
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do? · Что хочется сделать?
+      description: The situation, not the solution yet · Опишите ситуацию, а не сразу решение
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could kasumi help? · Как kasumi могла бы помочь?
+      description: A sketch or a screenshot from elsewhere helps · Набросок или скриншот откуда-то ещё поможет
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help · Помощь
+      options:
+        - label: I could try to make it myself · Могу попробовать сделать сам(а)

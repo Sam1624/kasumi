@@ -5,7 +5,8 @@
 #                       as the background; changes nothing in the system
 #   install             copy it to /usr/share/kasumi-greeter; also updates it
 #   background [FILE…]  add videos, GIFs or images and use the first one;
-#                       "none" for the scene of the theme, nothing to list them
+#                       "none" for the scene of the theme, nothing to list them,
+#                       "--remove NAME…" to take some out (Settings → Lock does all this too)
 #   theme [ID]          use a theme; nothing to list them
 #   sync                copy the current colours, avatar and language again
 #   test                run it with the real greetd on tty8, next to the current DM
@@ -199,6 +200,21 @@ background() {
         echo "Background: the scene of the theme."
         return
     fi
+    if [ "$1" = --remove ]; then
+        shift
+        now=$(get_config background)
+        for name in "$@"; do
+            name=${name##*/}
+            [ -f "$data/backgrounds/$name" ] || die "no such background: $name"
+            rm -f "$data/backgrounds/$name"
+            echo "Removed: $name"
+            if [ "backgrounds/$name" = "$now" ]; then
+                set_config background ""
+                echo "Background: the scene of the theme."
+            fi
+        done
+        return
+    fi
     first=
     for file in "$@"; do
         # A name from the list is fine too
@@ -342,6 +358,9 @@ enable_() {
     old=$(current_dm)
     if [ "$old" != greetd.service ]; then
         echo "$old" | sudo tee "$etc/previous-dm" >/dev/null
+        # The link itself too: on Ubuntu it points at gdm3.service, an alias,
+        # and enabling that would enable gdm.service instead
+        readlink "$dm_link" 2>/dev/null | sudo tee "$etc/previous-dm-link" >/dev/null
         if [ "$old" != none ]; then sudo systemctl disable "$old"; fi
     fi
     if ! sudo systemctl enable greetd.service; then
@@ -357,7 +376,12 @@ disable_() {
     if [ -f /etc/greetd/config.toml.before-kasumi ]; then
         sudo mv /etc/greetd/config.toml.before-kasumi /etc/greetd/config.toml
     fi
-    if [ "$old" != none ]; then sudo systemctl enable "$old"; fi
+    link=$(cat "$etc/previous-dm-link" 2>/dev/null || true)
+    if [ -n "$link" ] && [ -e "$link" ]; then
+        sudo ln -sfn "$link" "$dm_link" && sudo systemctl daemon-reload
+    elif [ "$old" != none ]; then
+        sudo systemctl enable "$old"
+    fi
     echo "Display manager from the next boot: $(current_dm)"
 }
 

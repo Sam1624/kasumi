@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Installation and setup · Установка и настройка
+    url: https://github.com/Sam1624/kasumi#installation
+    about: Read the README first, most answers are there · Сначала загляните в README, большинство ответов там
+  - name: Security problem · Уязвимость
+    url: https://github.com/Sam1624/kasumi/security/advisories/new
+    about: Report privately, not in an issue · Сообщите приватно, не через issue

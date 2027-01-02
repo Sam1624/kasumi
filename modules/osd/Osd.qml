@@ -11,6 +11,11 @@ import qs.components
 PanelWindow {
     id: osd
 
+    // Opens on the monitor in use (see PopupState.panelScreen)
+    ScreenLatch {
+        window: osd
+    }
+
     property string kind: "volume"     // "volume" | "brightness" | "caps" | "num" | "layout"
     property bool shown: false
     property bool armed: false
@@ -138,6 +143,7 @@ PanelWindow {
                 anchors.right: parent.left
                 radius: Theme.frameRadius
                 holeCorner: "topLeft"
+                frost: cardGlass.visible ? cardGlass.frost : null
             }
 
             Ear {
@@ -145,13 +151,24 @@ PanelWindow {
                 anchors.left: parent.right
                 radius: Theme.frameRadius
                 holeCorner: "topRight"
+                frost: cardGlass.visible ? cardGlass.frost : null
             }
 
             Rectangle {
                 anchors.fill: parent
-                color: Theme.base
+                color: cardGlass.visible ? "transparent" : Theme.panel
                 topLeftRadius: height / 2
                 topRightRadius: height / 2
+
+                PanelGlass {
+                    id: cardGlass
+                    edges: ["bottom"]
+                    topLeftRadius: height / 2
+                    topRightRadius: height / 2
+                    screenSize: osd.screen ? Qt.size(osd.screen.width, osd.screen.height) : Qt.size(0, 0)
+                    // The window is centred on the bottom edge of the frame
+                    area: Qt.rect((screenSize.width - osd.width) / 2 + card.x, screenSize.height - Theme.bottomHeight - osd.height + card.y, card.width, card.height)
+                }
 
                 Row {
                     anchors.centerIn: parent

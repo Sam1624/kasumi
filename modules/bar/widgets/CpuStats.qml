@@ -22,18 +22,18 @@ BarPill {
         }) + "\n" + rows.join("\n") + "\n\n" + I18n.tr("bar.clickSystemTab");
     }
     level: SystemStats.cpuUsage
-    levelColor: SystemStats.cpuUsage > 0.85 ? Theme.error : Theme.accent
+    levelColor: SystemStats.cpuUsage > 0.85 ? Theme.error : Theme.barAccent
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
         text: "󰻠"
-        color: Theme.accent
-        font.pixelSize: Theme.fontSizeNormal + 10
-        font.bold: true
+        color: Theme.barAccent
+        font.pixelSize: Theme.fontSizeNormal + (Theme.barCompact ? 6 : 10)
+        font.weight: Theme.fontWeightBold
     }
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
-        text: SystemStats.cpuFreq.toFixed(2) + "GHz | " + Math.round(SystemStats.cpuUsage * 100) + "%"
-        font.bold: true
+        text: (Theme.barCompact ? "" : SystemStats.cpuFreq.toFixed(2) + "GHz | ") + Math.round(SystemStats.cpuUsage * 100) + "%"
+        font.weight: Theme.fontWeightBold
     }
 }

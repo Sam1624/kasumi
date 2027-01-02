@@ -16,22 +16,33 @@ import qs.modules.cheatsheet
 import qs.modules.launcher
 import qs.modules.settings
 import qs.modules.dev
+import qs.modules.desktop
 
 ShellRoot {
-    Component.onCompleted: LoginScreen.start()
+    Component.onCompleted: {
+        LoginScreen.start();
+        Glass.apply();
+    }
 
-    TopBar {}
-    BottomEdge {}
-    LeftEdge {}
-    RightEdge {}
-    ScreenCorners {}
+    DesktopWidgets {}
+
+    // Bar and frame on every monitor; panels open on the one in use
+    Variants {
+        model: PopupState.frameScreens
+        ScreenFrame {}
+    }
 
     Dashboard {}
     NotificationCenter {}
     PowerPanel {}
     Dismiss {
+        id: dismiss
         active: PopupState.powerKeyboard
         onDismissed: PopupState.powerKeyboard = false
+
+        ScreenLatch {
+            window: dismiss
+        }
     }
 
     NotificationToasts {}

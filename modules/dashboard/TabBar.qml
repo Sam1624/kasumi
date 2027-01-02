@@ -2,8 +2,8 @@ import QtQuick
 import qs.theme
 import qs.components
 
-// Tabs as glyphs; the current one opens up to show its label on a tonal pill
-// that glides after it. The wheel steps through the tabs.
+// Tabs as glyphs; the current one opens up to show its label on a glass pill
+// that glides after it, casting a soft accent light. The wheel steps through the tabs.
 Item {
     id: bar
 
@@ -25,13 +25,47 @@ Item {
         }
     }
 
+    // The accent light the pill casts, following it
+    Glow {
+        x: pill.x - 14
+        y: -10
+        width: pill.width + 28
+        height: bar.height + 20
+        color: Theme.accent
+        strength: 0.22
+    }
+
+    // Glass pill under the current tab: accent tint, rim and a lit top edge
     Rectangle {
         id: pill
         x: bar.currentItem ? bar.currentItem.x : 0
         width: bar.currentItem ? bar.currentItem.width : 0
         height: bar.height
         radius: height / 2
-        color: Theme.tonal
+        color: Qt.alpha(Theme.accent, 0.17)
+        border.width: 1
+        border.color: Qt.alpha(Theme.accent, 0.38)
+
+        Rectangle {
+            x: parent.radius * 0.7
+            width: parent.width - parent.radius * 1.4
+            height: 1
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop {
+                    position: 0
+                    color: "transparent"
+                }
+                GradientStop {
+                    position: 0.5
+                    color: Qt.alpha(Theme.text, 0.45)
+                }
+                GradientStop {
+                    position: 1
+                    color: "transparent"
+                }
+            }
+        }
 
         Behavior on x {
             NumberAnimation {

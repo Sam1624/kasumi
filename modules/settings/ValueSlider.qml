@@ -113,10 +113,30 @@ RowLayout {
         }
     }
 
+    function label(v) {
+        return format ? format(v) : v.toFixed(decimals) + unit;
+    }
+
+    // Widest label the slider can show: the label keeps that width, so the
+    // row does not shift (and move the track under the pointer) while dragging
+    TextMetrics {
+        id: widest
+        font: valueLabel.font
+        text: {
+            const vals = [vs.from, vs.to];
+            const n = vs.stepSize > 0 ? Math.min(200, Math.round((vs.to - vs.from) / vs.stepSize)) : 0;
+            for (let i = 1; i < n; i++)
+                vals.push(vs.snap(vs.from + i * vs.stepSize));
+            return vals.map(v => vs.label(v)).reduce((a, b) => b.length > a.length ? b : a, "");
+        }
+    }
+
     StyledText {
+        id: valueLabel
         Layout.minimumWidth: 56
+        Layout.preferredWidth: Math.ceil(widest.advanceWidth) + 2
         horizontalAlignment: Text.AlignRight
-        text: vs.format ? vs.format(vs.shown) : vs.shown.toFixed(vs.decimals) + vs.unit
+        text: vs.label(vs.shown)
         color: Theme.subtext
         font.pixelSize: Theme.fontSizeSmall - 2
         font.features: {

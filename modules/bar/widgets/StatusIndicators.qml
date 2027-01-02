@@ -9,8 +9,11 @@ import qs.components
 BarPill {
     id: root
 
-    // Apps recording audio, excluding our own cava
-    readonly property var micUsers: Pipewire.nodes.values.filter(n => n.isStream && n.properties && n.properties["media.class"] === "Stream/Input/Audio" && n.properties["application.process.binary"] !== "cava" && n.properties["application.name"] !== "cava")
+    // Apps recording audio, excluding our own cava. Only a node's constant
+    // fields: its properties need a PwObjectTracker, and a tracker fed by a
+    // list built from those properties loops, then rebinds nodes while a
+    // reload tears PipeWire down (a crash in pw_proxy_destroy)
+    readonly property var micUsers: Pipewire.nodes.values.filter(n => n.type === PwNodeType.AudioInStream && n.name.toLowerCase().indexOf("cava") < 0)
     readonly property bool micInUse: micUsers.length > 0
     readonly property bool any: Caffeine.enabled || NightLight.enabled || micInUse
 
@@ -22,7 +25,7 @@ BarPill {
         const lines = [];
         if (micInUse)
             lines.push("󰍬  " + I18n.tr("bar.status.mic", {
-                apps: micUsers.map(n => n.properties["application.name"] || n.name).join(", ")
+                apps: micUsers.map(n => n.description || n.nickname || n.name).join(", ")
             }));
         if (Caffeine.enabled)
             lines.push("󰅶  " + I18n.tr("bar.status.caffeine"));
@@ -33,10 +36,6 @@ BarPill {
         return lines.join("\n");
     }
 
-    PwObjectTracker {
-        objects: root.micUsers
-    }
-
     StyledText {
         visible: root.micInUse
         anchors.verticalCenter: parent.verticalCenter
@@ -44,20 +43,12 @@ BarPill {
         color: Theme.error
         font.family: Theme.iconFontFamily
         font.pixelSize: Theme.fontSizeNormal + 2
+        opacity: micPulse.value
 
-        SequentialAnimation on opacity {
+        PulseTimer {
+            id: micPulse
             running: root.micInUse
-            loops: Animation.Infinite
-            NumberAnimation {
-                to: 0.45
-                duration: 900
-                easing.type: Easing.InOutSine
-            }
-            NumberAnimation {
-                to: 1
-                duration: 900
-                easing.type: Easing.InOutSine
-            }
+            low: 0.45
         }
     }
     StyledText {

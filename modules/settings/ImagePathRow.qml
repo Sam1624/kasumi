@@ -29,7 +29,7 @@ SettingRow {
     FileDialog {
         id: dialog
         title: row.title
-        currentFolder: "file://" + row.folder
+        currentFolder: "file://" + row.folder.split("/").map(encodeURIComponent).join("/")
         nameFilters: [I18n.tr("prefs.images") + " (*.png *.jpg *.jpeg *.webp *.gif *.bmp)"]
         onAccepted: Config.set(row.key, decodeURIComponent(String(selectedFile).replace(/^file:\/\//, "")))
     }

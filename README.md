@@ -1,72 +1,90 @@
-# kasumi
+<div align="center">
 
-**English** | [Русский](README.ru.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/kasumi-logo-dark.svg">
+  <img src="docs/logo/kasumi-logo-light.svg" alt="kasumi" width="360">
+</picture>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+**A desktop shell for Hyprland, built with Quickshell.**<br>
+*kasumi* is Japanese for "mist": a frosted frame around the screen that takes its colours from the wallpaper.
+
+[![Release](https://img.shields.io/github/v/release/Sam1624/kasumi?color=a78bfa&label=release)](https://github.com/Sam1624/kasumi/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6ee7d8.svg)](LICENSE)
 [![Quickshell](https://img.shields.io/badge/Quickshell-QML-41cd52)](https://quickshell.org)
-[![Hyprland](https://img.shields.io/badge/Hyprland-Lua%20config-58e1ff)](https://hyprland.org)
+[![Hyprland](https://img.shields.io/badge/Hyprland-0.57%2B-58e1ff)](https://hyprland.org)
 
-*kasumi* (Japanese for "mist") is a [Quickshell](https://quickshell.org) config for Hyprland: a screen frame with a bar,
-slide-out panels, notifications, OSD, a lock screen and a [login screen](#login-screen). Colours come from wallust
-(`~/.cache/wallust/colors.json`) and blend smoothly when the wallpaper changes.
+**[Website](https://sam1624.github.io/kasumi/)** · **[Installer](https://github.com/Sam1624/kasumi-installer)** · [Releases](https://github.com/Sam1624/kasumi/releases) · [Dotfiles](https://github.com/Sam1624/dotfiles) · **English** | [Русский](README.ru.md)
 
-My Hyprland setup around kasumi (kitty, Neovim, wallust…) lives in [dotfiles](https://github.com/Sam1624/dotfiles).
+</div>
 
-**[Website and gallery](https://sam1624.github.io/kasumi/)** · [Releases](https://github.com/Sam1624/kasumi/releases)
+<a href="https://sam1624.github.io/kasumi/#tour"><img src="docs/media/tour-poster.jpg" alt="Watch the two-minute tour of kasumi"></a>
 
-<a href="https://sam1624.github.io/kasumi/#tour"><img src="docs/screenshots/tour.jpg" alt="Watch the two-minute tour of kasumi"></a>
-<p align="center"><sub><b><a href="https://sam1624.github.io/kasumi/#tour">Watch the two-minute tour</a></b> on the website: one take on a real laptop, no sound.</sub></p>
+<p align="center"><sub>Two minutes, one take on a real laptop, no sound. The data on the screen is made up: kasumi has a demo mode for screenshots.</sub></p>
 
-<table>
-  <tr>
-    <td valign="top" width="50%"><img src="docs/gifs/dashboard.gif" alt="Dashboard"><br><sub>Dashboard: the tabs, tasks and quick settings</sub></td>
-    <td valign="top" width="50%"><img src="docs/gifs/launcher.gif" alt="Launcher"><br><sub>Launcher: links, apps, a calculator</sub></td>
-  </tr>
-  <tr>
-    <td valign="top"><img src="docs/gifs/settings.gif" alt="Settings window"><br><sub>Settings window</sub></td>
-    <td valign="top"><img src="docs/gifs/colours.gif" alt="A new wallpaper recolours the shell"><br><sub>A new wallpaper, and the shell takes its colours</sub></td>
-  </tr>
-</table>
+## Colours follow the wallpaper
 
-![Bar](docs/screenshots/bar.png)
+Pick a wallpaper and the whole shell blends into its palette: the frame, the panels, the
+widgets and the login screen. [wallust](https://codeberg.org/explosion-mental/wallust) makes
+the palette, kasumi fades to it.
 
 <table>
   <tr>
-    <td valign="top"><img src="docs/screenshots/dashboard-0.png" alt="Overview"><br><sub>Overview</sub></td>
-    <td valign="top"><img src="docs/screenshots/dashboard-1.png" alt="Media"><br><sub>Media</sub></td>
-    <td valign="top"><img src="docs/screenshots/dashboard-2.png" alt="System"><br><sub>System</sub></td>
-  </tr>
-  <tr>
-    <td valign="top"><img src="docs/screenshots/dashboard-3.png" alt="Tasks"><br><sub>Tasks</sub></td>
-    <td valign="top"><img src="docs/screenshots/dashboard-4.png" alt="Settings"><br><sub>Quick settings</sub></td>
-    <td valign="top"><img src="docs/screenshots/notifications.png" alt="Notification centre" width="60%"><br><sub>Notification centre</sub></td>
+    <td width="33%"><img src="docs/screenshots/desktop.webp" alt="kasumi with a teal palette"></td>
+    <td width="33%"><img src="docs/screenshots/desktop-purple.webp" alt="kasumi with a purple palette"></td>
+    <td width="33%"><img src="docs/screenshots/desktop-pink.webp" alt="kasumi with a pink palette"></td>
   </tr>
 </table>
 
+<p align="center"><img src="docs/media/colours.gif" alt="A new wallpaper recolours the shell" width="720"></p>
+
+## A look around
+
 <table>
   <tr>
-    <td><img src="docs/screenshots/launcher.png" alt="Launcher"><br><sub>Launcher</sub></td>
-    <td><img src="docs/screenshots/launcher-links.png" alt="Links tab"><br><sub>Links tab</sub></td>
+    <td valign="top" width="50%"><img src="docs/screenshots/dashboard-0.webp" alt="Dashboard overview"><br><sub><b>Dashboard</b>: music, weather, calendar and tasks under the clock</sub></td>
+    <td valign="top" width="50%"><img src="docs/screenshots/dashboard-1.webp" alt="Media tab"><br><sub><b>Media</b>: the player, synced lyrics and a volume mixer</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/lockscreen.jpg" alt="Lock screen"><br><sub>Lock screen</sub></td>
-    <td><img src="docs/screenshots/cheatsheet.png" alt="Keybind cheatsheet"><br><sub>Keybind cheatsheet</sub></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-2.webp" alt="System tab"><br><sub><b>System</b>: load, network, disks and processes</sub></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-3.webp" alt="Tasks tab"><br><sub><b>Tasks</b> with due dates and a pomodoro timer</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/settings.png" alt="Settings window"><br><sub>Settings window</sub></td>
-    <td><img src="docs/screenshots/settings-tasks.png" alt="Task manager"><br><sub>Task manager</sub></td>
+    <td valign="top"><img src="docs/screenshots/dashboard-4.webp" alt="Quick settings"><br><sub><b>Quick settings</b>: Wi‑Fi, Bluetooth, sliders, power mode</sub></td>
+    <td valign="top"><img src="docs/screenshots/notifications.webp" alt="Notification centre"><br><sub><b>Notification centre</b>, grouped by app</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/launcher-calc.webp" alt="Launcher with the calculator"><br><sub><b>Launcher</b>: apps, windows, links, a calculator and commands</sub></td>
+    <td valign="top"><img src="docs/screenshots/launcher-links.webp" alt="Links in the launcher"><br><sub>Your own <b>links</b>, one key away</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/settings-widgets.webp" alt="Widget settings"><br><sub><b>Desktop widgets</b>: 21 of them, each with its own options</sub></td>
+    <td valign="top"><img src="docs/screenshots/settings-glass.webp" alt="Glass settings"><br><sub><b>Glass</b>: how frosted and tinted everything is</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/settings-appearance.webp" alt="Wallpaper and colours"><br><sub><b>Settings window</b>: wallpaper gallery and the palette</sub></td>
+    <td valign="top"><img src="docs/screenshots/settings-display.webp" alt="Display settings"><br><sub>Display, sound, Wi‑Fi, Bluetooth, keyboard and 14 more pages</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/lockscreen.webp" alt="Lock screen"><br><sub><b>Lock screen</b> with the player and the weather</sub></td>
+    <td valign="top"><img src="docs/screenshots/cheatsheet.webp" alt="Keybind cheatsheet"><br><sub><b>Keybind cheatsheet</b>, read from your Hyprland config</sub></td>
   </tr>
 </table>
+
+More screenshots, the video tour and short clips of every part are on the
+**[website](https://sam1624.github.io/kasumi/)**.
 
 ## Features
 
 - **Bar and frame**: a thin frame around the screen with a bar; panels slide out from its edges.
 - **Dashboard** under the clock: music with synced lyrics, weather, calendar, tasks and pomodoro,
   a system monitor and quick settings.
+- **Desktop widgets**: clocks, the player, lyrics, a music spectrum, tasks, weather, a note, a
+  photo frame, the sun and moon and more. Drag to move, drag a corner to resize; every widget
+  has its own options and every monitor its own layout.
 - **Launcher** at the bottom edge: apps, windows, links, a calculator and commands. A word typed
   in the wrong keyboard layout still finds the app.
-- **Settings window**: Wi‑Fi, Bluetooth, sound, display, keyboard, mouse, power, wallpaper and
-  colours, plus a task manager.
+- **Settings window** with 19 pages, from Wi‑Fi and displays to keyboard layouts and a task manager.
+- **Glass**: frosted, tinted panels and widgets over the blurred wallpaper, tuned in Settings.
 - **Notifications**, volume and brightness OSD, a power menu, a keybind cheatsheet.
 - **Lock screen** and a **login screen** for greetd with 11 themes and video backgrounds.
 - **Colours from the wallpaper** through wallust, blended smoothly on every change.
@@ -74,205 +92,83 @@ My Hyprland setup around kasumi (kitty, Neovim, wallust…) lives in [dotfiles](
 
 ## Installation
 
-For Arch Linux, CachyOS and other Arch-based systems:
+kasumi is installed by **[kasumi-installer](https://github.com/Sam1624/kasumi-installer)**, one
+program that installs it, keeps it up to date and takes it back:
 
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/Sam1624/kasumi/main/install.sh)
+curl -fsSL https://raw.githubusercontent.com/Sam1624/kasumi-installer/main/get.sh | sh
 ```
 
-Tick what you need and press Enter. The script finds out what is already installed and where the
-rest comes from, shows the full plan, and changes nothing until you agree to it.
+The script downloads the newest release of the installer, checks its checksum, puts it in
+`~/.local/bin/kasumi` and starts `kasumi install` ([read the script first](https://github.com/Sam1624/kasumi-installer/blob/main/get.sh)).
+With Go 1.26 or newer you can build it yourself instead:
+`go install github.com/Sam1624/kasumi-installer/cmd/kasumi@latest && "$(go env GOPATH)/bin/kasumi" install`.
+Without the installer at all: [Installing by hand](https://github.com/Sam1624/kasumi/wiki/Installing-by-hand).
 
-| Component | | What it installs | From |
-| --- | --- | --- | --- |
-| kasumi | **required** | `quickshell` `hyprland` `networkmanager` `upower` `pipewire` `wireplumber` `pipewire-pulse` `pipewire-jack` `ttf-jetbrains-mono-nerd` `python` `curl` `git` | repositories |
-| Start with Hyprland | recommended | a few lines in the Hyprland config | – |
-| Colours from the wallpaper | recommended | [`wallust`](https://codeberg.org/explosion-mental/wallust) and a template for it | **AUR**, or cargo if the build fails |
-| Wallpaper picker | recommended | `skwd-wall-v2-bin`, linked to wallust | **AUR** |
-| Lock when idle and before sleep | recommended | `swayidle` | repositories |
-| Music spectrum | recommended | `cava` | repositories |
-| Screenshots and colour picker | recommended | `grim` `slurp` `wl-clipboard` `hyprpicker` `libnotify` | repositories |
-| Screen brightness | recommended | `brightnessctl` | repositories |
-| Bluetooth | recommended | `bluez` `bluez-utils` | repositories |
-| Night light | recommended | `hyprsunset` | repositories |
-| Wallpaper search by description | optional | `skwd-lens-bin` (downloads a 430 MB model) | **AUR** |
-| [Login screen](#login-screen) | optional | `greetd` `greetd-agreety` `qt6-multimedia-ffmpeg` `ffmpeg` | repositories |
-| ATK / VXE mouse battery | optional | a udev rule | – |
-| Dotfiles: the whole desktop setup | optional | [dotfiles](https://github.com/Sam1624/dotfiles) and the programs they configure | repositories, `clipse` from the **AUR** |
+<p align="center"><img src="docs/screenshots/installer.webp" alt="The installer: choosing components" width="860"></p>
 
-Recommended components are ticked from the start, optional ones are not. Without a recommended
-one kasumi still works, only that feature is missing. If there is no AUR helper, the script
-installs `yay`.
+- **You choose what to install.** The components are listed with what each one is for; the
+  recommended ones are ticked, and what is installed already is marked and skipped.
+- **You see every change first.** Before anything happens, the review screen lists every
+  package, command and file, with a diff for each file it edits. `--dry-run` prints the same
+  plan and changes nothing.
+- **Everything can be undone.** Each run keeps what it replaces in a snapshot: `kasumi restore`
+  puts back the last run, `kasumi restore --all` returns the system to how it was before kasumi.
 
-- Run it again at any time to add a component: what is already done is skipped.
-- Files it changes are copied next to the original as `*.bak-<date>`. An unrelated
-  `~/.config/quickshell` is moved aside in the same way.
-- The login screen does not replace your display manager until you confirm that separately.
-- `install.sh --dry-run` only shows what would be done, `--yes` asks nothing, `--lang ru`
-  switches to Russian (so does the `l` key in the list).
+### System requirements
+
+| | Arch Linux and Arch-based | Ubuntu (experimental) |
+| --- | --- | --- |
+| System | Arch Linux, CachyOS, EndeavourOS and other systems based on Arch | **Ubuntu 26.04** or newer |
+| Processor | x86_64 | x86_64 |
+| Hyprland | 0.57 or newer, configured in Lua (the installer sets it up) | 0.57 or newer from a PPA (the installer adds it) |
+| Graphics | a GPU with a Vulkan driver, for the wallpaper picker | the same: `mesa-vulkan-drivers` for AMD and Intel |
+| Memory | 4 GB; 8 GB if wallust has to be built with cargo | 8 GB recommended: wallust is always built with cargo |
+| Disk | about 2 GB for the packages | about 3 GB: the Rust toolchain comes too |
+| Also | a user with `sudo` (not root), systemd, an internet connection during the install | the same |
+
+kasumi is made for laptop and desktop screens from 1366×768 up. The installer itself runs in
+any terminal; a terminal with true colour shows it best.
+
+> [!IMPORTANT]
+> **Ubuntu support is experimental, and anyone can try it.** Ubuntu ships a Hyprland that is
+> too old and no Quickshell, so the installer takes them from community PPAs
+> ([cppiber/hyprland](https://launchpad.net/~cppiber/+archive/ubuntu/hyprland),
+> [duxlabs/dux-repo](https://launchpad.net/~duxlabs/+archive/ubuntu/dux-repo)), the wallpaper
+> picker from its GitHub releases, the font from Nerd Fonts and builds wallust with cargo. It
+> runs on the `ubuntu` branch of kasumi, which carries the fixes Ubuntu needs. The whole cycle
+> (install, login screen, wallpaper change, `restore --all`) has been tested on a clean Ubuntu
+> 26.04, but not everything has been: if something goes wrong, please
+> [open an issue](https://github.com/Sam1624/kasumi-installer/issues). The author's dotfiles
+> work there too, with Nautilus as the file manager.
 
 > [!NOTE]
-> Hyprland must be configured in Lua (`hyprland.lua`): since version 0.57 it no longer reads
-> `hyprland.conf`. If you have only the old file, the script leaves it alone and starts
+> Hyprland has to be configured in Lua (`hyprland.lua`): since version 0.57 it no longer reads
+> `hyprland.conf`. If you have only the old file, the installer leaves it alone and starts
 > `hyprland.lua` from Hyprland's example, so you will have to move your own settings over.
 
-<details>
-<summary><b>Installing by hand</b></summary>
-
-1. Packages from the table above. On Arch `quickshell` is in `extra`, so for the required part
-   an AUR helper is not needed:
-
-   ```sh
-   sudo pacman -Syu --needed quickshell hyprland networkmanager upower pipewire wireplumber \
-       pipewire-pulse pipewire-jack ttf-jetbrains-mono-nerd python curl git
-   yay -S wallust        # optional: colours from the wallpaper
-   ```
-
-2. The config itself:
-
-   ```sh
-   # back up an existing config
-   [ -d ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak
-
-   git clone https://github.com/Sam1624/kasumi ~/.config/quickshell
-   qs        # test run from a terminal
-   ```
-
-3. Autostart in `hyprland.lua`:
-
-   ```lua
-   hl.on("hyprland.start", function()
-   	hl.exec_cmd("uwsm app -- quickshell")   -- or just "qs" without uwsm
-   	-- lock on idle and before sleep using the built-in lock screen
-   	hl.exec_cmd([[uwsm app -- swayidle -w timeout 300 '~/.config/quickshell/scripts/lock.sh' before-sleep '~/.config/quickshell/scripts/lock.sh']])
-   end)
-   ```
-
-4. Colours: wallust 3.x has to write `~/.cache/wallust/colors.json`, a flat JSON with
-   `background`, `foreground`, `cursor` and `color0`…`color15`. Until the file exists the default
-   colours are used.
-
-5. ATK / VXE wireless mouse battery needs hidraw access:
-
-   ```sh
-   sudo cp ~/.config/quickshell/scripts/udev/70-atk-mouse.rules /etc/udev/rules.d/
-   sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=hidraw
-   ```
-
-`hyprlock` is needed only if the built-in lock screen is turned off.
-
-</details>
-
-## Updating
-
-`main` only moves when there is a new
-[release](https://github.com/Sam1624/kasumi/releases), the notes there say what changed:
+### Updating
 
 ```sh
-git -C ~/.config/quickshell pull
-qs ipc call shell restart
-~/.config/quickshell/scripts/greeter.sh install   # only if you use the login screen
+kasumi update
 ```
 
-## Launcher
+It updates kasumi, the installer itself and the author's dotfiles (if you have them) from
+GitHub; `--check` only looks. kasumi's `main` branch only moves when there is a new
+[release](https://github.com/Sam1624/kasumi/releases), and the notes there say what changed.
+The shell and the dotfiles are updated only when that cannot touch changes of yours.
 
-`Super + D` opens the launcher from the bottom edge: your wallpaper on the left, search and
-results on the right. Frequently used apps come first, and a word typed in the wrong keyboard
-layout still finds the app (`ашкуащч` → Firefox).
-
-| Type | What happens |
-| --- | --- |
-| a name | apps, open windows and links; letters may skip (`ffx` → Firefox) |
-| `2+2*2`, `=sqrt(2)` | calculator, `Enter` copies the result |
-| `>htop` | runs a command, `Shift + Enter` runs it in a terminal |
-| anything else | the last line searches the web |
-
-`↑`/`↓` select, `Enter` opens, `Tab` switches between Apps, Windows and Links, `Esc` clears
-the search and then closes. Volume and brightness changes are shown in the search field while
-the launcher is open. Hyprland binds:
-
-```lua
-hl.bind("SUPER + D", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
-hl.bind("SUPER + I", hl.dsp.exec_cmd("qs ipc call launcher links"))
-hl.bind("SUPER + P", hl.dsp.exec_cmd("qs ipc call power toggle"))   -- power menu, arrows and Enter
-```
-
-## Settings window
-
-`Super + Shift + I` (or the gear in the dashboard header, or "settings" in the launcher)
-opens an ordinary window with every setting in one place. Changes apply at once and stay:
-kasumi's own settings go to `config/user.json`, Hyprland options to
-`~/.config/hypr/kasumi-settings.lua` (see [Hyprland](#hyprland)).
-
-| Section | What is there |
-| --- | --- |
-| Wallpaper & colours | wallpaper gallery, the wallust palette, `wallust.toml` options |
-| Interface, Launcher, Lock & files | profile and avatar, panels, OSD, links, terminal, screenshots |
-| Windows | gaps, borders, rounding, blur, shadows, opacity, animations |
-| Wi‑Fi, Bluetooth, Sound | networks, devices, outputs and inputs, app volumes |
-| Display | brightness, night light, resolution, refresh rate and scale (with a 15 s undo) |
-| Power & battery | battery health, power profiles, Caffeine |
-| Keyboard, Mouse & touchpad | layouts and how to switch them, repeat, pointer speed, tap and scrolling |
-| Notifications, Date, time & language | toasts, time zone, 24-hour clock, UI language |
-| Task manager | processes (sort, search, end or kill), CPU, memory, network and disk graphs |
-
-`Ctrl + F` searches all settings, `Ctrl + Tab` / `Ctrl + Shift + Tab` switch sections, `Ctrl + W` closes.
-`Ctrl + Shift + Esc` opens the task manager directly.
-
-## Controls
-
-| Where | Action |
-| --- | --- |
-| Clock | hover — dashboard (hides itself when the cursor leaves) |
-| Pin button in the dashboard header | pin the dashboard |
-| Pencil in the header (Overview) | hide card rows and reorder them |
-| CPU / RAM / temperature | tooltip on hover, click — System tab |
-| Media pill (while playing) | LMB — pause, MMB — next, RMB — Media tab, wheel — player volume |
-| Right edge / bell | notification centre (LMB on the bell — pin, RMB — Do Not Disturb) |
-| Icons next to the bell | active Caffeine, Night light, microphone |
-| Left edge | power menu (logout/reboot/shutdown — press twice) |
-| Workspaces | click — switch, wheel — next/previous, 󰘸 icon — scratchpad |
-| Wi‑Fi / Bluetooth tiles | click — on/off, arrow or RMB — network / device list |
-| Weather | click — toggle the hourly forecast |
-
-Tasks: `!`, `!!`, `!!!` set priority; `@today`, `@tomorrow`, `@fri`, `@25.12` set a due date
-(keywords follow the UI language, e.g. `@сегодня` in Russian). Reorder by dragging the handle on the right.
-
-## Configuration
-
-Everything meant to be tweaked lives in [`config/Config.qml`](config/Config.qml); most of it
-can be changed in the [settings window](#settings-window).
-Don't edit it directly for personal values — put them into `config/user.json`
-(git-ignored, applied live, `~/` is expanded):
+### Uninstalling
 
 ```sh
-cp ~/.config/quickshell/config/user.example.json ~/.config/quickshell/config/user.json
+kasumi uninstall
 ```
 
-```json
-{
-    "avatarPath": "~/Pictures/avatar.png",
-    "musicDefaultArts": ["~/Pictures/covers/1.png", "~/Pictures/covers/2.png"]
-}
-```
-
-No images ship with the config: the avatar and default covers are empty until you
-point them at your own files (a placeholder icon is shown meanwhile).
-Any property from `Config.qml` can be overridden this way. Start with:
-
-| Setting | What it is |
-| --- | --- |
-| `avatarPath` | avatar in the dashboard and on the lock screen |
-| `musicDefaultArts` | fallback covers when the player sends no artwork |
-| `weatherLocation` | city for the weather (empty = detected from IP) |
-| `bindsFile` | Hyprland binds file for the cheatsheet (`hl.bind(...)` format) |
-| `screenshotDir` | where screenshots are saved |
-| `useBuiltinLock`, `lockPamConfig` | built-in lock screen and its PAM service |
-| `language` | UI language (empty = system locale) |
-| `launcherLinks`, `searchUrl` | links tab of the launcher and the web search |
-| `terminal` | terminal for `>` commands run with `Shift + Enter` |
-
-Colours and sizes are in [`theme/Theme.qml`](theme/Theme.qml).
+It shows what it will take back and asks first. The screen offers two ways: take kasumi off
+and keep the rest (the packages, the dotfiles), or put the whole system back the way it was
+before kasumi: your old configs, services, the previous display manager and, if you say so,
+the packages kasumi installed. Nothing of yours is deleted. `kasumi restore --all` does the
+second without the screen.
 
 ## Login screen
 
@@ -318,263 +214,21 @@ of its own. No X11 involved.
 
 > [!WARNING]
 > This is new and replaces the program that lets you into the system. Keep your current display
-> manager installed, and read [If something goes wrong](#if-something-goes-wrong) first.
+> manager installed, and read [If something goes wrong](https://github.com/Sam1624/kasumi/wiki/Login-screen#if-something-goes-wrong) first.
 
-### Try it
+The installer sets it up if you tick it. How to try it in a window first, install it by hand,
+add backgrounds and pick a theme: **[Login screen](https://github.com/Sam1624/kasumi/wiki/Login-screen)** in the wiki.
 
-Runs in a window and changes nothing. The password is `demo`, `Esc` closes it:
+## Documentation
 
-```sh
-cd ~/.config/quickshell
-scripts/greeter.sh preview                      # gradient background
-scripts/greeter.sh preview ~/Videos/night.mp4   # with your own file
-```
+The rest is in the **[wiki](https://github.com/Sam1624/kasumi/wiki)**:
 
-### Install
-
-Run the script as your normal user, it asks for `sudo` when needed. The
-[installer](#installation) does steps 1–3 for you if you ticked the login screen there.
-
-1. Packages (Arch). `qt6-multimedia-ffmpeg` is needed only for video:
-
-   ```sh
-   sudo pacman -S greetd greetd-agreety qt6-multimedia-ffmpeg
-   ```
-
-2. Copy the login screen into the system. The display manager stays as it is:
-
-   ```sh
-   scripts/greeter.sh install
-   scripts/greeter.sh background ~/Videos/night.mp4
-   ```
-
-3. Optional: unlock KWallet or GNOME Keyring with the login password. This edits `/etc/pam.d/greetd`:
-
-   ```sh
-   scripts/greeter.sh keyring
-   ```
-
-4. Test it with the real greetd on tty8, next to the current display manager. From a running
-   desktop it only checks the password and starts nothing. For a complete login, log out first
-   and run this from a TTY (`Ctrl + Alt + F3`):
-
-   ```sh
-   scripts/greeter.sh test
-   sudo systemctl stop kasumi-greeter-test      # when done
-   ```
-
-   If you logged in through the test, stopping it ends that session: save your work first, or just reboot.
-
-5. Works? Switch to it and reboot:
-
-   ```sh
-   scripts/greeter.sh enable
-   ```
-
-### If something goes wrong
-
-- If the graphical part fails to start twice, a plain text login appears instead.
-- If the screen stays black, press `Ctrl + Alt + F3`, log in and go back to the previous display manager:
-
-  ```sh
-  ~/.config/quickshell/scripts/greeter.sh disable
-  sudo reboot
-  ```
-
-- Logs: `journalctl -b -t kasumi-greeter` (login screen), `journalctl -b -u greetd` (greetd),
-  `journalctl -b -t kasumi-session` (start of the session).
-
-### Background, theme and language
-
-The buttons at the top of the login screen change all three, and the choice is remembered.
-
-**Backgrounds.** Everything in `/var/lib/kasumi-greeter/backgrounds` shows up under the *Background*
-button. The folder is yours, so just drop files there, or use the script (no `sudo`):
-
-```sh
-scripts/greeter.sh background ~/Videos/*.mp4      # add several, use the first one
-scripts/greeter.sh background night.mp4           # switch to one that is already there
-scripts/greeter.sh background none                # animated scene of the theme
-scripts/greeter.sh background                     # list
-```
-
-Supported: mp4, webm, mkv, mov, m4v, avi, gif, png, jpg, webp. Short 1080p loops work best, the sound is
-never played. Files must be readable by everyone (`chmod 644`), the script takes care of that.
-Thumbnails of videos need `ffmpeg`.
-
-**Themes.** *From wallpaper* follows the colours of the shell, the others are fixed: Catppuccin Mocha,
-Dracula, Everforest, Gruvbox, Kanagawa, Kasumi, Nord, Rosé Pine, Sakura, Tokyo Night.
-
-```sh
-scripts/greeter.sh theme sakura                   # set, no argument lists them
-```
-
-A theme is a small JSON file; how to make your own is in [greeter/themes/README.md](greeter/themes/README.md).
-
-**Language.** The language picked on the login screen becomes the language of the shell after login.
-If you change it later in the dashboard, the login screen follows.
-
-### Settings
-
-| File | What is in it |
+| | |
 | --- | --- |
-| `/var/lib/kasumi-greeter/config.json` | the settings below; yours, no `sudo` needed |
-| `/etc/kasumi-greeter/local.lua` | keyboard layouts and monitors, in Hyprland's Lua syntax; copied from your session on the first install |
-
-| Key | Default | What it is |
-| --- | --- | --- |
-| `theme`, `background`, `language` | `auto`, scene, from the shell | see above |
-| `dim` | `0.35` | how much a video or image is darkened, 0–1 |
-| `blur` | `0` | background blur, 0–1 |
-| `videoSpeed` | `1` | playback speed |
-| `defaultUser` | you | selected on the first run, then the last one is remembered |
-| `defaultSession` | `"hyprland-uwsm"` | file name from `/usr/share/wayland-sessions` without `.desktop` |
-
-Wallpaper colours, avatar and language are copied from the shell by themselves while it is running.
-
-| Command | What it does |
-| --- | --- |
-| `greeter.sh install` | also updates it: run after every `git pull` |
-| `greeter.sh sync` | copy colours, avatar and language now |
-| `greeter.sh status` | what is installed and which display manager is on |
-| `greeter.sh disable` | back to the previous display manager |
-| `greeter.sh uninstall` | remove everything, backgrounds included |
-
-Keys: `Enter` — log in, `Esc` — clear, `Tab` — next session, `↑`/`↓` — user. Only Wayland sessions are listed.
-
-## Hyprland
-
-Panels are animated by Quickshell itself, so turn off layer animations for them,
-otherwise Hyprland adds its own fade on top:
-
-```lua
-hl.layer_rule({
-	name = "quickshell-no-anim",
-	match = { namespace = "^qs-.*" },
-	no_anim = true,
-})
-```
-
-The settings window floats at its own size with this rule and these keys:
-
-```lua
-hl.window_rule({
-	name = "kasumi-settings",
-	match = { class = "org.quickshell", title = "^kasumi$" },
-	float = true,
-	center = true,
-	size = { 1120, 740 },
-})
-hl.bind("SUPER + SHIFT + I", hl.dsp.exec_cmd("qs ipc call settings toggle"))
-hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("qs ipc call settings open tasks"))
-```
-
-Hyprland options changed there (Windows, Keyboard, Mouse, Display) are applied with
-`hyprctl eval` and written to `~/.config/hypr/kasumi-settings.lua`. Load it at the very end
-of `hyprland.lua` so they outlive a reload (the installer adds this line):
-
-```lua
-pcall(dofile, os.getenv("HOME") .. "/.config/hypr/kasumi-settings.lua")
-```
-
-The reset button next to such an option removes it from that file and reloads Hyprland.
-These options need the Lua config (`hyprland.lua`).
-
-## IPC
-
-```sh
-qs ipc call dashboard toggle          # pin/unpin the dashboard
-qs ipc call dashboard open 1          # tab: 0 overview, 1 media, 2 system, 3 tasks, 4 settings
-qs ipc call notifications toggle      # notification centre
-qs ipc call notifications toggleDnd
-qs ipc call notifications clear
-qs ipc call lock lock                 # lock the screen (or scripts/lock.sh)
-qs ipc call lock preview              # preview the lock screen without locking
-qs ipc call binds toggle              # keybind cheatsheet
-qs ipc call launcher toggle           # launcher; links | windows — open on that tab
-qs ipc call launcher search "fire"    # open with a search
-qs ipc call power toggle              # power menu, keyboard-driven
-qs ipc call settings open display     # settings window on a section (pages — list them)
-qs ipc call settings search "blur"    # settings window with a search
-qs ipc call settings toggle | close
-qs ipc call media toggle | next | previous
-qs ipc call picker pick               # colour picker with history
-qs ipc call osd trigger volume        # volume | brightness | caps | num | layout
-qs ipc call todo add "Buy bread"
-qs ipc call todo list
-qs ipc call i18n set en               # UI language: en | ru (list — available)
-qs ipc call shell reload | restart | bounds   # development
-```
-
-In the dashboard: `1`–`5` or `Ctrl + Tab` switch tabs, `Esc` unpins the panel.
-
-`qs ipc call rightSide toggle` is kept for compatibility with old binds.
-
-## Languages
-
-The UI is translated into English and Russian. The language is chosen in the settings
-window (Date, time & language) or in the dashboard's Settings tab; the default comes from
-`Config.language`, or the system locale if that is empty. Strings live in `i18n/<code>.json`
-and edits apply live. How to add a language or a new string — see
-[i18n/README.md](i18n/README.md); `scripts/i18n-check.py` reports missing and untranslated keys.
-
-## Development
-
-- `scripts/lint.sh [files]` — qmllint with the `qs.*` modules.
-- `scripts/install-hooks.sh` — git hooks: pre-commit lints changed files and checks
-  that every translation key exists in `i18n/en.json`, pre-push keeps everything
-  except releases out of this repository.
-- `scripts/release.sh X.Y.Z [--dry-run]` — publish `dev` as one release commit on
-  `main` with a tag and a GitHub release.
-- `scripts/i18n-check.py [--fix]` — check translations against the code.
-- `scripts/format.sh [files]` — qmlformat.
-- Hot reload does not pick up new services or new inline `component X:` in
-  already loaded files — restart after such changes:
-  `qs ipc call shell restart`.
-
-### Structure
-
-```
-shell.qml        entry point: which windows are created
-greeter.qml      entry point of the login screen
-greeter/         its system part: launcher, Hyprland and greetd configs
-config/          Config — user settings (city, avatar, commands…)
-i18n/            UI translations: en.json (reference), ru.json
-theme/           Theme — design tokens; WallustColors — palette
-state/           PopupState — which panels are open (hover + pinning);
-                 LauncherState, LockState, BarTooltip, DevState
-services/        data singletons, no UI:
-                 Audio, Backlight, BatteryInfo, BluetoothInfo, Wifi,
-                 SystemStats, Weather, Time, HostInfo, KeyboardLayout, LockKeys,
-                 Notifications, Session, NightLight, Caffeine, AgentActivity,
-                 Media, Lyrics, Cava, Processes, Todo, Pomodoro,
-                 ColorPicker, Keybinds, Wallpaper, MouseBattery, Persist, I18n,
-                 LoginScreen, Launcher, HyprSettings, Wallust
-components/      reusable pieces: BarPill, Ear, StyledText, Card,
-                 IconButton, QuickTile, QuickSlider, Sparkline, CoverArt,
-                 BlurredArt, WaveSeek, PlayButton, EqBars, Watch, DebugFrame…
-modules/
-  bar/           top bar, its widgets (widgets/) and tooltip window
-  frame/         frame edges and rounded screen corners
-  dashboard/     dashboard under the clock: header, Overview, Media,
-                 System, Tasks and Settings tabs, cards (cards/)
-  notifications/ notification centre, toasts, notification card
-  session/       power menu on the left edge
-  launcher/      app launcher at the bottom edge
-  osd/           volume, brightness, Caps/Num Lock and layout OSD
-  lock/          lock screen (ext-session-lock + PAM)
-  greeter/       login screen for greetd
-  settings/      settings window, its controls and pages (pages/)
-  cheatsheet/    Hyprland keybind cheatsheet
-  dev/           IPC for development
-install.sh       installer, see Installation
-scripts/         lock.sh, greeter.sh, lint.sh, format.sh, i18n-check.py, release.sh, git hooks
-```
-
-Imports go through the `qs` module (the config root): `import qs.services`,
-`import qs.components` and so on. Widgets never poll the system themselves — they
-only display service properties. Services that poll something run only while
-something is showing them (`Watch { target: Cava; when: … }`).
+| [Launcher](https://github.com/Sam1624/kasumi/wiki/Launcher) · [Settings window](https://github.com/Sam1624/kasumi/wiki/Settings-window) · [Controls](https://github.com/Sam1624/kasumi/wiki/Controls) | using kasumi day to day |
+| [Configuration](https://github.com/Sam1624/kasumi/wiki/Configuration) · [Hyprland](https://github.com/Sam1624/kasumi/wiki/Hyprland) · [IPC](https://github.com/Sam1624/kasumi/wiki/IPC) | your own settings, rules and binds |
+| [Login screen](https://github.com/Sam1624/kasumi/wiki/Login-screen) · [Languages](https://github.com/Sam1624/kasumi/wiki/Languages) · [Installing by hand](https://github.com/Sam1624/kasumi/wiki/Installing-by-hand) | setting things up yourself |
+| [Questions](https://github.com/Sam1624/kasumi/wiki/FAQ) · [Development](https://github.com/Sam1624/kasumi/wiki/Development) | answers, and how the code is laid out |
 
 ## Credits
 

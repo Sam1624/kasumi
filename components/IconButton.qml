@@ -12,7 +12,10 @@ Rectangle {
     property color activeColor: Theme.accent
     property color idleColor: Theme.surface
     property color hoverColor: Theme.overlay
+    readonly property bool pointerOver: area.containsMouse
     signal clicked
+    // Clicked while disabled: the caller can say why it does nothing
+    signal refused
 
     implicitWidth: size
     implicitHeight: size
@@ -50,7 +53,6 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: btn.enabledBtn ? Qt.PointingHandCursor : Qt.ArrowCursor
-        onClicked: if (btn.enabledBtn)
-            btn.clicked()
+        onClicked: btn.enabledBtn ? btn.clicked() : btn.refused()
     }
 }

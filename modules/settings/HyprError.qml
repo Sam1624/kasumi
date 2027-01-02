@@ -13,15 +13,16 @@ Rectangle {
     radius: Theme.innerRadius
     color: Qt.alpha(Theme.error, 0.12)
 
-    StyledText {
+    IconLabel {
         id: msg
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         anchors.margins: 12
-        text: G.alert + "  " + HyprSettings.lastError
+        icon: G.alert
+        text: HyprSettings.lastError
         color: Theme.error
-        font.pixelSize: Theme.fontSizeSmall - 2
+        pixelSize: Theme.fontSizeSmall - 2
         wrapMode: Text.Wrap
     }
 }

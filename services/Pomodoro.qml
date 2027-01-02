@@ -49,6 +49,23 @@ Singleton {
         Persist.set("pomodoroStats", s);
     }
 
+    // The task being worked on, shown by the timer (empty: none)
+    property var focusId: null
+    property string focusText: ""
+
+    function focusOn(id, text) {
+        focusId = id;
+        focusText = text;
+        if (mode !== "work")
+            setMode("work");
+        running = true;
+    }
+
+    function clearFocus() {
+        focusId = null;
+        focusText = "";
+    }
+
     property string mode: "work"          // work | short | long
     property bool running: false
     property int completed: 0

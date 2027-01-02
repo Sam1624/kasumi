@@ -2,7 +2,8 @@ import QtQuick
 import qs.theme
 import qs.state
 
-// Card (dashboard, settings): tonal fill without a border, radius concentric with the panel.
+// Card (dashboard, settings): a liquid glass plate (thin fill, hairline rim,
+// light catching its top edge), radius concentric with the panel.
 // Replays a short rise-and-fade whenever the dashboard opens or changes tab,
 // delayed by its height on screen so a page fills in from the top down.
 Rectangle {
@@ -15,7 +16,9 @@ Rectangle {
     // Bumped by the host when it opens or changes page: the card replays its entrance
     property int pulse: PopupState.dashboardPulse
 
-    color: tonal ? Theme.tonal : Theme.card
+    color: tonal ? Theme.tonal : Theme.glassFill
+    border.width: 1
+    border.color: tonal ? Qt.alpha(Theme.accent, 0.22) : Theme.glassRim
     radius: Theme.cardRadius
     opacity: enter
     transform: Translate {
@@ -57,14 +60,40 @@ Rectangle {
     Rectangle {
         visible: card.highlight
         anchors.fill: parent
-        radius: card.radius
+        anchors.margins: 1
+        radius: card.radius - 1
         gradient: Gradient {
             GradientStop {
                 position: 0
-                color: Qt.alpha(Theme.text, 0.045)
+                color: Qt.alpha(Theme.text, 0.06)
+            }
+            GradientStop {
+                position: 0.45
+                color: "transparent"
+            }
+        }
+    }
+
+    // Light catching the top edge: brightest in the middle, gone at the
+    // corners
+    Rectangle {
+        visible: card.highlight
+        x: card.radius * 0.6
+        y: 0
+        width: parent.width - card.radius * 1.2
+        height: 1
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop {
+                position: 0
+                color: "transparent"
             }
             GradientStop {
                 position: 0.5
+                color: card.tonal ? Qt.alpha(Theme.accent, 0.5) : Theme.glassSheen
+            }
+            GradientStop {
+                position: 1
                 color: "transparent"
             }
         }

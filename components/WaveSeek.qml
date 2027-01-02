@@ -8,6 +8,8 @@ Item {
     property bool playing: false
     property bool canSeek: false
     property bool animate: true
+    // Frames per second of the wave; 0 = every frame of the screen
+    property int fps: 0
     property real amplitude: 3
     property real waveLength: 22
     property real lineWidth: 4
@@ -44,7 +46,14 @@ Item {
         to: Math.PI * 2
         duration: 1600
         loops: Animation.Infinite
-        running: seek.animate && seek.playing
+        running: seek.fps <= 0 && seek.animate && seek.playing
+    }
+    // A fixed, lower rate where the wave runs all the time (desktop)
+    Timer {
+        interval: Math.round(1000 / Math.max(1, seek.fps))
+        repeat: true
+        running: seek.fps > 0 && seek.animate && seek.playing
+        onTriggered: seek.phase = (seek.phase + Math.PI * 2 * interval / 1600) % (Math.PI * 2)
     }
 
     Canvas {

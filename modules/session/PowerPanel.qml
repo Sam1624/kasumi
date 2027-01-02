@@ -10,6 +10,11 @@ import qs.components
 
 PanelWindow {
     id: popup
+
+    // Opens on the monitor in use (see PopupState.panelScreen)
+    ScreenLatch {
+        window: popup
+    }
     property real reveal: PopupState.powerOpen ? 1 : 0
     visible: PopupState.powerOpen || reveal > 0
 
@@ -172,6 +177,7 @@ PanelWindow {
                 anchors.bottomMargin: -1
                 radius: popup.earR
                 holeCorner: "topRight"
+                frost: cardGlass.visible ? cardGlass.frost : null
             }
 
             Ear {
@@ -180,15 +186,28 @@ PanelWindow {
                 anchors.topMargin: -1
                 radius: popup.earR
                 holeCorner: "bottomRight"
+                frost: cardGlass.visible ? cardGlass.frost : null
             }
 
             Rectangle {
                 anchors.fill: parent
-                color: Theme.base
+                color: cardGlass.visible ? "transparent" : Theme.panel
                 topLeftRadius: 0
                 bottomLeftRadius: 0
                 topRightRadius: popup.cornerR
                 bottomRightRadius: popup.cornerR
+
+                PanelGlass {
+                    id: cardGlass
+                    edges: ["left"]
+                    topLeftRadius: 0
+                    bottomLeftRadius: 0
+                    topRightRadius: popup.cornerR
+                    bottomRightRadius: popup.cornerR
+                    screenSize: popup.screen ? Qt.size(popup.screen.width, popup.screen.height) : Qt.size(0, 0)
+                    // The window starts at the left edge of the frame, under the bar
+                    area: Qt.rect(Theme.shellWidth - popup.overlap + container.x, Theme.barHeight + container.y, container.width, container.height)
+                }
 
                 ColumnLayout {
                     anchors.fill: parent

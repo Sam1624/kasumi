@@ -3,29 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>kasumi · a Quickshell desktop for Hyprland</title>
-<meta name="description" content="kasumi is a Quickshell config for Hyprland: bar, dashboard, launcher, settings window, notifications, lock and login screens, coloured by your wallpaper.">
-<meta name="theme-color" content="#0b0b0c">
+<title>kasumi · a desktop shell for Hyprland</title>
+<meta name="description" content="kasumi is a desktop shell for Hyprland, built with Quickshell: bar, dashboard, desktop widgets, launcher, settings window, notifications, lock and login screens, all coloured by your wallpaper.">
+<meta name="theme-color" content="#0a0b10">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="kasumi · a Quickshell desktop for Hyprland">
-<meta property="og:description" content="Bar, dashboard, launcher, settings, notifications, lock and login screens. Colours come from your wallpaper.">
+<meta property="og:title" content="kasumi · a desktop shell for Hyprland">
+<meta property="og:description" content="Bar, dashboard, widgets, launcher, settings, lock and login screens. Colours come from your wallpaper.">
 <meta property="og:url" content="https://sam1624.github.io/kasumi/">
-<meta property="og:image" content="https://sam1624.github.io/kasumi/site/img/og.png">
-<meta property="og:video" content="https://sam1624.github.io/kasumi/site/video/tour-full.mp4">
+<meta property="og:image" content="https://sam1624.github.io/kasumi/site/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:video" content="https://sam1624.github.io/kasumi/site/video/tour.mp4">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sam1624.github.io/kasumi/">
 <link rel="icon" href="site/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="site/fonts/jetbrains-mono-regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="site/fonts/jetbrains-mono-extrabold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="site/fonts/jetbrains-mono-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" as="image" href="site/img/desktop.webp" imagesrcset="site/img/desktop-800.webp 800w, site/img/desktop.webp 1600w" imagesizes="(min-width: 1200px) 1100px, 100vw">
 <link rel="stylesheet" href="site/style.css">
 <script>
-    // Pick the language before the first paint: saved choice, else the browser's
+    // Language before the first paint: the saved choice, else the browser's
     (function () {
         var saved = null;
         try { saved = localStorage.getItem("kasumi-lang"); } catch (e) {}
         var lang = saved || ((navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en");
-        document.documentElement.dataset.lang = lang;
-        document.documentElement.lang = lang;
-        document.documentElement.classList.add("js");
+        var d = document.documentElement;
+        d.dataset.lang = lang;
+        d.lang = lang;
+        d.classList.add("js");
     })();
 </script>
 </head>
@@ -33,27 +38,27 @@
 
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ru">К содержимому</span></a>
 
+<div class="mist" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
 <header class="nav" id="top">
     <div class="wrap nav-row">
         <a class="brand" href="#top" aria-label="kasumi">
-            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 11c4-3 8-3 12 0s8 3 14 0M3 17c4-3 8-3 12 0s8 3 14 0M7 23c3-2 6-2 9 0s6 2 9 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-            kasumi
+            <img src="logo/kasumi-logo-dark.svg" width="138" height="36" alt="kasumi">
         </a>
         <nav class="nav-links" id="nav-links" aria-label="Sections">
             <a href="#tour"><span lang="en">Tour</span><span lang="ru">Обзор</span></a>
-            <a href="#dashboard"><span lang="en">Dashboard</span><span lang="ru">Дашборд</span></a>
-            <a href="#launcher"><span lang="en">Launcher</span><span lang="ru">Лаунчер</span></a>
-            <a href="#settings"><span lang="en">Settings</span><span lang="ru">Настройки</span></a>
-            <a href="#colours"><span lang="en">Colours</span><span lang="ru">Цвета</span></a>
+            <a href="#features"><span lang="en">Features</span><span lang="ru">Возможности</span></a>
+            <a href="#widgets"><span lang="en">Widgets</span><span lang="ru">Виджеты</span></a>
             <a href="#login"><span lang="en">Login screen</span><span lang="ru">Экран входа</span></a>
-            <a href="#install" class="nav-install"><span lang="en">Install</span><span lang="ru">Установка</span></a>
+            <a href="#faq"><span lang="en">Questions</span><span lang="ru">Вопросы</span></a>
+            <a href="#install" class="nav-cta"><span lang="en">Install</span><span lang="ru">Установить</span></a>
         </nav>
         <div class="nav-tools">
             <div class="lang" role="group" aria-label="Language">
                 <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
                 <button type="button" data-set-lang="ru" aria-pressed="false">RU</button>
             </div>
-            <a class="icon-btn gh" href="https://github.com/Sam1624/kasumi" aria-label="GitHub">
+            <a class="icon-btn" href="https://github.com/Sam1624/kasumi" aria-label="GitHub">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
             </a>
             <button class="icon-btn menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Menu">
@@ -65,23 +70,22 @@
 
 <main id="main">
 
-<!-- ── Hero ── -->
+<!-- Hero -->
 <section class="hero">
-    <div class="hero-mist" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="wrap hero-head">
-        <span class="eyebrow">Quickshell · Hyprland</span>
-        <h1><span class="kanji" aria-hidden="true">霞</span>kasumi<span class="dot">.</span></h1>
-        <p class="meaning">
-            <span lang="en"><em>kasumi</em> means “mist” in Japanese</span>
-            <span lang="ru"><em>kasumi</em> по-японски «дымка»</span>
-        </p>
+        <a class="pill-new" href="#install">
+            <b><span lang="en">New</span><span lang="ru">Новое</span></b>
+            <span lang="en">An installer, desktop widgets and Ubuntu support (experimental)</span>
+            <span lang="ru">Установщик, виджеты рабочего стола и поддержка Ubuntu (экспериментально)</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <h1>
+            <span lang="en">Your wallpaper,<br><em>everywhere</em>.</span>
+            <span lang="ru">Ваши обои —<br><em>везде</em>.</span>
+        </h1>
         <p class="lead">
-            <span lang="en">A desktop shell for Hyprland that takes its colours from your wallpaper.</span>
-            <span lang="ru">Оболочка рабочего стола для Hyprland, которая берёт цвета из ваших обоев.</span>
-        </p>
-        <p class="lead-sub">
-            <span lang="en">Bar, dashboard, launcher, settings, notifications, lock and login screens: one config in QML, every panel one hover or one key away.</span>
-            <span lang="ru">Бар, дашборд, лаунчер, настройки, уведомления, экраны блокировки и входа: один конфиг на QML, каждая панель в одном наведении или одном нажатии.</span>
+            <span lang="en">kasumi is a desktop shell for Hyprland, built with Quickshell. The bar, the dashboard, widgets, the launcher, settings, lock and login screens: one piece, tinted by the picture behind it.</span>
+            <span lang="ru">kasumi — оболочка рабочего стола для Hyprland на Quickshell. Бар, дашборд, виджеты, лаунчер, настройки, экраны блокировки и входа — одно целое, окрашенное в цвета картинки за ним.</span>
         </p>
         <div class="cta">
             <a class="btn primary" href="#install">
@@ -96,378 +100,563 @@
     </div>
 
     <div class="wrap hero-screen">
-        <div class="screen">
-            <video class="hero-video" data-hero muted loop playsinline preload="metadata" poster="site/video/tour-short.jpg" aria-label="kasumi in motion">
-                <source src="site/video/tour-short.mp4" type="video/mp4">
-            </video>
-            <button class="screen-toggle icon-btn" type="button" data-hero-toggle aria-label="Pause">
-                <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
-                <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
-            </button>
+        <div class="screen" data-themes>
+            <img class="theme-img on" data-theme-img="teal" src="site/img/desktop.webp" srcset="site/img/desktop-800.webp 800w, site/img/desktop.webp 1600w" sizes="(min-width: 1200px) 1100px, 100vw" width="1600" height="900" alt="kasumi with a teal palette" fetchpriority="high">
+            <img class="theme-img" data-theme-img="violet" src="site/img/desktop-purple.webp" srcset="site/img/desktop-purple-800.webp 800w, site/img/desktop-purple.webp 1600w" sizes="(min-width: 1200px) 1100px, 100vw" width="1600" height="900" alt="kasumi with a violet palette" loading="lazy" decoding="async">
+            <img class="theme-img" data-theme-img="magenta" src="site/img/desktop-pink.webp" srcset="site/img/desktop-pink-800.webp 800w, site/img/desktop-pink.webp 1600w" sizes="(min-width: 1200px) 1100px, 100vw" width="1600" height="900" alt="kasumi with a magenta palette" loading="lazy" decoding="async">
         </div>
-        <div class="chapters" role="group" aria-label="Chapters">
-            <button type="button" data-at="2.0" data-end="11.6"><i><b></b></i><span lang="en">Dashboard</span><span lang="ru">Дашборд</span></button>
-            <button type="button" data-at="11.6" data-end="27.3"><i><b></b></i><span lang="en">Launcher</span><span lang="ru">Лаунчер</span></button>
-            <button type="button" data-at="27.3" data-end="34.8"><i><b></b></i><span lang="en">Settings</span><span lang="ru">Настройки</span></button>
-            <button type="button" data-at="34.8" data-end="42.7"><i><b></b></i><span lang="en">Colours</span><span lang="ru">Цвета</span></button>
-            <button type="button" data-at="42.7" data-end="51"><i><b></b></i><span lang="en">Power</span><span lang="ru">Питание</span></button>
+        <div class="theme-bar">
+            <p class="muted">
+                <span lang="en">One shell, three wallpapers. Nothing was restarted.</span>
+                <span lang="ru">Одна оболочка и три картинки на фоне. Ничего не перезапускалось.</span>
+            </p>
+            <div class="swatch-row" role="group" aria-label="Palette">
+                <button type="button" data-theme="teal" aria-pressed="true"><i style="--c:#6fb3b0"></i><span lang="en">Teal</span><span lang="ru">Бирюза</span></button>
+                <button type="button" data-theme="violet" aria-pressed="false"><i style="--c:#b470f3"></i><span lang="en">Violet</span><span lang="ru">Фиалка</span></button>
+                <button type="button" data-theme="magenta" aria-pressed="false"><i style="--c:#d946ef"></i><span lang="en">Magenta</span><span lang="ru">Маджента</span></button>
+            </div>
         </div>
     </div>
 
     <div class="wrap facts">
-        <div><b>5</b><span lang="en">dashboard tabs, keys 1–5</span><span lang="ru">вкладок дашборда, клавиши 1–5</span></div>
-        <div><b>16</b><span lang="en">pages in the settings window</span><span lang="ru">страниц в окне настроек</span></div>
-        <div><b>11</b><span lang="en">login screen themes</span><span lang="ru">тем экрана входа</span></div>
+        <div><b>5</b><span lang="en">dashboard tabs</span><span lang="ru">вкладок дашборда</span></div>
+        <div><b>21</b><span lang="en">desktop widgets</span><span lang="ru">виджет рабочего стола</span></div>
+        <div><b>19</b><span lang="en">settings pages</span><span lang="ru">страниц настроек</span></div>
+        <div><b>11</b><span lang="en">login themes</span><span lang="ru">тем экрана входа</span></div>
         <div><b>0</b><span lang="en">restarts to recolour</span><span lang="ru">перезапусков при смене цветов</span></div>
-    </div>
-
-    <div class="wrap bar-strip">
-        <div class="bar-scroll" tabindex="0" aria-label="The bar">
-            <img src="screenshots/bar.png" width="1920" height="32" alt="The bar">
-        </div>
-        <p class="caption">
-            <span lang="en">The bar: workspaces, media, system stats, clock, tray and status. Hover the clock for the dashboard.</span>
-            <span lang="ru">Бар: рабочие столы, музыка, нагрузка, часы, трей и статусы. Наведите на часы — откроется дашборд.</span>
-        </p>
     </div>
 </section>
 
-<!-- ── Dashboard ── -->
-<section id="dashboard">
+<!-- Tour -->
+<section id="tour" class="band">
     <div class="wrap">
-        <div class="section-head reveal">
-            <span class="kicker"><i>01</i><span lang="en">Dashboard</span><span lang="ru">Дашборд</span></span>
-            <h2><span lang="en">Everything under the clock</span><span lang="ru">Всё под часами</span></h2>
+        <div class="head center reveal">
+            <span class="kicker"><span lang="en">The tour</span><span lang="ru">Обзор</span></span>
+            <h2><span lang="en">Two minutes, one take</span><span lang="ru">Две минуты, один дубль</span></h2>
             <p>
-                <span lang="en">Point at the clock and the dashboard slides down; move away and it hides. Pin it when you want it to stay. Five tabs, switched with <kbd>1</kbd>–<kbd>5</kbd>.</span>
-                <span lang="ru">Наведите на часы, и дашборд выедет сверху; уберите курсор, и он спрячется. Закрепите, если нужно, чтобы он остался. Пять вкладок, переключаются клавишами <kbd>1</kbd>–<kbd>5</kbd>.</span>
+                <span lang="en">Recorded on a real laptop, no sound. The data on the screen is made up: kasumi has a demo mode for screenshots and videos.</span>
+                <span lang="ru">Снято на настоящем ноутбуке, без звука. Данные на экране выдуманы: для скриншотов и видео у kasumi есть демо-режим.</span>
             </p>
         </div>
-        <div class="showcase reveal" data-tabs="dash">
-            <div class="show-side">
-                <div class="chips-row" role="tablist" aria-label="Dashboard tabs">
+        <div class="tour reveal">
+            <div class="screen tour-screen">
+                <video data-tour playsinline preload="none" poster="site/video/tour.jpg" width="1280" height="720" aria-label="kasumi tour">
+                    <source src="site/video/tour.mp4" type="video/mp4">
+                </video>
+                <button class="tour-play" type="button" data-tour-play aria-label="Play">
+                    <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg></i>
+                    <span lang="en">Play · 2:08</span><span lang="ru">Смотреть · 2:08</span>
+                </button>
+            </div>
+            <div class="chapters" role="group" aria-label="Chapters">
+                <button type="button" data-at="3.1"><time>0:03</time><span lang="en">Dashboard</span><span lang="ru">Дашборд</span></button>
+                <button type="button" data-at="16.8"><time>0:17</time><span lang="en">Notifications</span><span lang="ru">Уведомления</span></button>
+                <button type="button" data-at="25.3"><time>0:25</time><span lang="en">Launcher</span><span lang="ru">Лаунчер</span></button>
+                <button type="button" data-at="28.8"><time>0:29</time><span lang="en">Widgets</span><span lang="ru">Виджеты</span></button>
+                <button type="button" data-at="74.5"><time>1:14</time><span lang="en">Settings</span><span lang="ru">Настройки</span></button>
+                <button type="button" data-at="83.7"><time>1:24</time><span lang="en">Lock screen</span><span lang="ru">Блокировка</span></button>
+                <button type="button" data-at="88.8"><time>1:29</time><span lang="en">Login screen</span><span lang="ru">Экран входа</span></button>
+                <button type="button" data-at="103.2"><time>1:43</time><span lang="en">Colours</span><span lang="ru">Цвета</span></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="kicker"><span lang="en">What's inside</span><span lang="ru">Что внутри</span></span>
+            <h2><span lang="en">Everything a desktop needs, in one config</span><span lang="ru">Всё, что нужно рабочему столу, в одном конфиге</span></h2>
+        </div>
+
+        <!-- Dashboard -->
+        <article class="feature reveal" id="dashboard">
+            <div class="f-text">
+                <span class="tag">01</span>
+                <h3><span lang="en">Everything under the clock</span><span lang="ru">Всё под часами</span></h3>
+                <p>
+                    <span lang="en">Point at the clock and the dashboard slides down; move away and it hides, or pin it. Five tabs, switched with <kbd>1</kbd>–<kbd>5</kbd>.</span>
+                    <span lang="ru">Наведите на часы, и дашборд выедет сверху; уберите курсор, и он спрячется, или закрепите его. Пять вкладок, переключаются клавишами <kbd>1</kbd>–<kbd>5</kbd>.</span>
+                </p>
+                <ul class="ticks">
+                    <li><span lang="en">Music with synced lyrics and a volume mixer</span><span lang="ru">Музыка с синхронизированным текстом и микшер</span></li>
+                    <li><span lang="en">Weather, calendar, tasks with due dates, pomodoro</span><span lang="ru">Погода, календарь, задачи со сроками, помидоро</span></li>
+                    <li><span lang="en">System monitor with processes grouped by app</span><span lang="ru">Системный монитор с процессами по приложениям</span></li>
+                    <li><span lang="en">Quick settings: Wi‑Fi, Bluetooth, sliders, power mode</span><span lang="ru">Быстрые настройки: Wi‑Fi, Bluetooth, ползунки, режим питания</span></li>
+                </ul>
+            </div>
+            <div class="f-media" data-tabs>
+                <div class="chips" role="tablist" aria-label="Dashboard">
                     <button role="tab" data-tab="clip" aria-selected="true"><i class="live" aria-hidden="true"></i><span lang="en">In motion</span><span lang="ru">В движении</span></button>
                     <button role="tab" data-tab="0" aria-selected="false"><kbd>1</kbd><span lang="en">Overview</span><span lang="ru">Обзор</span></button>
                     <button role="tab" data-tab="1" aria-selected="false"><kbd>2</kbd><span lang="en">Media</span><span lang="ru">Медиа</span></button>
                     <button role="tab" data-tab="2" aria-selected="false"><kbd>3</kbd><span lang="en">System</span><span lang="ru">Система</span></button>
                     <button role="tab" data-tab="3" aria-selected="false"><kbd>4</kbd><span lang="en">Tasks</span><span lang="ru">Задачи</span></button>
-                    <button role="tab" data-tab="4" aria-selected="false"><kbd>5</kbd><span lang="en">Quick settings</span><span lang="ru">Быстрые настройки</span></button>
+                    <button role="tab" data-tab="4" aria-selected="false"><kbd>5</kbd><span lang="en">Quick settings</span><span lang="ru">Быстрые</span></button>
                 </div>
-                <div class="tab-text">
-                    <div data-panel="clip" class="on">
-                        <h3><span lang="en">Hover, glance, move on</span><span lang="ru">Навели, взглянули, дальше</span></h3>
-                        <p><span lang="en">A real recording: the tabs one after another, the to-do list and pomodoro, then the quick settings.</span><span lang="ru">Настоящая запись: вкладки одна за другой, задачи и помидоро, затем быстрые настройки.</span></p>
-                    </div>
-                    <div data-panel="0">
-                        <h3><span lang="en">Your day at a glance</span><span lang="ru">Ваш день одним взглядом</span></h3>
-                        <p><span lang="en">The player, a greeting with your avatar, a big clock, weather with a forecast, a calendar, today's tasks and system load. Card rows can be hidden and reordered.</span><span lang="ru">Плеер, приветствие с аватаром, крупные часы, погода с прогнозом, календарь, задачи на сегодня и нагрузка системы. Ряды карточек можно скрывать и переставлять.</span></p>
-                    </div>
-                    <div data-panel="1">
-                        <h3><span lang="en">Music, lyrics and a mixer</span><span lang="ru">Музыка, текст и микшер</span></h3>
-                        <p><span lang="en">Any MPRIS player: cover art, a waveform seek bar, synced lyrics from LRCLIB and a volume slider for every app that plays sound.</span><span lang="ru">Любой MPRIS-плеер: обложка, перемотка по волне, синхронизированный текст из LRCLIB и громкость каждого приложения со звуком.</span></p>
-                    </div>
-                    <div data-panel="2">
-                        <h3><span lang="en">A system monitor</span><span lang="ru">Системный монитор</span></h3>
-                        <p><span lang="en">CPU, memory, GPU and temperature rings, the load of the last two minutes, network, disk, battery, and processes grouped by app.</span><span lang="ru">Кольца CPU, памяти, GPU и температуры, нагрузка за две минуты, сеть, диск, батарея и процессы, сгруппированные по приложениям.</span></p>
-                    </div>
-                    <div data-panel="3">
-                        <h3><span lang="en">To-do and pomodoro</span><span lang="ru">Задачи и помидоро</span></h3>
-                        <p><span lang="en">Type <code>!!</code> for priority and <code>@tomorrow</code> for a due date, drag to reorder. Next to it, a pomodoro timer with a week of statistics.</span><span lang="ru">Наберите <code>!!</code> для приоритета и <code>@завтра</code> для срока, порядок меняется перетаскиванием. Рядом — таймер помидоро со статистикой за неделю.</span></p>
-                    </div>
-                    <div data-panel="4">
-                        <h3><span lang="en">The switches you reach for</span><span lang="ru">Переключатели под рукой</span></h3>
-                        <p><span lang="en">Wi‑Fi, Bluetooth, Do not disturb, night light, microphone, Stay awake; volume, microphone and brightness; power profiles, language and session actions.</span><span lang="ru">Wi‑Fi, Bluetooth, «Не беспокоить», ночной свет, микрофон, «Не засыпать»; громкость, микрофон и яркость; профили питания, язык и действия сеанса.</span></p>
-                    </div>
+                <div class="stage">
+                    <div class="pane on" data-pane="clip"><video data-auto muted loop playsinline preload="none" poster="site/video/dashboard.jpg" width="1280" height="720" aria-label="Dashboard recording"><source src="site/video/dashboard.mp4" type="video/mp4"></video></div>
+                    <figure class="pane" data-pane="0"><img data-zoom="dash" src="site/img/dash-0.webp" width="840" height="890" alt="Overview tab" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="1"><img data-zoom="dash" src="site/img/dash-1.webp" width="840" height="690" alt="Media tab" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="2"><img data-zoom="dash" src="site/img/dash-2.webp" width="840" height="930" alt="System tab" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="3"><img data-zoom="dash" src="site/img/dash-3.webp" width="840" height="770" alt="Tasks tab" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="4"><img data-zoom="dash" src="site/img/dash-4.webp" width="840" height="890" alt="Quick settings tab" loading="lazy" decoding="async"></figure>
                 </div>
             </div>
-            <div class="viewer stage-box">
-                <div class="clip on" data-panel="clip">
-                    <video data-clip muted loop playsinline preload="none" poster="site/video/dashboard.jpg" width="1040" height="870" aria-label="Dashboard recording"><source src="site/video/dashboard.mp4" type="video/mp4"></video>
-                    <span class="speed">1.25×</span>
-                </div>
-                <figure class="shot zoomable" data-panel="0" data-group="dash" data-cap-en="Overview" data-cap-ru="Обзор"><img src="site/img/dashboard-0.webp" width="840" height="848" alt="Overview tab" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="1" data-group="dash" data-cap-en="Media" data-cap-ru="Медиа"><img src="site/img/dashboard-1.webp" width="840" height="651" alt="Media tab" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="2" data-group="dash" data-cap-en="System" data-cap-ru="Система"><img src="site/img/dashboard-2.webp" width="840" height="888" alt="System tab" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="3" data-group="dash" data-cap-en="Tasks" data-cap-ru="Задачи"><img src="site/img/dashboard-3.webp" width="840" height="569" alt="Tasks tab" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="4" data-group="dash" data-cap-en="Quick settings" data-cap-ru="Быстрые настройки"><img src="site/img/dashboard-4.webp" width="840" height="849" alt="Quick settings tab" loading="lazy" decoding="async"></figure>
+        </article>
+
+        <!-- Widgets -->
+        <article class="feature flip reveal" id="widgets">
+            <div class="f-text">
+                <span class="tag">02 <b><span lang="en">new</span><span lang="ru">новое</span></b></span>
+                <h3><span lang="en">Widgets on the wallpaper</span><span lang="ru">Виджеты на обоях</span></h3>
+                <p>
+                    <span lang="en">Cards that live under your windows and show up on an empty workspace. Drag one to move it, drag its corner to resize it, right-click it for its settings. Every monitor keeps its own layout.</span>
+                    <span lang="ru">Карточки, которые живут под окнами и видны на пустом рабочем столе. Перетащите, чтобы подвинуть, потяните за угол, чтобы изменить размер, правый клик — его настройки. У каждого монитора своя раскладка.</span>
+                </p>
+                <ul class="widget-list" aria-label="Widgets">
+                    <li><span lang="en">Large clock</span><span lang="ru">Крупные часы</span></li>
+                    <li><span lang="en">Clock and weather</span><span lang="ru">Часы и погода</span></li>
+                    <li><span lang="en">Analog clock</span><span lang="ru">Стрелочные часы</span></li>
+                    <li><span lang="en">System rings</span><span lang="ru">Кольца системы</span></li>
+                    <li><span lang="en">System bars</span><span lang="ru">Полоски системы</span></li>
+                    <li><span lang="en">Player</span><span lang="ru">Плеер</span></li>
+                    <li><span lang="en">Lyrics</span><span lang="ru">Текст песни</span></li>
+                    <li><span lang="en">Music spectrum</span><span lang="ru">Спектр музыки</span></li>
+                    <li><span lang="en">To-do list</span><span lang="ru">Список дел</span></li>
+                    <li><span lang="en">Weather</span><span lang="ru">Погода</span></li>
+                    <li><span lang="en">Calendar</span><span lang="ru">Календарь</span></li>
+                    <li><span lang="en">Day and year progress</span><span lang="ru">Прогресс дня и года</span></li>
+                    <li><span lang="en">Pomodoro</span><span lang="ru">Помодоро</span></li>
+                    <li><span lang="en">System summary</span><span lang="ru">Сводка о системе</span></li>
+                    <li><span lang="en">Battery</span><span lang="ru">Батарея</span></li>
+                    <li><span lang="en">Countdown</span><span lang="ru">Обратный отсчёт</span></li>
+                    <li><span lang="en">Greeting</span><span lang="ru">Приветствие</span></li>
+                    <li><span lang="en">Network</span><span lang="ru">Сеть</span></li>
+                    <li><span lang="en">Note</span><span lang="ru">Заметка</span></li>
+                    <li><span lang="en">Photo frame</span><span lang="ru">Фоторамка</span></li>
+                    <li><span lang="en">Sun and moon</span><span lang="ru">Солнце и луна</span></li>
+                </ul>
             </div>
-        </div>
+            <div class="f-media" data-tabs>
+                <div class="chips" role="tablist" aria-label="Widgets">
+                    <button role="tab" data-tab="drag" aria-selected="true"><i class="live" aria-hidden="true"></i><span lang="en">Move and resize</span><span lang="ru">Двигать и тянуть</span></button>
+                    <button role="tab" data-tab="opts" aria-selected="false"><i class="live" aria-hidden="true"></i><span lang="en">Their options</span><span lang="ru">Их параметры</span></button>
+                    <button role="tab" data-tab="page" aria-selected="false"><span lang="en">Settings page</span><span lang="ru">Страница настроек</span></button>
+                </div>
+                <div class="stage">
+                    <div class="pane on" data-pane="drag"><video data-auto muted loop playsinline preload="none" poster="site/video/widgets.jpg" width="1280" height="720" aria-label="Moving and resizing widgets"><source src="site/video/widgets.mp4" type="video/mp4"></video></div>
+                    <div class="pane" data-pane="opts"><video data-auto muted loop playsinline preload="none" poster="site/video/widget-settings.jpg" width="1280" height="720" aria-label="Changing widget options"><source src="site/video/widget-settings.mp4" type="video/mp4"></video></div>
+                    <figure class="pane" data-pane="page"><img data-zoom="widgets" src="site/img/settings-widgets.webp" width="1280" height="851" alt="Widgets page of the settings window" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+        </article>
+
+        <!-- Launcher -->
+        <article class="feature reveal" id="launcher">
+            <div class="f-text">
+                <span class="tag">03</span>
+                <h3><span lang="en">Type a few letters, press Enter</span><span lang="ru">Пара букв — и Enter</span></h3>
+                <p>
+                    <span lang="en"><kbd>Super</kbd> + <kbd>D</kbd> slides the launcher up from the bottom edge. Apps you open often come first.</span>
+                    <span lang="ru"><kbd>Super</kbd> + <kbd>D</kbd> выдвигает лаунчер из нижней кромки. Частые приложения идут первыми.</span>
+                </p>
+                <ul class="ticks">
+                    <li><span lang="en">Letters may be skipped: <code>ffx</code> → Firefox</span><span lang="ru">Буквы можно пропускать: <code>ffx</code> → Firefox</span></li>
+                    <li><span lang="en">The wrong keyboard layout still works: <code>ашкуащч</code> → Firefox</span><span lang="ru">Не та раскладка тоже работает: <code>ашкуащч</code> → Firefox</span></li>
+                    <li><span lang="en"><code>2+2*2</code> is answered on the spot, <code>&gt;htop</code> runs a command</span><span lang="ru"><code>2+2*2</code> считается сразу, <code>&gt;htop</code> выполняет команду</span></li>
+                    <li><span lang="en"><kbd>Tab</kbd> for open windows and your own links</span><span lang="ru"><kbd>Tab</kbd> — открытые окна и ваши ссылки</span></li>
+                </ul>
+            </div>
+            <div class="f-media" data-tabs>
+                <div class="chips" role="tablist" aria-label="Launcher">
+                    <button role="tab" data-tab="calc" aria-selected="true"><span lang="en">Calculator</span><span lang="ru">Калькулятор</span></button>
+                    <button role="tab" data-tab="links" aria-selected="false"><span lang="en">Links</span><span lang="ru">Ссылки</span></button>
+                    <button role="tab" data-tab="clip" aria-selected="false"><i class="live" aria-hidden="true"></i><span lang="en">In motion</span><span lang="ru">В движении</span></button>
+                </div>
+                <div class="stage">
+                    <figure class="pane on" data-pane="calc"><img data-zoom="launcher" src="site/img/launcher-calc.webp" width="1060" height="600" alt="Launcher with the calculator" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="links"><img data-zoom="launcher" src="site/img/launcher-links.webp" width="1060" height="600" alt="Links in the launcher" loading="lazy" decoding="async"></figure>
+                    <div class="pane" data-pane="clip"><video data-auto muted loop playsinline preload="none" poster="site/video/launcher.jpg" width="1280" height="720" aria-label="Launcher recording"><source src="site/video/launcher.mp4" type="video/mp4"></video></div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Notifications -->
+        <article class="feature flip reveal" id="notifications">
+            <div class="f-text">
+                <span class="tag">04</span>
+                <h3><span lang="en">Notifications that stay out of the way</span><span lang="ru">Уведомления, которые не мешают</span></h3>
+                <p>
+                    <span lang="en">Toasts slide out of the frame and fold back into it. The notification centre groups them by app, keeps the history and has Do not disturb. Right-click a card to dismiss it.</span>
+                    <span lang="ru">Всплывашки выезжают из рамки и прячутся обратно. Центр уведомлений группирует их по приложениям, хранит историю и умеет «Не беспокоить». Правый клик по карточке убирает её.</span>
+                </p>
+                <ul class="ticks">
+                    <li><span lang="en">Volume, brightness, Caps Lock and layout OSD</span><span lang="ru">OSD громкости, яркости, Caps Lock и раскладки</span></li>
+                    <li><span lang="en">Actions, images and progress in a card</span><span lang="ru">Кнопки, картинки и прогресс в карточке</span></li>
+                </ul>
+            </div>
+            <div class="f-media" data-tabs>
+                <div class="chips" role="tablist" aria-label="Notifications">
+                    <button role="tab" data-tab="clip" aria-selected="true"><i class="live" aria-hidden="true"></i><span lang="en">In motion</span><span lang="ru">В движении</span></button>
+                    <button role="tab" data-tab="centre" aria-selected="false"><span lang="en">Notification centre</span><span lang="ru">Центр уведомлений</span></button>
+                </div>
+                <div class="stage">
+                    <div class="pane on" data-pane="clip"><video data-auto muted loop playsinline preload="none" poster="site/video/notifications.jpg" width="1280" height="720" aria-label="Notifications recording"><source src="site/video/notifications.mp4" type="video/mp4"></video></div>
+                    <figure class="pane" data-pane="centre"><img data-zoom="notif" src="site/img/notifications.webp" width="490" height="1010" alt="Notification centre" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+        </article>
+
+        <!-- Settings -->
+        <article class="feature reveal" id="settings">
+            <div class="f-text">
+                <span class="tag">05</span>
+                <h3><span lang="en">Your whole system in one window</span><span lang="ru">Вся система в одном окне</span></h3>
+                <p>
+                    <span lang="en"><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>. The shell, Hyprland and the system side by side, 19 pages with a search over every option. Changes apply at once and stay.</span>
+                    <span lang="ru"><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>. Оболочка, Hyprland и система рядом: 19 страниц и поиск по каждому параметру. Изменения применяются сразу и сохраняются.</span>
+                </p>
+                <ul class="ticks">
+                    <li><span lang="en"><b>Glass</b>: how frosted and tinted the frame, panels and widgets are</span><span lang="ru"><b>Стекло</b>: насколько матовые и тонированные рамка, панели и виджеты</span></li>
+                    <li><span lang="en">Gaps, borders, blur, layouts, touchpad, monitor modes with a 15‑second undo</span><span lang="ru">Отступы, рамки, размытие, раскладки, тачпад, режимы мониторов с откатом за 15 секунд</span></li>
+                    <li><span lang="en">Wi‑Fi, Bluetooth, sound, brightness, night light, battery health</span><span lang="ru">Wi‑Fi, Bluetooth, звук, яркость, ночной свет, износ батареи</span></li>
+                    <li><span lang="en">A task manager: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd></span><span lang="ru">Диспетчер задач: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd></span></li>
+                </ul>
+            </div>
+            <div class="f-media" data-tabs>
+                <div class="chips scroll" role="tablist" aria-label="Settings pages">
+                    <button role="tab" data-tab="clip" aria-selected="true"><i class="live" aria-hidden="true"></i><span lang="en">In motion</span><span lang="ru">В движении</span></button>
+                    <button role="tab" data-tab="appearance" aria-selected="false"><span lang="en">Wallpaper</span><span lang="ru">Обои</span></button>
+                    <button role="tab" data-tab="glass" aria-selected="false"><span lang="en">Glass</span><span lang="ru">Стекло</span></button>
+                    <button role="tab" data-tab="wifi" aria-selected="false">Wi‑Fi</button>
+                    <button role="tab" data-tab="bluetooth" aria-selected="false">Bluetooth</button>
+                    <button role="tab" data-tab="display" aria-selected="false"><span lang="en">Display</span><span lang="ru">Экран</span></button>
+                    <button role="tab" data-tab="keyboard" aria-selected="false"><span lang="en">Keyboard</span><span lang="ru">Клавиатура</span></button>
+                    <button role="tab" data-tab="power" aria-selected="false"><span lang="en">Power</span><span lang="ru">Питание</span></button>
+                    <button role="tab" data-tab="tasks" aria-selected="false"><span lang="en">Task manager</span><span lang="ru">Диспетчер задач</span></button>
+                </div>
+                <div class="stage">
+                    <div class="pane on" data-pane="clip"><video data-auto muted loop playsinline preload="none" poster="site/video/settings.jpg" width="1280" height="720" aria-label="Settings window recording"><source src="site/video/settings.mp4" type="video/mp4"></video></div>
+                    <figure class="pane" data-pane="appearance"><img data-zoom="settings" src="site/img/settings-appearance.webp" width="1280" height="851" alt="Wallpaper and colours" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="glass"><img data-zoom="settings" src="site/img/settings-glass.webp" width="1280" height="851" alt="Glass" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="wifi"><img data-zoom="settings" src="site/img/settings-wifi.webp" width="1280" height="851" alt="Wi-Fi" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="bluetooth"><img data-zoom="settings" src="site/img/settings-bluetooth.webp" width="1280" height="851" alt="Bluetooth" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="display"><img data-zoom="settings" src="site/img/settings-display.webp" width="1280" height="851" alt="Display" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="keyboard"><img data-zoom="settings" src="site/img/settings-keyboard.webp" width="1280" height="851" alt="Keyboard" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="power"><img data-zoom="settings" src="site/img/settings-power.webp" width="1280" height="851" alt="Power and battery" loading="lazy" decoding="async"></figure>
+                    <figure class="pane" data-pane="tasks"><img data-zoom="settings" src="site/img/settings-tasks.webp" width="1280" height="851" alt="Task manager" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+        </article>
+
+        <!-- Lock -->
+        <article class="feature flip reveal" id="lock">
+            <div class="f-text">
+                <span class="tag">06</span>
+                <h3><span lang="en">A lock screen that belongs</span><span lang="ru">Свой экран блокировки</span></h3>
+                <p>
+                    <span lang="en">Built in, on ext-session-lock and PAM: the clock, the weather, the player and your notifications, over the blurred wallpaper. It locks after five minutes idle and before sleep.</span>
+                    <span lang="ru">Встроенный, на ext-session-lock и PAM: часы, погода, плеер и уведомления поверх размытых обоев. Блокирует после пяти минут простоя и перед сном.</span>
+                </p>
+                <ul class="ticks">
+                    <li><span lang="en"><kbd>Super</kbd> + <kbd>/</kbd>: every bind, read from your own Hyprland config</span><span lang="ru"><kbd>Super</kbd> + <kbd>/</kbd>: все бинды, прочитанные из вашего конфига Hyprland</span></li>
+                    <li><span lang="en">A power menu you drive with the arrows</span><span lang="ru">Меню питания, которым управляют стрелки</span></li>
+                </ul>
+            </div>
+            <div class="f-media" data-tabs>
+                <div class="chips" role="tablist" aria-label="Lock screen">
+                    <button role="tab" data-tab="lock" aria-selected="true"><span lang="en">Lock screen</span><span lang="ru">Блокировка</span></button>
+                    <button role="tab" data-tab="clip" aria-selected="false"><i class="live" aria-hidden="true"></i><span lang="en">Unlocking</span><span lang="ru">Разблокировка</span></button>
+                    <button role="tab" data-tab="binds" aria-selected="false"><span lang="en">Cheatsheet</span><span lang="ru">Шпаргалка</span></button>
+                </div>
+                <div class="stage">
+                    <figure class="pane on" data-pane="lock"><img data-zoom="lock" src="site/img/lockscreen.webp" width="1280" height="720" alt="Lock screen" loading="lazy" decoding="async"></figure>
+                    <div class="pane" data-pane="clip"><video data-auto muted loop playsinline preload="none" poster="site/video/lock.jpg" width="1280" height="720" aria-label="Lock screen recording"><source src="site/video/lock.mp4" type="video/mp4"></video></div>
+                    <figure class="pane" data-pane="binds"><img data-zoom="lock" src="site/img/cheatsheet.webp" width="1280" height="796" alt="Keybind cheatsheet" loading="lazy" decoding="async"></figure>
+                </div>
+            </div>
+        </article>
     </div>
 </section>
 
-<!-- ── Launcher ── -->
-<section id="launcher">
+<!-- Colours -->
+<section id="colours" class="band">
     <div class="wrap">
-        <div class="section-head reveal">
-            <span class="kicker"><i>02</i><span lang="en">Launcher</span><span lang="ru">Лаунчер</span></span>
-            <h2><span lang="en">Type a few letters, press Enter</span><span lang="ru">Пара букв — и Enter</span></h2>
-            <p>
-                <span lang="en"><kbd>Super</kbd> + <kbd>D</kbd> slides it up from the bottom edge: your wallpaper on the left, results on the right. Apps you open often come first.</span>
-                <span lang="ru"><kbd>Super</kbd> + <kbd>D</kbd> выдвигает его из нижней кромки: слева ваши обои, справа результаты. Частые приложения идут первыми.</span>
-            </p>
-        </div>
-        <div class="showcase wide reveal" data-tabs="launcher">
-            <div class="chips-row" role="tablist" aria-label="Launcher">
-                <button role="tab" data-tab="clip" aria-selected="true"><i class="live" aria-hidden="true"></i><span lang="en">In motion</span><span lang="ru">В движении</span></button>
-                <button role="tab" data-tab="apps" aria-selected="false"><span lang="en">Apps</span><span lang="ru">Приложения</span></button>
-                <button role="tab" data-tab="links" aria-selected="false"><span lang="en">Links</span><span lang="ru">Ссылки</span></button>
-            </div>
-            <div class="viewer stage-box">
-                <div class="clip on" data-panel="clip">
-                    <video data-clip muted loop playsinline preload="none" poster="site/video/launcher.jpg" width="1120" height="600" aria-label="Launcher recording"><source src="site/video/launcher.mp4" type="video/mp4"></video>
-                    <span class="speed">1.9×</span>
-                </div>
-                <figure class="shot zoomable" data-panel="apps" data-group="launcher" data-cap-en="Apps" data-cap-ru="Приложения"><img src="site/img/launcher.webp" width="1240" height="620" alt="Launcher, apps" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="links" data-group="launcher" data-cap-en="Links tab" data-cap-ru="Вкладка ссылок"><img src="site/img/launcher-links.webp" width="1240" height="620" alt="Launcher, links" loading="lazy" decoding="async"></figure>
-            </div>
-        </div>
-        <div class="feature-grid">
-            <div class="card reveal">
-                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span lang="en">Forgiving search</span><span lang="ru">Прощающий поиск</span></h3>
-                <p><span lang="en">Letters may be skipped (<code>ffx</code> → Firefox), and a word typed in the wrong layout still finds the app (<code>ашкуащч</code> → Firefox).</span><span lang="ru">Буквы можно пропускать (<code>ffx</code> → Firefox), а слово в другой раскладке всё равно находит приложение (<code>ашкуащч</code> → Firefox).</span></p>
-            </div>
-            <div class="card reveal">
-                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2m3 0h3M8 16h2m3 0h3"/></svg><span lang="en">Calculator and commands</span><span lang="ru">Калькулятор и команды</span></h3>
-                <p><span lang="en"><code>2+2*2</code> is answered on the spot, <code>&gt;htop</code> runs a command (<kbd>Shift</kbd> + <kbd>Enter</kbd> runs it in a terminal), anything else searches the web.</span><span lang="ru"><code>2+2*2</code> считается сразу, <code>&gt;htop</code> выполняет команду (<kbd>Shift</kbd> + <kbd>Enter</kbd> — в терминале), всё остальное ищется в интернете.</span></p>
-            </div>
-            <div class="card reveal">
-                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg><span lang="en">Windows, links, power</span><span lang="ru">Окна, ссылки, питание</span></h3>
-                <p><span lang="en"><kbd>Tab</kbd> switches to open windows and your links. <kbd>Super</kbd> + <kbd>P</kbd> opens a power menu you drive with the arrows.</span><span lang="ru"><kbd>Tab</kbd> переключает на открытые окна и ваши ссылки. <kbd>Super</kbd> + <kbd>P</kbd> открывает меню питания, которым управляют стрелки.</span></p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ── Settings window ── -->
-<section id="settings">
-    <div class="wrap">
-        <div class="section-head reveal">
-            <span class="kicker"><i>03</i><span lang="en">Settings window</span><span lang="ru">Окно настроек</span></span>
-            <h2><span lang="en">Your whole laptop in one window</span><span lang="ru">Весь ноутбук в одном окне</span></h2>
-            <p>
-                <span lang="en"><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>. The shell, Hyprland and the system side by side, with a search over every option. Changes apply at once and stay.</span>
-                <span lang="ru"><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>. Оболочка, Hyprland и система рядом, с поиском по каждому параметру. Изменения применяются сразу и сохраняются.</span>
-            </p>
-        </div>
-        <div class="showcase wide reveal" data-tabs="settings">
-            <div class="chips-row" role="tablist" aria-label="Settings pages">
-                <button role="tab" data-tab="clip" aria-selected="true"><i class="live" aria-hidden="true"></i><span lang="en">In motion</span><span lang="ru">В движении</span></button>
-                <button role="tab" data-tab="wallpaper" aria-selected="false"><span lang="en">Wallpaper</span><span lang="ru">Обои</span></button>
-                <button role="tab" data-tab="windows" aria-selected="false"><span lang="en">Windows</span><span lang="ru">Окна</span></button>
-                <button role="tab" data-tab="wifi" aria-selected="false">Wi‑Fi</button>
-                <button role="tab" data-tab="sound" aria-selected="false"><span lang="en">Sound</span><span lang="ru">Звук</span></button>
-                <button role="tab" data-tab="display" aria-selected="false"><span lang="en">Display</span><span lang="ru">Экран</span></button>
-                <button role="tab" data-tab="power" aria-selected="false"><span lang="en">Power</span><span lang="ru">Питание</span></button>
-                <button role="tab" data-tab="keyboard" aria-selected="false"><span lang="en">Keyboard</span><span lang="ru">Клавиатура</span></button>
-                <button role="tab" data-tab="processes" aria-selected="false"><span lang="en">Processes</span><span lang="ru">Процессы</span></button>
-                <button role="tab" data-tab="performance" aria-selected="false"><span lang="en">Graphs</span><span lang="ru">Графики</span></button>
-            </div>
-            <div class="viewer stage-box">
-                <div class="clip on" data-panel="clip">
-                    <video data-clip muted loop playsinline preload="none" poster="site/video/settings.jpg" width="1280" height="697" aria-label="Settings window recording"><source src="site/video/settings.mp4" type="video/mp4"></video>
-                    <span class="speed">2×</span>
-                </div>
-                <figure class="shot zoomable" data-panel="wallpaper" data-group="settings" data-cap-en="Wallpaper &amp; colours" data-cap-ru="Обои и цвета"><img src="site/img/settings-wallpaper.webp" width="1400" height="925" alt="Wallpaper and colours" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="windows" data-group="settings" data-cap-en="Windows" data-cap-ru="Окна"><img src="site/img/settings-windows.webp" width="1400" height="925" alt="Windows" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="wifi" data-group="settings" data-cap-en="Wi‑Fi" data-cap-ru="Wi‑Fi"><img src="site/img/settings-wifi.webp" width="1400" height="925" alt="Wi-Fi" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="sound" data-group="settings" data-cap-en="Sound" data-cap-ru="Звук"><img src="site/img/settings-sound.webp" width="1400" height="925" alt="Sound" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="display" data-group="settings" data-cap-en="Display" data-cap-ru="Экран"><img src="site/img/settings-display.webp" width="1400" height="925" alt="Display" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="power" data-group="settings" data-cap-en="Power &amp; battery" data-cap-ru="Питание и батарея"><img src="site/img/settings-power.webp" width="1400" height="925" alt="Power and battery" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="keyboard" data-group="settings" data-cap-en="Keyboard" data-cap-ru="Клавиатура"><img src="site/img/settings-keyboard.webp" width="1400" height="925" alt="Keyboard" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="processes" data-group="settings" data-cap-en="Task manager" data-cap-ru="Диспетчер задач"><img src="site/img/settings-processes.webp" width="1400" height="925" alt="Task manager" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="performance" data-group="settings" data-cap-en="Task manager, performance" data-cap-ru="Диспетчер задач, производительность"><img src="site/img/settings-performance.webp" width="1400" height="925" alt="Performance graphs" loading="lazy" decoding="async"></figure>
-            </div>
-        </div>
-        <ul class="points four">
-            <li class="reveal"><b lang="en">The shell</b><b lang="ru">Оболочка</b><span lang="en">wallpaper gallery, wallust options, profile, panels, OSD, launcher links</span><span lang="ru">галерея обоев, параметры wallust, профиль, панели, OSD, ссылки лаунчера</span></li>
-            <li class="reveal"><b>Hyprland</b><span lang="en">gaps, borders, blur, shadows, keyboard layouts, touchpad, monitor modes with a 15‑second undo</span><span lang="ru">отступы, рамки, размытие, тени, раскладки, тачпад, режимы мониторов с откатом через 15 секунд</span></li>
-            <li class="reveal"><b lang="en">The system</b><b lang="ru">Система</b><span lang="en">Wi‑Fi, Bluetooth, outputs and inputs, brightness, night light, battery health, time zone</span><span lang="ru">Wi‑Fi, Bluetooth, выходы и входы звука, яркость, ночной свет, износ батареи, часовой пояс</span></li>
-            <li class="reveal"><b lang="en">Task manager</b><b lang="ru">Диспетчер задач</b><span lang="en">sort, search, end or kill processes; CPU, memory, network and disk graphs. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd></span><span lang="ru">сортировка, поиск, завершение процессов; графики CPU, памяти, сети и диска. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd></span></li>
-        </ul>
-    </div>
-</section>
-
-<!-- ── Colours ── -->
-<section id="colours">
-    <div class="wrap">
-        <div class="section-head reveal">
-            <span class="kicker"><i>04</i><span lang="en">Colours</span><span lang="ru">Цвета</span></span>
+        <div class="head center reveal">
+            <span class="kicker"><span lang="en">Colours</span><span lang="ru">Цвета</span></span>
             <h2><span lang="en">Change the wallpaper, the shell follows</span><span lang="ru">Смените обои — оболочка подстроится</span></h2>
             <p>
-                <span lang="en">wallust reads the image and kasumi blends every panel into the new palette, no restart. Try it below: pick a palette and watch this page change too.</span>
-                <span lang="ru">wallust читает картинку, и kasumi плавно перекрашивает все панели в новую палитру, без перезапуска. Попробуйте ниже: выберите палитру, и эта страница тоже сменит цвет.</span>
+                <span lang="en"><a href="https://codeberg.org/explosion-mental/wallust">wallust</a> reads the picture, and kasumi blends every panel, widget and the login screen into the new palette. No restart, no flash.</span>
+                <span lang="ru"><a href="https://codeberg.org/explosion-mental/wallust">wallust</a> читает картинку, а kasumi плавно перекрашивает панели, виджеты и экран входа в новую палитру. Без перезапуска и мигания.</span>
             </p>
         </div>
-        <div class="stage-box clip-solo reveal">
-            <div class="clip on">
-                <video data-clip muted loop playsinline preload="none" poster="site/video/colours.jpg" width="1280" height="697" aria-label="Wallpaper change recording"><source src="site/video/colours.mp4" type="video/mp4"></video>
-                <span class="speed">1×</span>
-            </div>
+        <div class="screen wide-clip reveal">
+            <video data-auto muted loop playsinline preload="none" poster="site/video/theme.jpg" width="1280" height="720" aria-label="Wallpaper change recording"><source src="site/video/theme.mp4" type="video/mp4"></video>
         </div>
-        <div class="palette-panel reveal">
-            <div class="pick">
-                <h3><span lang="en">Palettes</span><span lang="ru">Палитры</span></h3>
-                <p class="muted small"><span lang="en">The first one comes from the wallpaper in the screenshots, the rest are the login screen themes.</span><span lang="ru">Первая взята с обоев на скриншотах, остальные — темы экрана входа.</span></p>
-                <div class="chips" data-palette-chips></div>
-                <div class="swatches" data-swatches aria-hidden="true"></div>
-            </div>
-            <div class="mock" data-mock aria-hidden="true">
-                <div class="mock-bar"><span class="pill on">1</span><span class="pill">2</span><span class="pill">3</span><span class="clock">13:06</span><span class="pill">40%</span></div>
-                <div class="mock-row">
-                    <div class="mock-card tonal"><small>Tuesday</small><div class="mock-time"><b>13</b>:06</div><div class="mock-meter"><i style="width:55%"></i></div></div>
-                    <div class="mock-card"><small>CPU · RAM · disk</small><div class="mock-meter"><i style="width:34%"></i></div><div class="mock-meter alt"><i style="width:58%"></i></div><div class="mock-meter red"><i style="width:22%"></i></div></div>
-                </div>
-                <div class="mock-tiles">
-                    <div class="mock-tile on">Wi‑Fi<small>Home</small></div>
-                    <div class="mock-tile">Bluetooth<small>Off</small></div>
-                    <div class="mock-tile on">Mic<small>100%</small></div>
-                </div>
-            </div>
+        <div class="trio reveal">
+            <figure><img data-zoom="themes" src="site/img/desktop-800.webp" width="800" height="450" alt="Desktop, teal" loading="lazy" decoding="async"><figcaption><span lang="en">Teal</span><span lang="ru">Бирюза</span></figcaption></figure>
+            <figure><img data-zoom="themes" src="site/img/desktop-purple-800.webp" width="800" height="450" alt="Desktop, violet" loading="lazy" decoding="async"><figcaption><span lang="en">Violet</span><span lang="ru">Фиалка</span></figcaption></figure>
+            <figure><img data-zoom="themes" src="site/img/desktop-pink-800.webp" width="800" height="450" alt="Desktop, magenta" loading="lazy" decoding="async"><figcaption><span lang="en">Magenta</span><span lang="ru">Маджента</span></figcaption></figure>
         </div>
     </div>
 </section>
 
-<!-- ── Login screen ── -->
+<!-- Login screen -->
 <section id="login">
     <div class="wrap">
-        <div class="section-head reveal">
-            <span class="kicker"><i>05</i><span lang="en">Login screen</span><span lang="ru">Экран входа</span></span>
-            <h2><span lang="en">From the first screen you see</span><span lang="ru">С самого первого экрана</span></h2>
+        <div class="head reveal">
+            <span class="kicker"><span lang="en">Login screen</span><span lang="ru">Экран входа</span></span>
+            <h2><span lang="en">From the very first screen</span><span lang="ru">С самого первого экрана</span></h2>
             <p>
-                <span lang="en">A greeter for greetd that replaces SDDM or GDM: a video, GIF or image behind it, or a scene drawn by the theme. Theme, background and language are switched right there, and the shell starts in the language you picked.</span>
+                <span lang="en">A greeter for greetd in place of SDDM or GDM: a video, GIF or image behind it, or a scene drawn by the theme. Theme, background and language change right there, and the shell starts in the language you picked.</span>
                 <span lang="ru">Greeter для greetd вместо SDDM или GDM: за ним видео, GIF, картинка или сцена, нарисованная темой. Тема, фон и язык меняются прямо на нём, и оболочка запускается на выбранном языке.</span>
             </p>
         </div>
-        <div class="showcase wide reveal" data-tabs="login">
-            <div class="chips-row" role="tablist" aria-label="Themes" data-login-chips></div>
-            <div class="viewer stage-box">
-                <figure class="shot zoomable on" data-panel="wallpaper" data-group="login" data-cap-en="From wallpaper" data-cap-ru="Из обоев"><img src="site/img/greeter.webp" width="1280" height="720" alt="Login screen, colours from the wallpaper" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="tokyo-night" data-group="login" data-cap-en="Tokyo Night" data-cap-ru="Tokyo Night"><img src="site/img/greeter-tokyo-night.webp" width="1280" height="720" alt="Tokyo Night theme" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="catppuccin-mocha" data-group="login" data-cap-en="Catppuccin Mocha" data-cap-ru="Catppuccin Mocha"><img src="site/img/greeter-catppuccin.webp" width="1280" height="720" alt="Catppuccin Mocha theme" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="sakura" data-group="login" data-cap-en="Sakura" data-cap-ru="Sakura"><img src="site/img/greeter-sakura.webp" width="1280" height="720" alt="Sakura theme" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="kanagawa" data-group="login" data-cap-en="Kanagawa" data-cap-ru="Kanagawa"><img src="site/img/greeter-kanagawa.webp" width="1280" height="720" alt="Kanagawa theme" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="gruvbox" data-group="login" data-cap-en="Gruvbox" data-cap-ru="Gruvbox"><img src="site/img/greeter-gruvbox.webp" width="1280" height="720" alt="Gruvbox theme" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="dracula" data-group="login" data-cap-en="Dracula" data-cap-ru="Dracula"><img src="site/img/greeter-dracula.webp" width="1280" height="720" alt="Dracula theme" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="nord" data-group="login" data-cap-en="Nord" data-cap-ru="Nord"><img src="site/img/greeter-nord.webp" width="1280" height="720" alt="Nord theme" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="rose-pine" data-group="login" data-cap-en="Rosé Pine" data-cap-ru="Rosé Pine"><img src="site/img/greeter-rose-pine.webp" width="1280" height="720" alt="Rosé Pine theme" loading="lazy" decoding="async"></figure>
-                <figure class="shot zoomable" data-panel="everforest" data-group="login" data-cap-en="Everforest" data-cap-ru="Everforest"><img src="site/img/greeter-everforest.webp" width="1280" height="720" alt="Everforest theme" loading="lazy" decoding="async"></figure>
+        <div class="f-media wide reveal" data-tabs>
+            <div class="chips scroll" role="tablist" aria-label="Themes">
+                <button role="tab" data-tab="clip" aria-selected="true"><i class="live" aria-hidden="true"></i><span lang="en">In motion</span><span lang="ru">В движении</span></button>
+                <button role="tab" data-tab="wallpaper" aria-selected="false"><span lang="en">From wallpaper</span><span lang="ru">Из обоев</span></button>
+                <button role="tab" data-tab="kasumi" aria-selected="false">Kasumi</button>
+                <button role="tab" data-tab="tokyo" aria-selected="false">Tokyo Night</button>
+                <button role="tab" data-tab="catppuccin" aria-selected="false">Catppuccin</button>
+                <button role="tab" data-tab="sakura" aria-selected="false">Sakura</button>
+                <button role="tab" data-tab="kanagawa" aria-selected="false">Kanagawa</button>
+                <button role="tab" data-tab="gruvbox" aria-selected="false">Gruvbox</button>
+                <button role="tab" data-tab="dracula" aria-selected="false">Dracula</button>
+                <button role="tab" data-tab="nord" aria-selected="false">Nord</button>
+                <button role="tab" data-tab="rose" aria-selected="false">Rosé Pine</button>
+                <button role="tab" data-tab="everforest" aria-selected="false">Everforest</button>
+            </div>
+            <div class="stage">
+                <div class="pane on" data-pane="clip"><video data-auto muted loop playsinline preload="none" poster="site/video/greeter.jpg" width="1280" height="720" aria-label="Login screen recording"><source src="site/video/greeter.mp4" type="video/mp4"></video></div>
+                <figure class="pane" data-pane="wallpaper"><img data-zoom="login" src="site/img/greeter.webp" width="1280" height="720" alt="Login screen, colours from the wallpaper" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="kasumi"><img data-zoom="login" src="site/img/greeter-kasumi.webp" width="1280" height="720" alt="Kasumi theme with its mist scene" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="tokyo"><img data-zoom="login" src="site/img/greeter-tokyo-night.webp" width="1280" height="720" alt="Tokyo Night theme" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="catppuccin"><img data-zoom="login" src="site/img/greeter-catppuccin.webp" width="1280" height="720" alt="Catppuccin Mocha theme" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="sakura"><img data-zoom="login" src="site/img/greeter-sakura.webp" width="1280" height="720" alt="Sakura theme" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="kanagawa"><img data-zoom="login" src="site/img/greeter-kanagawa.webp" width="1280" height="720" alt="Kanagawa theme" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="gruvbox"><img data-zoom="login" src="site/img/greeter-gruvbox.webp" width="1280" height="720" alt="Gruvbox theme" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="dracula"><img data-zoom="login" src="site/img/greeter-dracula.webp" width="1280" height="720" alt="Dracula theme" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="nord"><img data-zoom="login" src="site/img/greeter-nord.webp" width="1280" height="720" alt="Nord theme" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="rose"><img data-zoom="login" src="site/img/greeter-rose-pine.webp" width="1280" height="720" alt="Rosé Pine theme" loading="lazy" decoding="async"></figure>
+                <figure class="pane" data-pane="everforest"><img data-zoom="login" src="site/img/greeter-everforest.webp" width="1280" height="720" alt="Everforest theme" loading="lazy" decoding="async"></figure>
             </div>
         </div>
-        <div class="feature-grid">
+        <div class="cards three">
             <div class="card reveal">
-                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span lang="en">Any background</span><span lang="ru">Любой фон</span></h3>
-                <p><span lang="en">mp4, webm, mkv, gif, png, jpg, webp. Drop files in a folder and pick them with the Background button.</span><span lang="ru">mp4, webm, mkv, gif, png, jpg, webp. Положите файлы в папку и выберите кнопкой «Фон».</span></p>
+                <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span lang="en">Any background</span><span lang="ru">Любой фон</span></h4>
+                <p><span lang="en">mp4, webm, mkv, gif, png, jpg or webp. Drop files in a folder and pick one with the Background button.</span><span lang="ru">mp4, webm, mkv, gif, png, jpg или webp. Положите файлы в папку и выберите кнопкой «Фон».</span></p>
             </div>
             <div class="card reveal">
-                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/></svg><span lang="en">11 themes</span><span lang="ru">11 тем</span></h3>
-                <p><span lang="en">Each with its own layout and clock. <i>From wallpaper</i> follows the shell's colours, and a theme is a small JSON file.</span><span lang="ru">У каждой свой макет и часы. «Из обоев» повторяет цвета оболочки, а тема — это маленький JSON-файл.</span></p>
+                <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/></svg><span lang="en">11 themes, yours too</span><span lang="ru">11 тем и ваши</span></h4>
+                <p><span lang="en">Each with its own layout and clock. A theme is a small JSON file: put yours in <code>/var/lib/kasumi-greeter/themes/</code>, no <code>sudo</code> needed.</span><span lang="ru">У каждой свой макет и часы. Тема — маленький JSON-файл: свои кладите в <code>/var/lib/kasumi-greeter/themes/</code>, <code>sudo</code> не нужен.</span></p>
             </div>
             <div class="card reveal">
-                <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span lang="en">Safe to try</span><span lang="ru">Пробовать безопасно</span></h3>
+                <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span lang="en">Safe to try</span><span lang="ru">Пробовать безопасно</span></h4>
                 <p><span lang="en">Preview it in a window (password <code>demo</code>), test it next to your display manager, and fall back to a text login if it ever fails.</span><span lang="ru">Посмотрите в окне (пароль <code>demo</code>), проверьте рядом со своим менеджером входа; если что-то сломается, появится текстовый вход.</span></p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ── And the rest ── -->
-<section id="more">
+<!-- Install -->
+<section id="install" class="band">
     <div class="wrap">
-        <div class="section-head reveal">
-            <span class="kicker"><i>06</i><span lang="en">And the rest</span><span lang="ru">И остальное</span></span>
-            <h2><span lang="en">The small things, done properly</span><span lang="ru">Мелочи, сделанные как следует</span></h2>
-        </div>
-        <div class="bento">
-            <figure class="b-tall reveal">
-                <div class="shot zoomable" data-group="more" data-cap-en="Notification centre" data-cap-ru="Центр уведомлений"><img src="site/img/notifications.webp" width="520" height="1035" alt="Notification centre" loading="lazy" decoding="async"></div>
-                <figcaption><span lang="en">Notification centre with Do not disturb. Slide it out from the right edge.</span><span lang="ru">Центр уведомлений с режимом «Не беспокоить». Выезжает из правой кромки.</span></figcaption>
-            </figure>
-            <figure class="reveal">
-                <div class="shot zoomable" data-group="more" data-cap-en="Lock screen" data-cap-ru="Экран блокировки"><img src="site/img/lockscreen.webp" width="1280" height="720" alt="Lock screen" loading="lazy" decoding="async"></div>
-                <figcaption><span lang="en">A built-in lock screen on ext-session-lock and PAM.</span><span lang="ru">Встроенный экран блокировки на ext-session-lock и PAM.</span></figcaption>
-            </figure>
-            <figure class="reveal">
-                <div class="shot zoomable" data-group="more" data-cap-en="Keybind cheatsheet" data-cap-ru="Шпаргалка по биндам"><img src="site/img/cheatsheet.webp" width="1920" height="1080" alt="Keybind cheatsheet" loading="lazy" decoding="async"></div>
-                <figcaption><span lang="en"><kbd>Super</kbd> + <kbd>/</kbd> shows every bind, read from your own Hyprland config.</span><span lang="ru"><kbd>Super</kbd> + <kbd>/</kbd> показывает все бинды, прочитанные из вашего конфига Hyprland.</span></figcaption>
-            </figure>
-            <div class="b-list reveal">
-                <div class="mini"><b>OSD</b><span lang="en">volume, brightness, Caps and Num Lock, layout</span><span lang="ru">громкость, яркость, Caps и Num Lock, раскладка</span></div>
-                <div class="mini"><b lang="en">Colour picker</b><b lang="ru">Пипетка</b><span lang="en">with a history of picked colours</span><span lang="ru">с историей выбранных цветов</span></div>
-                <div class="mini"><b lang="en">Night light, Caffeine</b><b lang="ru">Ночной свет, «Не засыпать»</b><span lang="en">one click in the dashboard</span><span lang="ru">в один клик из дашборда</span></div>
-                <div class="mini"><b lang="en">Music spectrum</b><b lang="ru">Спектр музыки</b><span lang="en">cava in the bar while something plays</span><span lang="ru">cava в баре, пока что-то играет</span></div>
-                <div class="mini"><b lang="en">Two languages</b><b lang="ru">Два языка</b><span lang="en">English and Russian, switched on the fly</span><span lang="ru">русский и английский, переключаются на лету</span></div>
-                <div class="mini"><b lang="en">Light on resources</b><b lang="ru">Бережёт ресурсы</b><span lang="en">services poll only while something shows them</span><span lang="ru">сервисы опрашивают систему, только пока их кто-то показывает</span></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ── Full tour ── -->
-<section id="tour">
-    <div class="wrap">
-        <div class="section-head center reveal">
-            <span class="kicker"><i>07</i><span lang="en">The tour</span><span lang="ru">Обзор</span></span>
-            <h2><span lang="en">Two minutes of kasumi</span><span lang="ru">Две минуты с kasumi</span></h2>
+        <div class="head center reveal">
+            <span class="kicker"><span lang="en">Install</span><span lang="ru">Установка</span></span>
+            <h2><span lang="en">One command. Every change shown first.</span><span lang="ru">Одна команда. Каждое изменение — заранее.</span></h2>
             <p>
-                <span lang="en">One take on a real laptop: the dashboard, the launcher, the settings window, a wallpaper change and the power menu. No sound; the keys pressed are shown at the bottom.</span>
-                <span lang="ru">Один дубль на настоящем ноутбуке: дашборд, лаунчер, окно настроек, смена обоев и меню питания. Без звука; нажатые клавиши видны внизу.</span>
+                <span lang="en"><a href="https://github.com/Sam1624/kasumi-installer">kasumi-installer</a> is one program that installs kasumi, keeps it up to date and takes it back. Get it with a script or with Go.</span>
+                <span lang="ru"><a href="https://github.com/Sam1624/kasumi-installer">kasumi-installer</a> — одна программа, которая ставит kasumi, обновляет и убирает обратно. Поставить его можно скриптом или через Go.</span>
             </p>
         </div>
-        <div class="screen tour-screen reveal">
-            <video data-tour controls playsinline preload="none" poster="site/video/tour-full.jpg" width="1920" height="1080" aria-label="kasumi tour">
-                <source src="site/video/tour-full.mp4" type="video/mp4">
-            </video>
-            <button class="tour-play" type="button" data-tour-play aria-label="Play">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>
-                <span><span lang="en">Play · 2:07</span><span lang="ru">Смотреть · 2:07</span></span>
-            </button>
+
+        <div class="get reveal" data-tabs>
+            <div class="chips" role="tablist" aria-label="How to install">
+                <button role="tab" data-tab="script" aria-selected="true"><span lang="en">Script</span><span lang="ru">Скрипт</span></button>
+                <button role="tab" data-tab="go" aria-selected="false">Go</button>
+            </div>
+            <div class="get-pane on" data-pane="script">
+                <div class="cmd">
+                    <code><span class="p" aria-hidden="true">$</span>curl -fsSL https://raw.githubusercontent.com/Sam1624/kasumi-installer/main/get.sh | sh</code>
+                    <button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Sam1624/kasumi-installer/main/get.sh | sh">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+                        <span data-idle><span lang="en">Copy</span><span lang="ru">Копировать</span></span>
+                        <span data-done><span lang="en">Copied</span><span lang="ru">Готово</span></span>
+                    </button>
+                </div>
+                <p class="under-cmd muted small">
+                    <span lang="en">Downloads the newest release, checks its checksum and starts it. Rather read it first? <a href="https://github.com/Sam1624/kasumi-installer/blob/main/get.sh">get.sh on GitHub</a>.</span>
+                    <span lang="ru">Скачивает свежий релиз, сверяет контрольную сумму и запускает. Хотите сначала прочитать? <a href="https://github.com/Sam1624/kasumi-installer/blob/main/get.sh">get.sh на GitHub</a>.</span>
+                </p>
+            </div>
+            <div class="get-pane" data-pane="go">
+                <div class="cmd">
+                    <code><span class="p" aria-hidden="true">$</span>go install github.com/Sam1624/kasumi-installer/cmd/kasumi@latest &amp;&amp; "$(go env GOPATH)/bin/kasumi" install</code>
+                    <button class="copy" type="button" data-copy="go install github.com/Sam1624/kasumi-installer/cmd/kasumi@latest &amp;&amp; &quot;$(go env GOPATH)/bin/kasumi&quot; install">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+                        <span data-idle><span lang="en">Copy</span><span lang="ru">Копировать</span></span>
+                        <span data-done><span lang="en">Copied</span><span lang="ru">Готово</span></span>
+                    </button>
+                </div>
+                <p class="under-cmd muted small">
+                    <span lang="en">Builds the installer from source with Go 1.26 or newer. Once <code>~/go/bin</code> is in your <code>PATH</code>, it is just <code>kasumi</code>.</span>
+                    <span lang="ru">Собирает установщик из исходников, нужен Go 1.26 или новее. Когда <code>~/go/bin</code> есть в <code>PATH</code>, хватит просто <code>kasumi</code>.</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="installer reveal">
+            <div class="f-media term" data-tabs>
+                <div class="chips" role="tablist" aria-label="Installer screens">
+                    <button role="tab" data-tab="components" aria-selected="true"><span lang="en">Components</span><span lang="ru">Компоненты</span></button>
+                    <button role="tab" data-tab="review" aria-selected="false"><span lang="en">Review</span><span lang="ru">Обзор</span></button>
+                    <button role="tab" data-tab="welcome" aria-selected="false"><span lang="en">Welcome</span><span lang="ru">Начало</span></button>
+                </div>
+                <div class="stage plain">
+                    <figure class="pane on" data-pane="components">
+                        <img lang="en" src="site/installer/components-en.webp" width="1342" height="809" alt="Choosing components" loading="lazy" decoding="async">
+                        <img lang="ru" src="site/installer/components-ru.webp" width="1342" height="809" alt="Выбор компонентов" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="pane" data-pane="review">
+                        <img lang="en" src="site/installer/review-en.webp" width="1362" height="809" alt="The review screen" loading="lazy" decoding="async">
+                        <img lang="ru" src="site/installer/review-ru.webp" width="1362" height="809" alt="Экран обзора" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="pane" data-pane="welcome">
+                        <img lang="en" src="site/installer/welcome-en.webp" width="1342" height="809" alt="The first screen" loading="lazy" decoding="async">
+                        <img lang="ru" src="site/installer/welcome-ru.webp" width="1342" height="809" alt="Первый экран" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+            </div>
+            <ol class="steps">
+                <li>
+                    <h4><span lang="en">Choose what to install</span><span lang="ru">Выберите, что ставить</span></h4>
+                    <p><span lang="en">Each component says what it is for. The recommended ones are ticked, and what is installed already is marked and skipped.</span><span lang="ru">У каждого компонента написано, зачем он. Рекомендуемые уже отмечены, а то, что стоит, помечено и пропускается.</span></p>
+                </li>
+                <li>
+                    <h4><span lang="en">See every change first</span><span lang="ru">Каждое изменение заранее</span></h4>
+                    <p><span lang="en">The review screen lists every package, command and file, with a diff for each file it edits. <code>--dry-run</code> prints the plan and changes nothing.</span><span lang="ru">Экран обзора показывает все пакеты, команды и файлы, с diff для каждого правимого файла. <code>--dry-run</code> печатает план и ничего не меняет.</span></p>
+                </li>
+                <li>
+                    <h4><span lang="en">Undo anything</span><span lang="ru">Отмените что угодно</span></h4>
+                    <p><span lang="en">Each run keeps what it replaces. <code>kasumi restore</code> takes back the last run, <code>kasumi restore --all</code> returns the system to how it was before kasumi.</span><span lang="ru">Каждый запуск сохраняет заменённое. <code>kasumi restore</code> откатывает последний запуск, <code>kasumi restore --all</code> возвращает систему к виду до kasumi.</span></p>
+                </li>
+                <li>
+                    <h4><span lang="en">Stay up to date</span><span lang="ru">Обновляйтесь</span></h4>
+                    <p><span lang="en"><code>kasumi update</code> brings the newest release of kasumi, the installer and the dotfiles, and never touches changes of yours.</span><span lang="ru"><code>kasumi update</code> приносит свежий релиз kasumi, установщика и dotfiles и не трогает ваши изменения.</span></p>
+                </li>
+            </ol>
+        </div>
+
+        <div class="reqs reveal">
+            <div class="req">
+                <div class="req-head">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-.9 2.2-1.4 3.6-2.4 5.7.6.6 1.4 1.3 2.6 2.1-1.3-.5-2.2-1.1-2.9-1.7C7.9 11 5.9 14.8 2 21.8c3.1-1.8 5.5-2.9 7.7-3.3-.1-.4-.2-.9-.2-1.4v-.1c.1-1.9 1.1-3.4 2.3-3.3 1.2.1 2.1 1.8 2 3.7 0 .4-.1.7-.1 1 2.2.4 4.5 1.6 7.6 3.4-.6-1.1-1.2-2.2-1.7-3.2-.8-.6-1.7-1.5-3.5-2.4 1.2.3 2.1.7 2.7 1.1C15.6 9.1 14.6 5.9 12 2Z"/></svg>
+                    <div>
+                        <h4>Arch Linux</h4>
+                        <p class="muted small"><span lang="en">and Arch-based: CachyOS, EndeavourOS…</span><span lang="ru">и производные: CachyOS, EndeavourOS…</span></p>
+                    </div>
+                </div>
+                <dl>
+                    <dt><span lang="en">Hyprland</span><span lang="ru">Hyprland</span></dt><dd><span lang="en">0.57 or newer, configured in Lua</span><span lang="ru">0.57 или новее, конфиг на Lua</span></dd>
+                    <dt><span lang="en">Processor</span><span lang="ru">Процессор</span></dt><dd>x86_64</dd>
+                    <dt><span lang="en">Graphics</span><span lang="ru">Графика</span></dt><dd><span lang="en">a Vulkan driver, for the wallpaper picker</span><span lang="ru">драйвер Vulkan — для выбора обоев</span></dd>
+                    <dt><span lang="en">Memory</span><span lang="ru">Память</span></dt><dd><span lang="en">4 GB; 8 GB if wallust is built with cargo</span><span lang="ru">4 ГБ; 8 ГБ, если wallust собирается через cargo</span></dd>
+                    <dt><span lang="en">Disk</span><span lang="ru">Диск</span></dt><dd><span lang="en">about 2 GB</span><span lang="ru">около 2 ГБ</span></dd>
+                    <dt><span lang="en">Packages</span><span lang="ru">Пакеты</span></dt><dd><span lang="en">official repositories, a few from the AUR</span><span lang="ru">официальные репозитории, немного из AUR</span></dd>
+                </dl>
+            </div>
+            <div class="req exp">
+                <div class="req-head">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="9"/><circle cx="19.5" cy="8" r="1.6" fill="currentColor"/><circle cx="5" cy="16.5" r="1.6" fill="currentColor"/><circle cx="14" cy="21" r="1.6" fill="currentColor"/></svg>
+                    <div>
+                        <h4>Ubuntu <b class="badge"><span lang="en">experimental</span><span lang="ru">экспериментально</span></b></h4>
+                        <p class="muted small"><span lang="en">26.04 or newer</span><span lang="ru">26.04 или новее</span></p>
+                    </div>
+                </div>
+                <dl>
+                    <dt><span lang="en">Hyprland</span><span lang="ru">Hyprland</span></dt><dd><span lang="en">0.57+ from a community PPA</span><span lang="ru">0.57+ из PPA сообщества</span></dd>
+                    <dt><span lang="en">Processor</span><span lang="ru">Процессор</span></dt><dd>x86_64</dd>
+                    <dt><span lang="en">Graphics</span><span lang="ru">Графика</span></dt><dd><span lang="en">a Vulkan driver (<code>mesa-vulkan-drivers</code>)</span><span lang="ru">драйвер Vulkan (<code>mesa-vulkan-drivers</code>)</span></dd>
+                    <dt><span lang="en">Memory</span><span lang="ru">Память</span></dt><dd><span lang="en">8 GB: wallust is built with cargo</span><span lang="ru">8 ГБ: wallust собирается через cargo</span></dd>
+                    <dt><span lang="en">Disk</span><span lang="ru">Диск</span></dt><dd><span lang="en">about 3 GB, with the Rust toolchain</span><span lang="ru">около 3 ГБ, вместе с Rust</span></dd>
+                    <dt><span lang="en">Packages</span><span lang="ru">Пакеты</span></dt><dd><span lang="en">apt, two PPAs, GitHub releases</span><span lang="ru">apt, два PPA, релизы GitHub</span></dd>
+                </dl>
+            </div>
+        </div>
+        <div class="note reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/></svg>
+            <p>
+                <span lang="en"><b>Ubuntu support is experimental, and anyone can try it.</b> Ubuntu ships a Hyprland that is too old and no Quickshell, so they come from the <a href="https://launchpad.net/~cppiber/+archive/ubuntu/hyprland">cppiber/hyprland</a> and <a href="https://launchpad.net/~duxlabs/+archive/ubuntu/dux-repo">duxlabs/dux-repo</a> PPAs. The full cycle has been tested on a clean Ubuntu 26.04, not everything has: if something breaks, please <a href="https://github.com/Sam1624/kasumi-installer/issues">open an issue</a>.</span>
+                <span lang="ru"><b>Поддержка Ubuntu экспериментальная, и поставить её может любой.</b> В Ubuntu слишком старый Hyprland и нет Quickshell, поэтому они берутся из PPA <a href="https://launchpad.net/~cppiber/+archive/ubuntu/hyprland">cppiber/hyprland</a> и <a href="https://launchpad.net/~duxlabs/+archive/ubuntu/dux-repo">duxlabs/dux-repo</a>. Весь цикл проверен на чистой Ubuntu 26.04, но не всё: если что-то сломалось, пожалуйста, <a href="https://github.com/Sam1624/kasumi-installer/issues">создайте issue</a>.</span>
+            </p>
+        </div>
+        <p class="also muted small reveal">
+            <span lang="en">Both need a user with <code>sudo</code> (not root), systemd and an internet connection during the install. kasumi is made for screens from 1366×768 up.</span>
+            <span lang="ru">В обоих случаях нужен пользователь с <code>sudo</code> (не root), systemd и интернет во время установки. kasumi рассчитан на экраны от 1366×768.</span>
+        </p>
+        <div class="cta center">
+            <a class="btn" href="https://github.com/Sam1624/kasumi-installer"><span lang="en">The installer on GitHub</span><span lang="ru">Установщик на GitHub</span></a>
+            <a class="btn" href="https://github.com/Sam1624/kasumi/wiki/Installing-by-hand"><span lang="en">Installing by hand</span><span lang="ru">Установка вручную</span></a>
+            <a class="btn" href="https://github.com/Sam1624/kasumi/releases"><span lang="en">Releases</span><span lang="ru">Релизы</span></a>
         </div>
     </div>
 </section>
 
-<!-- ── Install ── -->
-<section id="install">
-    <div class="wrap">
-        <div class="install reveal">
-            <span class="kicker"><i>08</i><span lang="en">Install</span><span lang="ru">Установка</span></span>
-            <h2><span lang="en">One command</span><span lang="ru">Одна команда</span></h2>
-            <p class="muted measure">
-                <span lang="en">For Arch Linux, CachyOS and other Arch-based systems. Tick what you need: the script finds out what is already installed, shows the whole plan and changes nothing until you agree.</span>
-                <span lang="ru">Для Arch Linux, CachyOS и других систем на основе Arch. Отметьте нужное: скрипт выяснит, что уже установлено, покажет весь план и ничего не изменит, пока вы не согласитесь.</span>
-            </p>
-            <div class="cmd">
-                <code><span class="p" aria-hidden="true">$</span>bash &lt;(curl -fsSL https://raw.githubusercontent.com/Sam1624/kasumi/main/install.sh)</code>
-                <button class="icon-btn copy" type="button" data-copy="bash <(curl -fsSL https://raw.githubusercontent.com/Sam1624/kasumi/main/install.sh)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-                    <span lang="en" data-idle>Copy</span><span lang="ru" data-idle>Копировать</span>
-                </button>
-            </div>
-            <div class="steps">
-                <div class="step">
-                    <h3><span lang="en">Pick components</span><span lang="ru">Выберите компоненты</span></h3>
-                    <p><span lang="en">kasumi itself is required; wallust, the wallpaper picker, idle lock and the rest are ticked as recommended. The login screen is optional.</span><span lang="ru">Сама kasumi обязательна; wallust, выбор обоев, блокировка по простою и остальное отмечены как рекомендуемые. Экран входа — по желанию.</span></p>
-                </div>
-                <div class="step">
-                    <h3><span lang="en">Nothing is lost</span><span lang="ru">Ничего не теряется</span></h3>
-                    <p><span lang="en">Every file it touches is copied to <code>*.bak-&lt;date&gt;</code> first. <code>--dry-run</code> only shows what would happen.</span><span lang="ru">Каждый файл, который он меняет, сначала копируется в <code>*.bak-&lt;дата&gt;</code>. <code>--dry-run</code> только показывает, что будет сделано.</span></p>
-                </div>
-                <div class="step">
-                    <h3><span lang="en">Stay up to date</span><span lang="ru">Обновления</span></h3>
-                    <p><span lang="en"><code>git pull</code> in <code>~/.config/quickshell</code> brings the latest release; the release notes say what changed.</span><span lang="ru"><code>git pull</code> в <code>~/.config/quickshell</code> подтягивает последний релиз; в заметках к релизу написано, что изменилось.</span></p>
-                </div>
-            </div>
-            <div class="reqs">
-                <span>Hyprland 0.57+ · Lua config</span>
-                <span>Quickshell</span>
-                <span>PipeWire</span>
-                <span>NetworkManager</span>
-                <span>JetBrains Mono Nerd Font</span>
-            </div>
-            <div class="cta">
-                <a class="btn" href="https://github.com/Sam1624/kasumi#installation"><span lang="en">Installing by hand</span><span lang="ru">Установка вручную</span></a>
-                <a class="btn" href="https://github.com/Sam1624/kasumi/releases"><span lang="en">Releases</span><span lang="ru">Релизы</span></a>
-                <a class="btn" href="https://github.com/Sam1624/dotfiles"><span lang="en">The author's dotfiles</span><span lang="ru">Dotfiles автора</span></a>
-            </div>
+<!-- Questions -->
+<section id="faq">
+    <div class="wrap narrow">
+        <div class="head center reveal">
+            <span class="kicker"><span lang="en">Questions</span><span lang="ru">Вопросы</span></span>
+            <h2><span lang="en">Before you install</span><span lang="ru">Перед установкой</span></h2>
+        </div>
+        <div class="faq">
+            <details class="reveal">
+                <summary><span lang="en">What sets kasumi apart?</span><span lang="ru">Чем kasumi отличается?</span></summary>
+                <p><span lang="en">It is one piece: the bar, the panels, desktop widgets, a settings window for the shell, Hyprland and the system, a lock screen and a greetd login screen, all in one QML config with one palette taken from your wallpaper. Nothing needs a restart, and the launcher understands both keyboard layouts.</span><span lang="ru">Это одно целое: бар, панели, виджеты, окно настроек оболочки, Hyprland и системы, экран блокировки и экран входа для greetd — один конфиг на QML и одна палитра из ваших обоев. Перезапускать ничего не нужно, а лаунчер понимает обе раскладки.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">I already have a Quickshell config</span><span lang="ru">У меня уже есть конфиг Quickshell</span></summary>
+                <p><span lang="en">kasumi takes the whole <code>~/.config/quickshell</code>. The installer keeps yours in a snapshot, and <code>kasumi restore</code> puts it back. To try kasumi without touching anything: <code>git clone https://github.com/Sam1624/kasumi ~/kasumi &amp;&amp; qs -p ~/kasumi</code>.</span><span lang="ru">kasumi занимает весь <code>~/.config/quickshell</code>. Установщик сохранит ваш в снимок, а <code>kasumi restore</code> вернёт его. Попробовать, ничего не трогая: <code>git clone https://github.com/Sam1624/kasumi ~/kasumi &amp;&amp; qs -p ~/kasumi</code>.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">What does the installer change?</span><span lang="ru">Что меняет установщик?</span></summary>
+                <p><span lang="en">Only what you see on its review screen: the packages, <code>~/.config/quickshell</code>, <code>~/.config/hypr/kasumi.lua</code> with one line in <code>hyprland.lua</code> that loads it, a wallust template, and with the login screen its files in <code>/etc</code>, <code>/usr/share</code> and <code>/var/lib</code>. Everything it replaces goes into <code>~/.local/state/kasumi/snapshots</code>.</span><span lang="ru">Только то, что видно на экране обзора: пакеты, <code>~/.config/quickshell</code>, <code>~/.config/hypr/kasumi.lua</code> и одну строку в <code>hyprland.lua</code>, которая его подключает, шаблон wallust, а с экраном входа — его файлы в <code>/etc</code>, <code>/usr/share</code> и <code>/var/lib</code>. Всё заменённое уходит в <code>~/.local/state/kasumi/snapshots</code>.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">How do I get rid of it?</span><span lang="ru">Как от него избавиться?</span></summary>
+                <p><span lang="en"><code>kasumi uninstall</code> offers two ways: take kasumi off and keep the rest, or put the system back the way it was before kasumi, with your old configs, services, display manager and, if you say so, without the packages it installed. Nothing of yours is deleted.</span><span lang="ru"><code>kasumi uninstall</code> предлагает два пути: снять kasumi и оставить остальное или вернуть систему к виду до kasumi — с прежними конфигами, службами, экраном входа и, если скажете, без пакетов, которые он поставил. Ничего вашего не удаляется.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">Do I have to move to hyprland.lua?</span><span lang="ru">Обязательно переходить на hyprland.lua?</span></summary>
+                <p><span lang="en">Yes: kasumi needs Hyprland 0.57 or newer, and since 0.57 Hyprland reads only <code>hyprland.lua</code>. If you only have <code>hyprland.conf</code>, the installer leaves it alone and creates <code>hyprland.lua</code> from Hyprland's example; move your binds and monitors over.</span><span lang="ru">Да: kasumi нужен Hyprland 0.57 или новее, а он с 0.57 читает только <code>hyprland.lua</code>. Если у вас только <code>hyprland.conf</code>, установщик его не тронет и создаст <code>hyprland.lua</code> из примера Hyprland; бинды и мониторы перенесите туда.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">What about Ubuntu?</span><span lang="ru">А что с Ubuntu?</span></summary>
+                <p><span lang="en">It works on Ubuntu 26.04 and newer, as an experiment: Hyprland and Quickshell come from community PPAs, the wallpaper picker from its GitHub releases, wallust is built with cargo. The installer knows all of it, and <code>kasumi restore --all</code> removes the PPAs too. Other distributions are not supported yet.</span><span lang="ru">Работает на Ubuntu 26.04 и новее, в виде эксперимента: Hyprland и Quickshell берутся из PPA сообщества, выбор обоев — из релизов на GitHub, wallust собирается через cargo. Установщик всё это знает, а <code>kasumi restore --all</code> убирает и PPA. Другие дистрибутивы пока не поддерживаются.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">Does it work on a desktop PC?</span><span lang="ru">Подойдёт для стационарного ПК?</span></summary>
+                <p><span lang="en">Yes. The battery and brightness controls hide themselves when there is nothing to show. GPU load is read through the kernel's AMD interface for now; with Intel or NVIDIA graphics that ring stays empty.</span><span lang="ru">Да. Батарея и яркость сами прячутся, если их нет. Загрузка видеокарты пока читается через интерфейс ядра для AMD; с Intel или NVIDIA это кольцо остаётся пустым.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">Several monitors?</span><span lang="ru">Несколько мониторов?</span></summary>
+                <p><span lang="en">The bar and the frame are drawn on every monitor, or only on the one you pick. Panels open on the monitor you are using, and every monitor has its own widget layout.</span><span lang="ru">Бар и рамка рисуются на каждом мониторе или только на выбранном. Панели открываются на мониторе, которым вы пользуетесь, а у каждого монитора своя раскладка виджетов.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">Which keys and which terminal?</span><span lang="ru">Какие клавиши и какой терминал?</span></summary>
+                <p><span lang="en">Keys are ordinary Hyprland binds that call <code>qs ipc call …</code>. The installer writes the suggested ones, commented out, into <code>~/.config/hypr/kasumi.lua</code>, so you choose your own. Launcher commands run in kitty unless you pick another terminal.</span><span lang="ru">Клавиши — обычные бинды Hyprland, которые вызывают <code>qs ipc call …</code>. Установщик записывает предложенные, закомментированными, в <code>~/.config/hypr/kasumi.lua</code>, так что сочетания выбираете вы. Команды из лаунчера запускаются в kitty, если не выбран другой терминал.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">Does it go online?</span><span lang="ru">Ходит ли kasumi в интернет?</span></summary>
+                <p><span lang="en">Only for the weather (wttr.in) and synced lyrics (LRCLIB). Both can be turned off in Settings → Interface → Internet, and then kasumi makes no requests at all.</span><span lang="ru">Только за погодой (wttr.in) и текстами песен (LRCLIB). Оба можно выключить в «Настройки → Интерфейс → Интернет», и тогда kasumi не делает ни одного запроса.</span></p>
+            </details>
+            <details class="reveal">
+                <summary><span lang="en">Will the login screen replace my display manager?</span><span lang="ru">Экран входа заменит мой менеджер входа?</span></summary>
+                <p><span lang="en">Only if you ask: it is an optional component, and switching to it is a separate question. <code>greeter.sh disable</code> brings the old one back, and so does <code>kasumi restore --all</code>.</span><span lang="ru">Только если попросите: это отдельный компонент, а переключение на него — отдельный вопрос. <code>greeter.sh disable</code> возвращает прежний, как и <code>kasumi restore --all</code>.</span></p>
+            </details>
         </div>
     </div>
 </section>
@@ -476,20 +665,18 @@
 
 <footer>
     <div class="wrap foot">
-        <div>
-            <a class="brand" href="#top">
-                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 11c4-3 8-3 12 0s8 3 14 0M3 17c4-3 8-3 12 0s8 3 14 0M7 23c3-2 6-2 9 0s6 2 9 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-                kasumi
-            </a>
-            <p><span lang="en">A Quickshell config for Hyprland. MIT licensed.</span><span lang="ru">Конфиг Quickshell для Hyprland. Лицензия MIT.</span></p>
-            <p class="small"><span lang="en">Wallpapers in the screenshots and videos are only examples and are not part of the repository.</span><span lang="ru">Обои на скриншотах и в видео — только пример, в репозиторий они не входят.</span></p>
+        <div class="foot-brand">
+            <img src="logo/kasumi-logo-dark.svg" width="138" height="36" alt="kasumi">
+            <p><span lang="en">A desktop shell for Hyprland, built with Quickshell. MIT licensed.</span><span lang="ru">Оболочка рабочего стола для Hyprland на Quickshell. Лицензия MIT.</span></p>
+            <p class="small muted"><span lang="en">The wallpapers in the screenshots and videos are only examples and are not part of the repository.</span><span lang="ru">Обои на скриншотах и в видео — только пример, в репозиторий они не входят.</span></p>
         </div>
         <div>
             <h4><span lang="en">Project</span><span lang="ru">Проект</span></h4>
             <ul>
                 <li><a href="https://github.com/Sam1624/kasumi">GitHub</a></li>
+                <li><a href="https://github.com/Sam1624/kasumi-installer"><span lang="en">Installer</span><span lang="ru">Установщик</span></a></li>
                 <li><a href="https://github.com/Sam1624/kasumi/releases"><span lang="en">Releases</span><span lang="ru">Релизы</span></a></li>
-                <li><a href="https://github.com/Sam1624/kasumi#readme">README</a></li>
+                <li><a href="https://github.com/Sam1624/kasumi/blob/main/.github/CONTRIBUTING.md"><span lang="en">Contributing</span><span lang="ru">Как помочь</span></a></li>
                 <li><a href="https://github.com/Sam1624/dotfiles">dotfiles</a></li>
             </ul>
         </div>

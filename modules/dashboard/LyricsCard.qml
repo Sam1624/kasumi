@@ -19,6 +19,8 @@ DashCard {
             return I18n.tr("lyrics.offline");
         case "idle":
             return I18n.tr("lyrics.idle");
+        case "off":
+            return I18n.tr("lyrics.off");
         default:
             return "";
         }

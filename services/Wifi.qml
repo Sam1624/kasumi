@@ -32,6 +32,9 @@ Singleton {
     property string connectingTo: ""
     property string lastError: ""
     property var knownNames: []
+    // Saved profiles by SSID: { ssid: [uuid, ...] }. A profile's name need
+    // not be its SSID ("Home 1"), so profiles are addressed by UUID.
+    property var profiles: ({})
 
     function iconFor(signal) {
         if (signal >= 75)
@@ -43,7 +46,36 @@ Singleton {
         return "󰤟";
     }
 
+    // Demo mode: made-up networks, and nmcli is left alone
+    function applyDemo() {
+        enabled = true;
+        ssid = Demo.wifiName;
+        strength = Demo.wifiStrength;
+        networks = Demo.wifiNetworks;
+        knownNames = Demo.wifiNetworks.filter(n => n.known).map(n => n.ssid);
+        profiles = ({});
+        scanning = false;
+        connectingTo = "";
+        lastError = "";
+    }
+
+    Connections {
+        target: Demo
+        function onActiveChanged() {
+            if (Demo.active) {
+                root.applyDemo();
+            } else {
+                root.refresh();
+                root.scan();
+            }
+        }
+    }
+    Component.onCompleted: if (Demo.active)
+        applyDemo()
+
     function scan() {
+        if (Demo.active)
+            return;
         if (!enabled || listProc.running)
             return;
         scanning = true;
@@ -51,11 +83,13 @@ Singleton {
     }
 
     function connectTo(ssidName, password) {
+        if (Demo.active)
+            return;
         lastError = "";
         connectingTo = ssidName;
-        const known = knownNames.indexOf(ssidName) >= 0;
-        if (known && !password)
-            connectProc.command = ["nmcli", "-w", "20", "connection", "up", "id", ssidName];
+        const uuids = profiles[ssidName] || [];
+        if (uuids.length > 0 && !password)
+            connectProc.command = ["nmcli", "-w", "20", "connection", "up", "uuid", uuids[0]];
         else if (password)
             connectProc.command = ["nmcli", "-w", "20", "dev", "wifi", "connect", ssidName, "password", password];
         else
@@ -63,14 +97,23 @@ Singleton {
         connectProc.running = true;
     }
 
+    // The active Wi-Fi profile, whatever it is called
     function disconnect() {
-        if (ssid !== "")
-            Quickshell.execDetached(["nmcli", "connection", "down", "id", ssid]);
+        if (ssid !== "" && !Demo.active)
+            Quickshell.execDetached(["sh", "-c", "u=$(LANG=C nmcli -t -f UUID,TYPE connection show --active | grep ':802-11-wireless$' | head -n1 | cut -d: -f1); [ -n \"$u\" ] && nmcli connection down uuid \"$u\""]);
     }
 
+    // Every saved profile of this network
     function forget(ssidName) {
-        Quickshell.execDetached(["nmcli", "connection", "delete", "id", ssidName]);
+        if (Demo.active)
+            return;
+        const uuids = profiles[ssidName] || [];
+        if (uuids.length > 0)
+            Quickshell.execDetached(["nmcli", "connection", "delete"].concat(uuids.reduce((a, u) => a.concat(["uuid", u]), [])));
         knownNames = knownNames.filter(n => n !== ssidName);
+        const left = Object.assign({}, profiles);
+        delete left[ssidName];
+        profiles = left;
         rescanSoon.restart();
     }
 
@@ -95,14 +138,27 @@ Singleton {
 
     Process {
         id: listProc
-        command: ["sh", "-c", "LANG=C nmcli -t -f NAME,TYPE connection show | grep ':802-11-wireless$'; echo '---'; LANG=C nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID dev wifi list --rescan auto"]
+        // Saved Wi-Fi profiles as "connection.uuid:<uuid>" / "802-11-wireless.ssid:<ssid>"
+        // pairs, then the networks in range
+        command: ["sh", "-c", "u=$(LANG=C nmcli -t -f UUID,TYPE connection show | grep ':802-11-wireless$' | cut -d: -f1); [ -n \"$u\" ] && LANG=C nmcli -t -f connection.uuid,802-11-wireless.ssid connection show $u; echo '@@kasumi-wifi@@'; LANG=C nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID dev wifi list --rescan auto"]
         stdout: StdioCollector {
             onStreamFinished: {
-                const parts = text.split("---");
-                const known = (parts[0] || "").trim().split("\n").filter(l => l !== "").map(l => {
-                    const f = root.splitTerse(l);
-                    return f.slice(0, f.length - 1).join(":");
-                });
+                if (Demo.active)
+                    return;
+                const parts = text.split("@@kasumi-wifi@@");
+                const profiles = {};
+                let uuid = "";
+                for (const l of (parts[0] || "").split("\n")) {
+                    const i = l.indexOf(":");
+                    const key = l.substring(0, i);
+                    const value = l.substring(i + 1);
+                    if (key === "connection.uuid")
+                        uuid = value;
+                    else if (key === "802-11-wireless.ssid" && uuid !== "" && value !== "")
+                        (profiles[value] = profiles[value] || []).push(uuid);
+                }
+                const known = Object.keys(profiles);
+                root.profiles = profiles;
                 root.knownNames = known;
                 const seen = {};
                 const nets = [];
@@ -170,6 +226,10 @@ Singleton {
         enabled = on;
         if (!on)
             ssid = "";
+        if (Demo.active) {
+            ssid = on ? Demo.wifiName : "";
+            return;
+        }
         Quickshell.execDetached(["nmcli", "radio", "wifi", on ? "on" : "off"]);
     }
 
@@ -182,6 +242,8 @@ Singleton {
         command: ["sh", "-c", "LANG=C nmcli radio wifi; LANG=C nmcli -t -f ACTIVE,SIGNAL,SSID dev wifi 2>/dev/null | grep '^yes' | head -n1"]
         stdout: StdioCollector {
             onStreamFinished: {
+                if (Demo.active)
+                    return;
                 const lines = text.trim().split("\n");
                 root.enabled = lines[0].trim() === "enabled";
                 if (root.enabled && lines.length > 1) {

@@ -12,7 +12,8 @@ Singleton {
 
     property int watchers: 0
 
-    readonly property var players: Mpris.players.values
+    // Demo mode: one made-up player in place of the real ones
+    readonly property var players: Demo.active ? [Demo.player] : Mpris.players.values
     property string pinnedIdentity: ""
 
     readonly property var player: {
@@ -91,7 +92,7 @@ Singleton {
             return p;
         if (p.startsWith("~/"))
             p = Quickshell.env("HOME") + p.substring(1);
-        return "file://" + p;
+        return "file://" + p.split("/").map(encodeURIComponent).join("/");
     }
 
     function fmt(sec) {
@@ -149,6 +150,8 @@ Singleton {
         running: root.watchers > 0 && root.playing
         repeat: true
         onTriggered: {
+            if (!root.player)
+                return;
             root.player.positionChanged();
             root.position = root.player.position;
         }
@@ -157,11 +160,12 @@ Singleton {
     Connections {
         target: root.player
         ignoreUnknownSignals: true
+        // The player can vanish while its signals are delivered
         function onPositionChanged() {
-            root.position = root.player.position;
+            root.position = root.player ? root.player.position : 0;
         }
         function onPlaybackStateChanged() {
-            root.position = root.player.position;
+            root.position = root.player ? root.player.position : 0;
         }
         function onTrackTitleChanged() {
             root.position = 0;

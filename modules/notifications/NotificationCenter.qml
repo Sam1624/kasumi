@@ -11,6 +11,11 @@ import qs.components
 PanelWindow {
     id: popup
 
+    // Opens on the monitor in use (see PopupState.panelScreen)
+    ScreenLatch {
+        window: popup
+    }
+
     readonly property bool open: PopupState.notificationsOpen
     readonly property real panelW: 400
     readonly property real earR: 24
@@ -69,6 +74,7 @@ PanelWindow {
             anchors.top: parent.top
             radius: popup.earR
             holeCorner: "bottomLeft"
+            frost: cardGlass.visible ? cardGlass.frost : null
         }
 
         Ear {
@@ -76,12 +82,21 @@ PanelWindow {
             anchors.bottom: parent.bottom
             radius: popup.earR
             holeCorner: "topLeft"
+            frost: cardGlass.visible ? cardGlass.frost : null
         }
 
         Rectangle {
             id: panel
             anchors.fill: parent
-            color: Theme.base
+            color: cardGlass.visible ? "transparent" : Theme.panel
+
+            PanelGlass {
+                id: cardGlass
+                edges: ["top", "right"]
+                screenSize: popup.screen ? Qt.size(popup.screen.width, popup.screen.height) : Qt.size(0, 0)
+                // The window hangs from the right edge of the frame, under the bar
+                area: Qt.rect(screenSize.width - Theme.shellWidth - popup.width + container.x, Theme.barHeight + container.y, container.width, container.height)
+            }
 
             HoverHandler {
                 onHoveredChanged: PopupState.notificationsHover = hovered

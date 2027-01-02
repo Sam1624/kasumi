@@ -82,7 +82,7 @@ DashCard {
                 spacing: 0
 
                 StyledText {
-                    text: Weather.current ? Weather.current.temp + "°" : (Weather.error ? "—" : "…")
+                    text: Weather.current ? Weather.current.temp + "°" : (Weather.error || !Weather.enabled ? "—" : "…")
                     color: Theme.accent
                     font.pixelSize: 40
                     font.weight: Font.Black
@@ -90,17 +90,19 @@ DashCard {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: Weather.current ? Weather.current.desc : I18n.tr(Weather.error ? "weather.noData" : "weather.loading")
+                    text: Weather.current ? Weather.current.desc : I18n.tr(!Weather.enabled ? "weather.off" : Weather.error ? "weather.noData" : "weather.loading")
                     font.pixelSize: Theme.fontSizeSmall - 2
                     elide: Text.ElideRight
                 }
 
-                StyledText {
+                IconLabel {
                     Layout.fillWidth: true
                     visible: Weather.area !== ""
-                    text: " " + Weather.area
+                    icon: ""
+                    spaces: 1
+                    text: Weather.area
                     color: Theme.subtext
-                    font.pixelSize: Theme.fontSizeSmall - 3
+                    pixelSize: Theme.fontSizeSmall - 3
                     elide: Text.ElideRight
                 }
             }

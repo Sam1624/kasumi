@@ -1,0 +1,66 @@
+name: Bug report · Ошибка
+description: Something does not work as it should · Что-то работает не так
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! English or Russian, whichever is easier.
+        Спасибо, что сообщаете! Можно по-английски или по-русски.
+
+        Security problems go through the private report instead: Security → Report a vulnerability.
+        Уязвимости — через приватный отчёт: Security → Report a vulnerability.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened · Что случилось
+      description: What you did, what you expected, and what happened instead · Что вы сделали, чего ожидали и что произошло
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · Как повторить
+      placeholder: |
+        1. Open the dashboard · Открыть дашборд
+        2. …
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where · Где
+      options:
+        - Bar · Бар
+        - Dashboard · Дашборд
+        - Launcher · Лаунчер
+        - Settings window · Окно настроек
+        - Notifications · Уведомления
+        - Lock screen · Экран блокировки
+        - Login screen (greeter) · Экран входа
+        - Desktop widgets · Виджеты
+        - Installer · Установщик
+        - Other · Другое
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions · Версии
+      description: Output of these commands · Вывод этих команд
+      value: |
+        kasumi:     (git -C ~/.config/quickshell describe --tags)
+        Quickshell: (qs --version)
+        Hyprland:   (hyprctl version | head -1)
+        Distro:
+        Monitors / scale:
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log · Лог
+      description: The part of `qs log` around the problem · Часть `qs log` рядом с ошибкой
+      render: shell
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, anything else · Скриншоты, что-то ещё

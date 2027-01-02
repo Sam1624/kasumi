@@ -1,8 +1,10 @@
 import QtQuick
 import qs.theme
+import qs.config
 import qs.state
 
-// Bar pill: background, hover highlight and animated width.
+// Bar pill: background, hover highlight and animated width, drawn in the
+// bar style from the settings (Theme.barStyle, Theme.barCompact).
 // Content goes into a Row; clicks and the wheel are exposed as signals.
 Rectangle {
     id: pill
@@ -10,10 +12,12 @@ Rectangle {
     default property alias content: row.data
     property alias spacing: row.spacing
     property bool interactive: false
-    property real hPadding: Theme.padding
+    property real hPadding: Theme.barPad
+    // Compact bar: elements drop their secondary text
+    readonly property bool compact: Theme.barCompact
     // Level 0..1 (volume, charge…) partially fills the background
     property real level: -1
-    property color levelColor: Theme.accent
+    property color levelColor: Theme.barAccent
     property string tooltip: ""
     readonly property bool hovered: area.containsMouse
     readonly property bool pressed: area.pressed
@@ -32,7 +36,9 @@ Rectangle {
             easing.type: Easing.OutCubic
         }
     }
-    color: interactive && hovered ? Theme.surfaceHover : Theme.surface
+    color: interactive && hovered ? Theme.pillHover : Theme.pillFill
+    border.width: 1
+    border.color: Theme.pillBorder
 
     Behavior on implicitWidth {
         NumberAnimation {
@@ -46,15 +52,20 @@ Rectangle {
         }
     }
 
+    // Without a background (flat) the level is a line under the content
+    readonly property bool levelLine: Theme.barStyle === "flat"
+
     Rectangle {
         id: levelFill
         visible: pill.level >= 0
         anchors.left: parent.left
-        anchors.verticalCenter: parent.verticalCenter
-        height: parent.height
-        radius: pill.radius
-        width: Math.max(height, pill.width * Math.max(0, Math.min(1, pill.level)))
-        color: Qt.alpha(pill.levelColor, 0.18)
+        anchors.leftMargin: pill.levelLine ? pill.hPadding : 0
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: pill.levelLine ? 1 : 0
+        height: pill.levelLine ? 2 : parent.height
+        radius: pill.levelLine ? 1 : pill.radius
+        width: pill.levelLine ? (pill.width - pill.hPadding * 2) * Math.max(0, Math.min(1, pill.level)) : Math.max(height, pill.width * Math.max(0, Math.min(1, pill.level)))
+        color: Qt.alpha(pill.levelColor, pill.levelLine ? 0.7 : 0.18)
 
         Behavior on width {
             NumberAnimation {
@@ -77,7 +88,7 @@ Rectangle {
     onTooltipChanged: if (BarTooltip.shown && BarTooltip.owner === pill)
         BarTooltip.show(pill, tooltip)
     onHoveredChanged: {
-        if (hovered && tooltip !== "") {
+        if (hovered && tooltip !== "" && Config.barTooltips) {
             tipDelay.restart();
         } else {
             tipDelay.stop();
@@ -102,6 +113,6 @@ Rectangle {
     Row {
         id: row
         anchors.centerIn: parent
-        spacing: Theme.spacing
+        spacing: Theme.barGap
     }
 }

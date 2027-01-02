@@ -37,6 +37,40 @@ Item {
         });
     }
     readonly property var selectedProc: Processes.all.find(p => p.pid === selected) || null
+
+    // The list shows rowModel, kept in step with rows by PID: rows that stay
+    // are updated in place and moved, so a refresh neither rebuilds the list
+    // nor scrolls it back to the top
+    ListModel {
+        id: rowModel
+    }
+    property var shownPids: []
+    onRowsChanged: syncRows()
+    Component.onCompleted: syncRows()
+    function syncRows() {
+        const want = rows;
+        const cur = shownPids;
+        for (let i = 0; i < want.length; i++) {
+            const row = want[i];
+            if (cur[i] !== row.pid) {
+                const j = cur.indexOf(row.pid, i + 1);
+                if (j >= 0) {
+                    rowModel.move(j, i, 1);
+                    cur.splice(i, 0, cur.splice(j, 1)[0]);
+                } else {
+                    rowModel.insert(i, row);
+                    cur.splice(i, 0, row.pid);
+                    continue;
+                }
+            }
+            rowModel.set(i, row);
+        }
+        if (cur.length > want.length) {
+            rowModel.remove(want.length, cur.length - want.length);
+            cur.length = want.length;
+        }
+        shownPids = cur;
+    }
     readonly property real totalCpu: Processes.all.reduce((s, p) => s + p.cpu, 0)
 
     function sortBy(k) {
@@ -58,6 +92,40 @@ Item {
 
     function formatRate(b) {
         return SystemStats.formatSpeed(b);
+    }
+
+    function summary(key) {
+        if (key === "cpu")
+            return {
+                icon: G.chip,
+                label: I18n.tr("system.cpu"),
+                value: Math.round(SystemStats.cpuUsage * 100) + "%",
+                frac: SystemStats.cpuUsage,
+                color: Theme.error
+            };
+        if (key === "memory")
+            return {
+                icon: G.memory,
+                label: I18n.tr("system.memory"),
+                value: SystemStats.ramUsed.toFixed(1) + " / " + SystemStats.ramTotal.toFixed(0) + " " + I18n.tr("units.gb"),
+                frac: SystemStats.ramFrac,
+                color: Theme.warning
+            };
+        if (key === "network")
+            return {
+                icon: G.network,
+                label: I18n.tr("prefs.tasks.network"),
+                value: G.arrowDown + " " + formatRate(SystemStats.netDown),
+                frac: -1,
+                color: Theme.accent
+            };
+        return {
+            icon: G.harddisk,
+            label: I18n.tr("prefs.tasks.disk"),
+            value: G.arrowDown + " " + formatRate(SystemStats.diskRead),
+            frac: -1,
+            color: Theme.accentAlt
+        };
     }
 
     function end(sig) {
@@ -129,40 +197,16 @@ Item {
             Layout.fillWidth: true
             spacing: 10
 
+            // A fixed model: the values are read in the delegate, so a new
+            // reading updates the cards instead of rebuilding them (which
+            // replayed their entrance every second)
             Repeater {
-                model: [
-                    {
-                        icon: G.chip,
-                        label: I18n.tr("system.cpu"),
-                        value: Math.round(SystemStats.cpuUsage * 100) + "%",
-                        frac: SystemStats.cpuUsage,
-                        color: Theme.error
-                    },
-                    {
-                        icon: G.memory,
-                        label: I18n.tr("system.memory"),
-                        value: SystemStats.ramUsed.toFixed(1) + " / " + SystemStats.ramTotal.toFixed(0) + " " + I18n.tr("units.gb"),
-                        frac: SystemStats.ramFrac,
-                        color: Theme.warning
-                    },
-                    {
-                        icon: G.network,
-                        label: I18n.tr("prefs.tasks.network"),
-                        value: G.arrowDown + " " + page.formatRate(SystemStats.netDown),
-                        frac: -1,
-                        color: Theme.accent
-                    },
-                    {
-                        icon: G.harddisk,
-                        label: I18n.tr("prefs.tasks.disk"),
-                        value: G.arrowDown + " " + page.formatRate(SystemStats.diskRead),
-                        frac: -1,
-                        color: Theme.accentAlt
-                    }
-                ]
+                model: ["cpu", "memory", "network", "disk"]
 
                 delegate: DashCard {
-                    required property var modelData
+                    id: summaryCard
+                    required property string modelData
+                    readonly property var info: page.summary(modelData)
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     implicitHeight: 64
@@ -175,27 +219,27 @@ Item {
                         spacing: 10
 
                         ArcRing {
-                            visible: modelData.frac >= 0
+                            visible: summaryCard.info.frac >= 0
                             Layout.preferredWidth: 34
                             Layout.preferredHeight: 34
                             thickness: 4
-                            value: Math.max(0, modelData.frac)
-                            color: modelData.color
+                            value: Math.max(0, summaryCard.info.frac)
+                            color: summaryCard.info.color
 
                             StyledText {
                                 anchors.centerIn: parent
-                                text: modelData.icon
-                                color: modelData.color
+                                text: summaryCard.info.icon
+                                color: summaryCard.info.color
                                 font.family: Theme.iconFontFamily
                                 font.pixelSize: 13
                             }
                         }
                         StyledText {
-                            visible: modelData.frac < 0
+                            visible: summaryCard.info.frac < 0
                             Layout.preferredWidth: 34
                             horizontalAlignment: Text.AlignHCenter
-                            text: modelData.icon
-                            color: modelData.color
+                            text: summaryCard.info.icon
+                            color: summaryCard.info.color
                             font.family: Theme.iconFontFamily
                             font.pixelSize: 18
                         }
@@ -204,7 +248,7 @@ Item {
                             spacing: 0
 
                             StyledText {
-                                text: modelData.label
+                                text: summaryCard.info.label
                                 color: Theme.subtext
                                 font.pixelSize: Theme.labelSize
                                 font.weight: Theme.fontWeightBold
@@ -213,7 +257,7 @@ Item {
                             }
                             StyledText {
                                 Layout.fillWidth: true
-                                text: modelData.value
+                                text: summaryCard.info.value
                                 font.family: Theme.iconFontFamily
                                 font.pixelSize: Theme.fontSizeSmall
                                 font.weight: Theme.fontWeightBold
@@ -350,11 +394,13 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
-                    model: page.rows
+                    model: rowModel
                     boundsBehavior: Flickable.StopAtBounds
                     reuseItems: true
 
                     delegate: ProcessRow {
+                        required property var model
+                        modelData: model
                         width: list.width
                         selected: modelData.pid === page.selected
                         maxCpu: 100 * cores
@@ -443,12 +489,14 @@ Item {
                         rowSpacing: 4
                         columnSpacing: 4
 
+                        // By count: an array model would rebuild the bars on
+                        // every reading and their width never animated
                         Repeater {
-                            model: SystemStats.coreUsage
+                            model: SystemStats.coreUsage.length
 
                             delegate: Rectangle {
-                                required property real modelData
                                 required property int index
+                                readonly property real usage: SystemStats.coreUsage[index] || 0
                                 Layout.fillWidth: true
                                 implicitHeight: 18
                                 radius: 6
@@ -458,7 +506,7 @@ Item {
                                     anchors.left: parent.left
                                     anchors.top: parent.top
                                     anchors.bottom: parent.bottom
-                                    width: parent.width * parent.modelData
+                                    width: parent.width * parent.usage
                                     radius: 6
                                     color: Qt.alpha(Theme.error, 0.55)
 

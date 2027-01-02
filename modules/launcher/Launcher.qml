@@ -14,6 +14,11 @@ import qs.components
 PanelWindow {
     id: win
 
+    // Opens on the monitor in use (see PopupState.panelScreen)
+    ScreenLatch {
+        window: win
+    }
+
     readonly property bool open: LauncherState.open
     property string query: ""
     readonly property var results: Launcher.results(query, LauncherState.mode)
@@ -103,15 +108,22 @@ PanelWindow {
     }
 
     // A click anywhere else closes it
+    MouseArea {
+        anchors.fill: parent
+        onClicked: LauncherState.open = false
+    }
+
+    // Dims what is inside the screen frame only: the card rises out of the
+    // frame, so the frame keeps the same glass as the card
     Rectangle {
         anchors.fill: parent
+        anchors.topMargin: Theme.barHeight
+        anchors.bottomMargin: Theme.bottomHeight
+        anchors.leftMargin: Theme.shellWidth
+        anchors.rightMargin: Theme.shellWidth
+        radius: Theme.frameRadius
         color: Qt.alpha(Theme.base, 0.3)
         opacity: win.reveal
-
-        MouseArea {
-            anchors.fill: parent
-            onClicked: LauncherState.open = false
-        }
     }
 
     Item {
@@ -136,19 +148,31 @@ PanelWindow {
                 anchors.bottom: parent.bottom
                 anchors.right: parent.left
                 holeCorner: "topLeft"
+                frost: cardGlass.visible ? cardGlass.frost : null
             }
 
             Ear {
                 anchors.bottom: parent.bottom
                 anchors.left: parent.right
                 holeCorner: "topRight"
+                frost: cardGlass.visible ? cardGlass.frost : null
             }
 
             Rectangle {
                 anchors.fill: parent
-                color: Theme.base
+                color: cardGlass.visible ? "transparent" : Theme.panel
                 topLeftRadius: Theme.radius
                 topRightRadius: Theme.radius
+
+                PanelGlass {
+                    id: cardGlass
+                    edges: ["bottom"]
+                    topLeftRadius: Theme.radius
+                    topRightRadius: Theme.radius
+                    screenSize: win.screen ? Qt.size(win.screen.width, win.screen.height) : Qt.size(0, 0)
+                    // The window covers the whole screen
+                    area: Qt.rect(card.x, card.y, card.width, card.height)
+                }
 
                 RowLayout {
                     anchors.fill: parent

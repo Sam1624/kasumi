@@ -142,6 +142,14 @@ Scope {
         }
 
         function onError(error) {
+            // After a wrong password greetd has already ended the session, so
+            // the cancel that Quickshell sends on its own fails ("unable to send
+            // message: Connection refused"). Nothing was asked of greetd then:
+            // keep the wrong-password message, the next attempt works.
+            if (root.state !== "auth" && root.state !== "prompt") {
+                console.warn("greetd:", error);
+                return;
+            }
             root.fail("error", I18n.tr("greeter.error", {
                 error: error
             }));

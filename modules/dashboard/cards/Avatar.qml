@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Effects
 import qs.theme
 import qs.config
+import qs.services
 import qs.components
 
 // Round user picture from Config.avatarPath, a glyph when there is none.
@@ -38,7 +39,8 @@ Item {
         id: avImg
         anchors.fill: parent
         visible: false
-        source: Config.avatarPath !== "" ? "file://" + Config.avatarPath : ""
+        // Demo mode: a made-up picture instead of the user's
+        source: Demo.active ? Demo.avatarUrl : (Config.avatarPath !== "" ? "file://" + Config.avatarPath.split("/").map(encodeURIComponent).join("/") : "")
         fillMode: Image.PreserveAspectCrop
         sourceSize.width: 120
         sourceSize.height: 120

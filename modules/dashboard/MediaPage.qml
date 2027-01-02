@@ -5,6 +5,7 @@ import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 import qs.theme
 import qs.services
+import qs.config
 import qs.components
 
 ColumnLayout {
@@ -177,13 +178,14 @@ ColumnLayout {
                                 }
                             }
 
-                            StyledText {
+                            IconLabel {
                                 id: chipText
                                 anchors.centerIn: parent
-                                text: "󰎈  " + parent.modelData.identity
+                                icon: "󰎈"
+                                text: parent.modelData.identity
                                 color: parent.current && Media.players.length > 1 ? Theme.base : (parent.current ? Theme.accent : Theme.text)
-                                font.pixelSize: Theme.fontSizeSmall - 4
-                                font.weight: Theme.fontWeightBold
+                                pixelSize: Theme.fontSizeSmall - 4
+                                weight: Theme.fontWeightBold
                             }
 
                             MouseArea {
@@ -252,8 +254,32 @@ ColumnLayout {
                         font.weight: Theme.fontWeightBold
                     }
 
-                    Item {
+                    // Why shuffle or repeat does nothing: the player does not
+                    // offer it over MPRIS (browsers never do)
+                    StyledText {
+                        id: unsupportedHint
+                        readonly property string what: shuffleBtn.pointerOver && !shuffleBtn.enabledBtn || flash.running && flash.what === "shuffle" ? "shuffle" : loopBtn.pointerOver && !loopBtn.enabledBtn || flash.running && flash.what === "loop" ? "loop" : ""
                         Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignHCenter
+                        elide: Text.ElideRight
+                        opacity: what !== "" && Media.hasPlayer ? 1 : 0
+                        text: what === "" ? "" : I18n.tr(what === "shuffle" ? "media.noShuffle" : "media.noLoop", {
+                            player: Media.identity || I18n.tr("media.thisPlayer")
+                        })
+                        color: Theme.subtext
+                        font.pixelSize: Theme.fontSizeSmall - 3
+
+                        Behavior on opacity {
+                            NumberAnimation {
+                                duration: Theme.animFast
+                            }
+                        }
+
+                        Timer {
+                            id: flash
+                            property string what: ""
+                            interval: 2500
+                        }
                     }
 
                     StyledText {
@@ -269,6 +295,7 @@ ColumnLayout {
                     spacing: 10
 
                     IconButton {
+                        id: shuffleBtn
                         size: 32
                         iconSize: 15
                         icon: "󰒝"
@@ -277,6 +304,10 @@ ColumnLayout {
                         active: Media.hasPlayer && Media.player.shuffle
                         enabledBtn: Media.hasPlayer && Media.player.shuffleSupported
                         onClicked: Media.player.shuffle = !Media.player.shuffle
+                        onRefused: {
+                            flash.what = "shuffle";
+                            flash.restart();
+                        }
                     }
 
                     IconButton {
@@ -307,6 +338,7 @@ ColumnLayout {
                     }
 
                     IconButton {
+                        id: loopBtn
                         size: 32
                         iconSize: 15
                         icon: Media.hasPlayer && Media.player.loopState === MprisLoopState.Track ? "󰑘" : "󰑖"
@@ -317,6 +349,10 @@ ColumnLayout {
                         onClicked: {
                             const s = Media.player.loopState;
                             Media.player.loopState = s === MprisLoopState.None ? MprisLoopState.Playlist : (s === MprisLoopState.Playlist ? MprisLoopState.Track : MprisLoopState.None);
+                        }
+                        onRefused: {
+                            flash.what = "loop";
+                            flash.restart();
                         }
                     }
                 }
@@ -329,6 +365,7 @@ ColumnLayout {
         spacing: page.gap
 
         LyricsCard {
+            visible: Config.lyricsEnabled
             Layout.fillWidth: true
             implicitHeight: 230
             active: page.active
@@ -336,6 +373,7 @@ ColumnLayout {
 
         DashCard {
             Layout.preferredWidth: 250
+            Layout.fillWidth: !Config.lyricsEnabled
             implicitHeight: 230
 
             ColumnLayout {

@@ -19,14 +19,14 @@ BarPill {
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
         text: "󰍛"
-        color: Theme.accent
-        font.pixelSize: Theme.fontSizeNormal + 10
-        font.bold: true
+        color: Theme.barAccent
+        font.pixelSize: Theme.fontSizeNormal + (Theme.barCompact ? 6 : 10)
+        font.weight: Theme.fontWeightBold
     }
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
-        text: SystemStats.ready ? SystemStats.ramUsed.toFixed(2) + " / " + SystemStats.ramTotal.toFixed(0) + " GB" : "… GB"
-        font.bold: true
+        text: !SystemStats.ready ? "…" : Theme.barCompact ? Math.round(SystemStats.ramFrac * 100) + "%" : SystemStats.ramUsed.toFixed(2) + " / " + SystemStats.ramTotal.toFixed(0) + " GB"
+        font.weight: Theme.fontWeightBold
     }
 }

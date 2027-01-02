@@ -22,7 +22,7 @@ BarPill {
         id: icon
         anchors.verticalCenter: parent.verticalCenter
         text: Notifications.dnd ? "" : ""
-        color: Notifications.dnd ? Theme.subtext : (root.unread > 0 ? Theme.warning : Theme.accent)
+        color: Notifications.dnd ? Theme.subtext : (root.unread > 0 ? Theme.warning : Theme.barAccent)
         font.pixelSize: Theme.fontSizeNormal + 1
         font.weight: Theme.fontWeightBold
 

@@ -4,7 +4,8 @@ import Quickshell
 import Quickshell.Io
 import qs.config
 
-// Weather from wttr.in, refreshed every 15 minutes.
+// Weather from wttr.in, refreshed every 15 minutes. Config.weatherEnabled
+// off: no requests, and no data.
 Singleton {
     id: root
 
@@ -16,7 +17,8 @@ Singleton {
     property string sunset: ""
     property int uv: -1
     property bool error: false
-    readonly property bool loading: !current && !error
+    readonly property bool enabled: Config.weatherEnabled
+    readonly property bool loading: enabled && !current && !error
 
     readonly property string glyph: current ? glyphFor(current.code) : ""
 
@@ -38,7 +40,14 @@ Singleton {
     }
 
     function refresh() {
-        if (!proc.running)
+        // Demo mode: a made-up forecast, nothing fetched
+        if (Demo.active) {
+            proc.running = false;
+            retry.stop();
+            parse(Demo.weatherJson());
+            return;
+        }
+        if (enabled && !proc.running)
             proc.running = true;
     }
 
@@ -47,6 +56,30 @@ Singleton {
         if (l && l[0])
             return l[0].value;
         return o.weatherDesc ? o.weatherDesc[0].value : "";
+    }
+
+    onEnabledChanged: {
+        if (enabled) {
+            refresh();
+            return;
+        }
+        proc.running = false;
+        retry.stop();
+        current = null;
+        forecast = [];
+        hourly = [];
+        area = "";
+        sunrise = "";
+        sunset = "";
+        uv = -1;
+        error = false;
+    }
+
+    Connections {
+        target: Demo
+        function onActiveChanged() {
+            root.refresh();
+        }
     }
 
     Connections {
@@ -129,7 +162,8 @@ Singleton {
         id: proc
         command: ["curl", "-s", "-m", "10", "https://wttr.in/" + encodeURIComponent(Config.weatherLocation) + "?format=j1&lang=" + I18n.language]
         stdout: StdioCollector {
-            onStreamFinished: root.parse(text)
+            onStreamFinished: if (!Demo.active)
+                root.parse(text)
         }
         onExited: code => {
             if (code !== 0)
@@ -152,7 +186,7 @@ Singleton {
 
     Timer {
         interval: 15 * 60 * 1000
-        running: true
+        running: root.enabled
         repeat: true
         triggeredOnStart: true
         onTriggered: root.refresh()

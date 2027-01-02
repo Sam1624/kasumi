@@ -14,13 +14,14 @@ BarPill {
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
         text: Audio.icon
-        color: Audio.muted ? Theme.subtext : Theme.accent
+        color: Audio.muted ? Theme.subtext : Theme.barAccent
         font.pixelSize: Theme.fontSizeNormal + 5
         font.weight: Theme.fontWeightBold
     }
 
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
+        visible: !Theme.barCompact
         text: Math.round(Audio.volume * 100) + "%"
         color: Audio.muted ? Theme.subtext : Theme.text
         font.weight: Theme.fontWeightBold

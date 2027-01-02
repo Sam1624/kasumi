@@ -37,7 +37,7 @@ SettingsPage {
 
     FolderListModel {
         id: wallFiles
-        folder: "file://" + Config.wallpaperDir
+        folder: "file://" + Config.wallpaperDir.split("/").map(encodeURIComponent).join("/")
         nameFilters: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp", "*.PNG", "*.JPG", "*.JPEG", "*.WEBP"]
         showDirs: false
         sortField: FolderListModel.Name
@@ -174,6 +174,121 @@ SettingsPage {
         }
     }
 
+    // Wallpaper gallery
+    SettingsCard {
+        icon: G.folderImage
+        title: I18n.tr("prefs.appearance.card.gallery")
+        trailing: I18n.tr("prefs.appearance.count", {
+            n: wallFiles.count
+        })
+
+        GridView {
+            id: grid
+            Layout.fillWidth: true
+            Layout.preferredHeight: Math.min(3, Math.ceil(count / columns)) * cellHeight
+            readonly property int columns: Math.max(2, Math.floor(width / 200))
+            cellWidth: width / columns
+            cellHeight: cellWidth * 9 / 16 + 8
+            clip: true
+            interactive: true
+            boundsBehavior: Flickable.StopAtBounds
+            model: wallFiles
+
+            delegate: Item {
+                id: thumb
+                required property string filePath
+                required property string fileName
+                readonly property bool current: filePath === Wallpaper.path
+
+                width: grid.cellWidth
+                height: grid.cellHeight
+
+                ClippingRectangle {
+                    anchors.fill: parent
+                    anchors.margins: 4
+                    radius: Theme.innerRadius
+                    color: Qt.alpha(Theme.text, 0.05)
+                    scale: thumbArea.pressed ? 0.96 : 1
+
+                    Behavior on scale {
+                        NumberAnimation {
+                            duration: Theme.animFast
+                        }
+                    }
+
+                    Image {
+                        anchors.fill: parent
+                        source: "file://" + thumb.filePath.split("/").map(encodeURIComponent).join("/")
+                        fillMode: Image.PreserveAspectCrop
+                        sourceSize.width: 320
+                        asynchronous: true
+                        opacity: status === Image.Ready ? 1 : 0
+
+                        Behavior on opacity {
+                            NumberAnimation {
+                                duration: Theme.animNormal
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        anchors.fill: parent
+                        color: "transparent"
+                        radius: Theme.innerRadius
+                        border.width: thumb.current ? 3 : (thumbArea.containsMouse ? 2 : 0)
+                        border.color: thumb.current ? Theme.accent : Qt.alpha(Theme.text, 0.5)
+                    }
+
+                    Rectangle {
+                        visible: thumb.current
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: 8
+                        width: 24
+                        height: 24
+                        radius: 12
+                        color: Theme.accent
+
+                        StyledText {
+                            anchors.centerIn: parent
+                            text: G.check
+                            color: Theme.base
+                            font.family: Theme.iconFontFamily
+                            font.pixelSize: 14
+                        }
+                    }
+                }
+
+                MouseArea {
+                    id: thumbArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Wallpaper.apply(thumb.filePath)
+                }
+            }
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            visible: wallFiles.count === 0
+            text: I18n.tr("prefs.appearance.noWallpapers", {
+                dir: Config.contract(Config.wallpaperDir)
+            })
+            color: Theme.subtext
+            font.pixelSize: Theme.fontSizeSmall - 2
+        }
+
+        ConfigField {
+            skey: "prefs.appearance.row.folder"
+            title: I18n.tr(skey)
+            icon: G.folder
+            key: "wallpaperDir"
+            isPath: true
+            fieldWidth: 300
+        }
+    }
+
     SettingsCard {
         icon: G.palette
         title: I18n.tr("prefs.appearance.card.wallust")
@@ -267,118 +382,4 @@ SettingsPage {
         }
     }
 
-    // Wallpaper gallery
-    SettingsCard {
-        icon: G.folderImage
-        title: I18n.tr("prefs.appearance.card.gallery")
-        trailing: I18n.tr("prefs.appearance.count", {
-            n: wallFiles.count
-        })
-
-        GridView {
-            id: grid
-            Layout.fillWidth: true
-            Layout.preferredHeight: Math.min(3, Math.ceil(count / columns)) * cellHeight
-            readonly property int columns: Math.max(2, Math.floor(width / 200))
-            cellWidth: width / columns
-            cellHeight: cellWidth * 9 / 16 + 8
-            clip: true
-            interactive: true
-            boundsBehavior: Flickable.StopAtBounds
-            model: wallFiles
-
-            delegate: Item {
-                id: thumb
-                required property string filePath
-                required property string fileName
-                readonly property bool current: filePath === Wallpaper.path
-
-                width: grid.cellWidth
-                height: grid.cellHeight
-
-                ClippingRectangle {
-                    anchors.fill: parent
-                    anchors.margins: 4
-                    radius: Theme.innerRadius
-                    color: Qt.alpha(Theme.text, 0.05)
-                    scale: thumbArea.pressed ? 0.96 : 1
-
-                    Behavior on scale {
-                        NumberAnimation {
-                            duration: Theme.animFast
-                        }
-                    }
-
-                    Image {
-                        anchors.fill: parent
-                        source: "file://" + thumb.filePath
-                        fillMode: Image.PreserveAspectCrop
-                        sourceSize.width: 320
-                        asynchronous: true
-                        opacity: status === Image.Ready ? 1 : 0
-
-                        Behavior on opacity {
-                            NumberAnimation {
-                                duration: Theme.animNormal
-                            }
-                        }
-                    }
-
-                    Rectangle {
-                        anchors.fill: parent
-                        color: "transparent"
-                        radius: Theme.innerRadius
-                        border.width: thumb.current ? 3 : (thumbArea.containsMouse ? 2 : 0)
-                        border.color: thumb.current ? Theme.accent : Qt.alpha(Theme.text, 0.5)
-                    }
-
-                    Rectangle {
-                        visible: thumb.current
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.margins: 8
-                        width: 24
-                        height: 24
-                        radius: 12
-                        color: Theme.accent
-
-                        StyledText {
-                            anchors.centerIn: parent
-                            text: G.check
-                            color: Theme.base
-                            font.family: Theme.iconFontFamily
-                            font.pixelSize: 14
-                        }
-                    }
-                }
-
-                MouseArea {
-                    id: thumbArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: Wallpaper.apply(thumb.filePath)
-                }
-            }
-        }
-
-        StyledText {
-            Layout.fillWidth: true
-            visible: wallFiles.count === 0
-            text: I18n.tr("prefs.appearance.noWallpapers", {
-                dir: Config.contract(Config.wallpaperDir)
-            })
-            color: Theme.subtext
-            font.pixelSize: Theme.fontSizeSmall - 2
-        }
-
-        ConfigField {
-            skey: "prefs.appearance.row.folder"
-            title: I18n.tr(skey)
-            icon: G.folder
-            key: "wallpaperDir"
-            isPath: true
-            fieldWidth: 300
-        }
-    }
 }

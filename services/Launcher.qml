@@ -13,7 +13,7 @@ Singleton {
 
     readonly property bool uwsm: !!Quickshell.env("UWSM_FINALIZE_VARNAMES")
 
-    readonly property var apps: DesktopEntries.applications.values.filter(e => !e.noDisplay).sort((a, b) => a.name.localeCompare(b.name))
+    readonly property var apps: DesktopEntries.applications.values.filter(e => !e.noDisplay && !(Demo.active && Demo.hidesApp(e))).sort((a, b) => a.name.localeCompare(b.name))
 
     // { desktop id: [launch count, last launch in seconds] }
     readonly property var usage: Persist.get("launcher.usage", {})
@@ -185,7 +185,11 @@ Singleton {
 
     function windowResults(q, penalty) {
         const out = [];
+        // Demo mode: only the windows in view, titles of the rest stay private
+        const shown = Hyprland.focusedWorkspace;
         for (const t of Hyprland.toplevels.values) {
+            if (Demo.active && t.workspace !== shown)
+                continue;
             const cls = windowClass(t);
             const entry = cls !== "" ? DesktopEntries.heuristicLookup(cls) : null;
             const name = entry ? entry.name : cls;
@@ -213,7 +217,7 @@ Singleton {
 
     function linkResults(q, penalty) {
         const out = [];
-        for (const l of Config.launcherLinks) {
+        for (const l of (Demo.active ? Demo.links : Config.launcherLinks)) {
             const m = q === "" ? {
                 score: 0,
                 hl: []

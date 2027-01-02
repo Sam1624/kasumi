@@ -95,13 +95,7 @@ Item {
                         width: 3
                         height: Math.max(3, parent.height * parent.v)
                         radius: 1.5
-                        color: Media.playing ? Theme.accent : Theme.subtext
-
-                        Behavior on height {
-                            NumberAnimation {
-                                duration: 80
-                            }
-                        }
+                        color: Media.playing ? Theme.barAccent : Theme.subtext
                     }
                 }
             }
@@ -114,6 +108,7 @@ Item {
             weight: Theme.fontWeightBold
             color: Media.playing ? Theme.text : Theme.subtext
             run: Media.playing
+            runFor: 15000
 
             Text {
                 id: implicitTitle

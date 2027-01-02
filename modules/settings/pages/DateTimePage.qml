@@ -134,13 +134,6 @@ SettingsPage {
             icon: G.clockOutline
             key: "clock24h"
         }
-        ConfigToggle {
-            skey: "prefs.datetime.row.clockSeconds"
-            title: I18n.tr(skey)
-            description: I18n.tr("prefs.datetime.hint.clockSeconds")
-            icon: G.timerOutline
-            key: "clockSeconds"
-        }
     }
 
     SettingsCard {

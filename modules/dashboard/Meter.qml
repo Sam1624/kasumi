@@ -13,10 +13,11 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        StyledText {
-            text: parent.parent.icon + "  " + parent.parent.title
-            font.pixelSize: Theme.fontSizeSmall - 2
-            font.weight: Theme.fontWeightBold
+        IconLabel {
+            icon: parent.parent.icon
+            text: parent.parent.title
+            pixelSize: Theme.fontSizeSmall - 2
+            weight: Theme.fontWeightBold
         }
         Item {
             Layout.fillWidth: true

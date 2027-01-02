@@ -11,8 +11,8 @@ BarPill {
     StyledText {
         anchors.verticalCenter: parent.verticalCenter
         text: KeyboardLayout.layout
-        color: Theme.accent
+        color: Theme.barAccent
         font.pixelSize: Theme.fontSizeNormal + 3
-        font.bold: true
+        font.weight: Theme.fontWeightBold
     }
 }

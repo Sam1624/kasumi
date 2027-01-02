@@ -26,6 +26,15 @@ DashCard {
             Layout.preferredWidth: 84
             Layout.preferredHeight: 84
 
+            // Brighter the fuller the ring
+            Glow {
+                anchors.centerIn: parent
+                width: 150
+                height: 130
+                color: sr.ringColor
+                strength: 0.06 + 0.28 * Math.max(0, Math.min(1, sr.value))
+            }
+
             ArcRing {
                 anchors.fill: parent
                 thickness: 8

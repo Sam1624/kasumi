@@ -23,6 +23,8 @@ Item {
     MultiEffect {
         anchors.fill: parent
         source: root.source
+        // The blur would otherwise spill past the rounded edge as a dark halo
+        autoPaddingEnabled: false
         opacity: root.ready ? root.strength : 0
         blurEnabled: true
         blurMax: 64

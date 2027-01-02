@@ -24,6 +24,9 @@ export KASUMI_GREETER_STATE=$cache/last.json
 export KASUMI_GREETER_MARK=$cache/started
 export KASUMI_GREETER_SHARE="$share"
 export QT_QPA_PLATFORM=wayland QS_NO_RELOAD_POPUP=1
+# Qt would start xdg-desktop-portal for the greeter user, and its Hyprland
+# backend crashes when the login screen closes (Ubuntu then reports it)
+export QT_NO_XDG_DESKTOP_PORTAL=1
 
 umask 077
 mkdir -p "$cache/state" "$cache/data" "$cache/config"

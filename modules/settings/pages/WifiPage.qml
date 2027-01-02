@@ -82,13 +82,14 @@ SettingsPage {
             }
         ]
 
-        StyledText {
+        IconLabel {
             Layout.fillWidth: true
             Layout.leftMargin: 8
             visible: Wifi.lastError !== ""
-            text: G.alert + "  " + Wifi.lastError
+            icon: G.alert
+            text: Wifi.lastError
             color: Theme.error
-            font.pixelSize: Theme.fontSizeSmall - 2
+            pixelSize: Theme.fontSizeSmall - 2
             wrapMode: Text.Wrap
         }
 

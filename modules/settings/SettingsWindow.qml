@@ -24,9 +24,24 @@ Scope {
                     file: "AppearancePage"
                 },
                 {
+                    id: "glass",
+                    icon: G.blur,
+                    file: "GlassPage"
+                },
+                {
+                    id: "bar",
+                    icon: G.viewQuilt,
+                    file: "BarPage"
+                },
+                {
                     id: "interface",
                     icon: G.viewDashboard,
                     file: "InterfacePage"
+                },
+                {
+                    id: "widgets",
+                    icon: G.widgets,
+                    file: "WidgetsPage"
                 },
                 {
                     id: "launcher",
@@ -37,11 +52,6 @@ Scope {
                     id: "lock",
                     icon: G.lock,
                     file: "LockPage"
-                },
-                {
-                    id: "windows",
-                    icon: G.windowMaximize,
-                    file: "WindowsPage"
                 }
             ]
         },
@@ -69,9 +79,9 @@ Scope {
                     file: "DisplayPage"
                 },
                 {
-                    id: "power",
-                    icon: G.battery,
-                    file: "PowerPage"
+                    id: "windows",
+                    icon: G.windowMaximize,
+                    file: "WindowsPage"
                 },
                 {
                     id: "keyboard",
@@ -82,6 +92,11 @@ Scope {
                     id: "mouse",
                     icon: G.mouse,
                     file: "MousePage"
+                },
+                {
+                    id: "power",
+                    icon: G.battery,
+                    file: "PowerPage"
                 },
                 {
                     id: "notifications",
@@ -170,7 +185,7 @@ Scope {
             implicitWidth: 1120
             implicitHeight: 740
             minimumSize: Qt.size(760, 480)
-            color: Theme.base
+            color: Theme.panel
             visible: true
 
             onClosed: PopupState.settingsOpen = false
