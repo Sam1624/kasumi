@@ -24,12 +24,20 @@ cache=/var/cache/kasumi-greeter
 # Settings and backgrounds: owned by you, readable by the login screen
 data=/var/lib/kasumi-greeter
 dm_link=/etc/systemd/system/display-manager.service
+dropin=/etc/systemd/system/greetd.service.d/kasumi-tty1.conf
 unit=kasumi-greeter-test
 
 die() { echo "greeter: $*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 installed() { [ -f "$share/greeter.qml" ] && [ -f "$data/config.json" ]; }
 current_dm() { basename "$(readlink "$dm_link" 2>/dev/null || echo none)"; }
+# The user greetd runs the login screen as: "greeter" on Arch, "_greetd" on Debian and Ubuntu
+greeter_user() {
+    for u in greeter _greetd; do
+        if getent passwd "$u" >/dev/null; then echo "$u"; return 0; fi
+    done
+    return 1
+}
 
 [ "$(id -u)" -ne 0 ] || die "run it as your normal user, not as root"
 
@@ -133,8 +141,9 @@ install_() {
         have "${c%%:*}" || missing="$missing ${c#*:}"
     done
     [ -z "$missing" ] || die "missing packages:$missing
-  Arch: sudo pacman -S$missing"
-    getent passwd greeter >/dev/null || die "there is no 'greeter' user, the greetd package should create it"
+  Arch: sudo pacman -S$missing
+  Ubuntu: run install.sh and tick the login screen"
+    guser=$(greeter_user) || die "there is no 'greeter' or '_greetd' user, the greetd package should create it"
 
     # Files in the repository may be private to you, the greeter user has to read them
     sudo rm -rf "$share.new"
@@ -144,11 +153,12 @@ install_() {
         sudo tar -C "$share.new" -xf - --no-same-owner
     sudo chown -R root:root "$share.new"
     sudo chmod -R u=rwX,go=rX "$share.new"
+    sudo sed -i "s/^user = .*/user = \"$guser\"/" "$share.new/greeter/greetd.toml"
     sudo rm -rf "$share"
     sudo mv "$share.new" "$share"
 
     sudo install -d "$etc"
-    sudo install -d -o greeter -g greeter -m700 "$cache"
+    sudo install -d -o "$guser" -g "$(id -gn "$guser")" -m700 "$cache"
     sudo install -d -o "$(id -un)" -g "$(id -gn)" -m755 "$data" "$data/backgrounds" "$data/themes"
     if [ ! -f "$etc/local.lua" ]; then
         tmp=$(mktemp)
@@ -355,6 +365,13 @@ enable_() {
         sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.before-kasumi
     fi
     sudo install -Dm644 "$share/greeter/greetd.toml" /etc/greetd/config.toml
+    # The login screen is on tty1. Arch's greetd.service already makes room
+    # there, Debian's and Ubuntu's expect tty7 and leave the text login on tty1.
+    if ! systemctl show -p Conflicts --value greetd.service | grep -qw getty@tty1.service; then
+        printf '[Unit]\nConflicts=getty@tty1.service\nAfter=getty@tty1.service\n' |
+            sudo install -Dm644 /dev/stdin "$dropin"
+        sudo systemctl daemon-reload
+    fi
     old=$(current_dm)
     if [ "$old" != greetd.service ]; then
         echo "$old" | sudo tee "$etc/previous-dm" >/dev/null
@@ -376,6 +393,7 @@ disable_() {
     if [ -f /etc/greetd/config.toml.before-kasumi ]; then
         sudo mv /etc/greetd/config.toml.before-kasumi /etc/greetd/config.toml
     fi
+    if [ -f "$dropin" ]; then sudo rm -f "$dropin" && sudo systemctl daemon-reload; fi
     link=$(cat "$etc/previous-dm-link" 2>/dev/null || true)
     if [ -n "$link" ] && [ -e "$link" ]; then
         sudo ln -sfn "$link" "$dm_link" && sudo systemctl daemon-reload
